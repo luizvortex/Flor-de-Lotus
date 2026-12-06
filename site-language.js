@@ -89,13 +89,13 @@
   });
   const observe = () => observer.observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
   function loadDictionary() {
-    if (!dictionaryPromise) dictionaryPromise = fetch('/site-translations.json?v=11', {signal:AbortSignal.timeout(15000)})
+    if (!dictionaryPromise) dictionaryPromise = fetch('/site-translations.json?v=12', {signal:AbortSignal.timeout(15000)})
       .then(async response => {
         if (!response.ok) throw Error('Dictionary unavailable');
         const data = await response.json();
         if (data.version !== 1 || !data.phrases || Object.keys(data.phrases).length < 100) throw Error('Invalid dictionary');
         for (const [source, targets] of Object.entries(data.phrases)) {
-          if (!Array.isArray(targets) || ![2,3].includes(targets.length) || targets.some(text => typeof text !== 'string' || !text)) throw Error('Invalid translation');
+          if (!Array.isArray(targets) || targets.length !== 3 || targets.some(text => typeof text !== 'string' || !text)) throw Error('Invalid translation');
           phrases.set(normalize(source), targets);
           targets.forEach(value => reverse.set(normalize(value), source));
         }

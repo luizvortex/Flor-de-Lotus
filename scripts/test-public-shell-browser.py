@@ -41,6 +41,15 @@ with sync_playwright() as p:
  page.locator('.lotus-footer iframe').dispatch_event('error');expect(page.locator('[data-map-error]')).to_be_visible()
  assert parse_qs(urlparse(page.locator('[data-map-error] a').get_attribute('href')).query)['destination'][0].lower().find('itacare')>=0
  page.goto(base+'/',wait_until='networkidle');page.locator('.home-language summary').click();page.locator('.home-language [data-language="en"]').click();expect(page.locator('#footer-contact-title')).to_have_text('GET IN TOUCH')
+ page.locator('.home-language summary').click();page.locator('.home-language [data-language="es"]').click()
+ expect(page.locator('.home-hero-tagline')).to_have_text('Tu refugio entre el mar y la naturaleza.')
+ expect(page.locator('#footer-contact-title')).to_have_text('HABLA CON NOSOTROS')
+ expect(page.locator('#footer-location-title')).to_have_text('DÓNDE ESTAMOS')
+ page.locator('.lotus-footer-nav a[href="/quartos"]').click();page.wait_for_url(base+'/quartos')
+ expect(page.locator('.catalog-title h2')).to_have_text('Elige tu habitación')
+ page.locator('#dates-trigger').click()
+ expect(page.locator('.calendar-weekdays').first.locator('span')).to_have_text(['dom.','lun.','mar.','mié.','jue.','vie.','sáb.'])
+ page.keyboard.press('Escape')
  reduced=browser.new_context(reduced_motion='reduce');reduced.route('https://**',lambda r:r.abort());rpage=reduced.new_page();rpage.goto(base+'/quartos',wait_until='domcontentloaded');assert 'intro-enabled' not in (rpage.locator('html').get_attribute('class') or '')
  assert not errors,errors
  browser.close();print('PASS: shared footer, responsive columns/map attributes, fallback/contact links, translations, direct/hash/external entry, internal links and new tabs, reduced motion.')

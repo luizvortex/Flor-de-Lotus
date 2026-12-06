@@ -1,183 +1,595 @@
 {
   "version": 1,
   "phrases": {
-    "Até 3 pessoas por quarto": ["Up to 3 guests per room", "עד 3 אורחים בחדר"],
-    "Até 6 pessoas por quarto": ["Up to 6 guests per room", "עד 6 אורחים בחדר"],
-    "ACOMODAÇÕES PARA REUNIR SUA TURMA": ["ROOMS FOR YOUR GROUP", "חדרים לקבוצה שלכם"],
-    "Conforto para cada": ["Comfort for every", "נוחות לכל"],
-    "parte do grupo.": ["part of the group.", "חלק מהקבוצה."],
-    "Conheça algumas acomodações. A disponibilidade é consultada ao escolher as datas no painel de grupos.": ["Explore some of our rooms. Check availability by selecting dates in the group planner.", "הכירו כמה מהחדרים שלנו. בדקו זמינות בבחירת תאריכים בעמוד הקבוצות."],
-    "Carregando acomodações do catálogo…": ["Loading rooms from the catalogue…", "טוען חדרים מהקטלוג…"],
-    "Não foi possível carregar as acomodações.": ["The rooms could not be loaded.", "לא ניתן לטעון את החדרים."],
-    "Falar com a pousada pelo WhatsApp": ["Contact the inn on WhatsApp", "צרו קשר עם בית האירוח בוואטסאפ"],
-    "DA ESCOLHA DOS QUARTOS À SOLICITAÇÃO": ["FROM ROOM SELECTION TO YOUR REQUEST", "מבחירת החדרים ועד שליחת הבקשה"],
-    "Informe a entrada e a saída da sua estadia.": ["Enter your check-in and check-out dates.", "הזינו את תאריכי הכניסה והיציאה."],
-    "Organize seu grupo": ["Organize your group", "ארגנו את הקבוצה"],
-    "Selecione os quartos e distribua os hóspedes.": ["Select rooms and assign your guests.", "בחרו חדרים וחלקו את האורחים."],
-    "Envie a solicitação": ["Send your request", "שלחו את הבקשה"],
-    "Aguarde a confirmação da pousada.": ["Wait for confirmation from the inn.", "המתינו לאישור מבית האירוח."],
-    "O envio da solicitação não confirma automaticamente a reserva.": ["Sending a request does not automatically confirm a booking.", "שליחת הבקשה אינה מאשרת את ההזמנה באופן אוטומטי."],
-    "QUEM JÁ SE HOSPEDOU": ["FROM OUR GUESTS", "מפי האורחים שלנו"],
-    "Ver avaliações dos hóspedes →": ["Read guest reviews →", "קראו חוות דעת של אורחים ←"],
-    "Prefere organizar os quartos agora ou conversar com a equipe? Escolha o caminho que combina com sua viagem.": ["Would you like to organize rooms now or speak with our team? Choose what suits your trip.", "רוצים לארגן את החדרים עכשיו או לדבר עם הצוות? בחרו בדרך המתאימה לנסיעה שלכם."],
-    "Combine o café antecipado com antecedência.": ["Arrange an early breakfast in advance.", "תאמו ארוחת בוקר מוקדמת מראש."],
-    "Consulte a disponibilidade e as condições de uso do freezer.": ["Ask about freezer availability and conditions of use.", "בררו זמינות ותנאי שימוש במקפיא."],
-    "A hospedagem depende da confirmação da pousada.": ["Your stay is subject to confirmation by the inn.", "האירוח כפוף לאישור בית האירוח."],
-    "HOSPEDAGEM PARA GRUPOS DE PESCA": ["ACCOMMODATION FOR FISHING GROUPS", "אירוח לקבוצות דיג"],
-    "Sua viagem de pesca, com a turma organizada.": ["Your fishing trip, with your group organized.", "טיול הדיג שלכם, עם קבוצה מסודרת."],
-    "Escolha as datas, organize os pescadores por quarto e envie sua solicitação para a Flor de Lótus.": ["Choose dates, assign anglers to rooms and send your request to Flor de Lótus.", "בחרו תאריכים, חלקו את הדייגים לחדרים ושלחו בקשה לפלור דה לוטוס."],
-    "Grupo de excursão reunido no jardim da Pousada Flor de Lótus": ["Tour group gathered in the garden at Pousada Flor de Lótus", "קבוצת מטיילים בגינה של פוסאדה פלור דה לוטוס", "Grupo de excursión reunido en el jardín de Pousada Flor de Lótus"],
-    "A 3 minutos da praia a pé": ["A 3-minute walk from the beach", "שלוש דקות הליכה מהחוף", "A 3 minutos de la playa a pie"],
-    "Carrossel de fotos das pescarias": ["Fishing photo carousel", "קרוסלת תמונות הדיג"],
-    "Controles do carrossel": ["Carousel controls", "פקדי הקרוסלה"],
-    "Pausar": ["Pause", "השהיה"],
-    "Reproduzir": ["Play", "הפעלה"],
-
-    "SUA TURMA, SUA ESTADIA": ["YOUR GROUP, YOUR STAY", "הקבוצה שלכם, השהייה שלכם"],
-    "ORGANIZE SUA VIAGEM DE PESCA": ["PLAN YOUR FISHING TRIP", "תכננו את טיול הדיג שלכם"],
-    "Um quarto para cada parte da turma.": ["A room for everyone in your group.", "חדר לכל חלק מהקבוצה."],
-    "Escolha as datas, consulte os quartos disponíveis e organize os hóspedes do seu grupo no mesmo lugar.": ["Choose dates, check available rooms and arrange your group’s guests in one place.", "בחרו תאריכים, בדקו חדרים פנויים וארגנו את אורחי הקבוצה במקום אחד."],
-    "Selecione os quartos": ["Select rooms", "בחרו חדרים"],
-    "Distribua os hóspedes": ["Assign guests", "שבצו אורחים"],
-    "Escolher quartos para meu grupo": ["Choose rooms for my group", "בחירת חדרים לקבוצה שלי"],
-    "Prefere conversar com a pousada? Preencha o Fale Conosco logo abaixo.": ["Prefer to talk to the inn? Fill out the contact form below.", "מעדיפים לדבר עם בית ההארחה? מלאו את טופס יצירת הקשר למטה."],
-
-    "Cuidado com quem sai cedo para pescar:": ["A little care for early fishing departures:", "דואגים למי שיוצאים מוקדם לדוג:"],
-    "Itens do café da manhã antes do horário habitual, mediante solicitação com antecedência.": ["Selected breakfast items before the usual hours, by advance request.", "פריטים מארוחת הבוקר לפני השעה הרגילה, בתיאום מראש."],
-    "Café da manhã para quem sai mais cedo": ["Breakfast for early departures", "ארוחת בוקר ליוצאים מוקדם"],
-    "Vai sair de madrugada para pescar? Combinando com a pousada com antecedência, podemos deixar alguns itens do café da manhã preparados antes do horário habitual, para você sair alimentado.": ["Heading out before dawn to fish? Arrange it with the inn in advance and we can prepare some breakfast items before the usual hours, so you can eat before leaving.", "יוצאים לדוג לפנות בוקר? בתיאום מראש עם בית ההארחה נוכל להכין כמה פריטים מארוחת הבוקר לפני השעה הרגילה, כדי שתאכלו לפני היציאה."],
-    "Café, leite, misto quente, frutas e suco são algumas das opções que podem ser combinadas com a equipe.": ["Coffee, milk, toasted ham and cheese sandwiches, fruit and juice are some of the options you can arrange with the team.", "קפה, חלב, טוסט עם גבינה ונקניק, פירות ומיץ הם חלק מהאפשרויות שניתן לתאם עם הצוות."],
-    "Solicite com antecedência e combine o horário e os itens disponíveis. Esse atendimento antecipado inclui alguns itens, não o café da manhã completo.": ["Request in advance and agree on the time and available items. This early service includes selected items, rather than the full breakfast.", "בקשו מראש ותאמו את השעה ואת הפריטים הזמינים. השירות המוקדם כולל כמה פריטים ולא את ארוחת הבוקר המלאה."],
-
-    "Escolha os quartos e distribua os hóspedes no painel de grupos.": ["Choose rooms and assign guests in the group planner.", "בחרו חדרים ושבצו אורחים בלוח הקבוצות."],
-    "Prefere conversar com a pousada? Informe os dados da sua estadia.": ["Prefer to talk to the inn? Enter your stay details.", "מעדיפים לדבר עם בית ההארחה? מלאו את פרטי השהייה."],
-    "Check-in e check-out": ["Check-in and check-out", "צ׳ק-אין וצ׳ק-אאוט"],
-    "Escolha a data de entrada e a data de saída.": ["Choose your check-in and check-out dates.", "בחרו את תאריכי הכניסה והיציאה."],
-    "Quantidade de pessoas": ["Number of people", "מספר האנשים"],
-    "Data da viagem": ["Trip date", "תאריך הנסיעה"],
-    "VAMOS CONVERSAR": ["LET’S TALK", "בואו נדבר"],
-    "Converse com a pousada sobre a viagem do seu grupo de pescadores.": ["Talk to the inn about your fishing group’s trip.", "דברו עם בית ההארחה על הנסיעה של קבוצת הדייגים שלכם."],
-    "Conversar pelo WhatsApp": ["Chat on WhatsApp", "שיחה בוואטסאפ"],
-    "A conversa será aberta no WhatsApp em uma nova aba.": ["The conversation will open in WhatsApp in a new tab.", "השיחה תיפתח בוואטסאפ בלשונית חדשה."],
-    "Selecione um quarto e preencha os hóspedes na janela de edição.": ["Select a room and enter its guests in the editor.", "בחרו חדר ומלאו את פרטי האורחים בחלון העריכה."],
-    "DISTRIBUIÇÃO DOS HÓSPEDES": ["GUEST DISTRIBUTION", "חלוקת האורחים"],
-    "Hóspedes do quarto": ["Room guests", "אורחי החדר"],
-    "Hóspedes preenchidos": ["Guest details complete", "פרטי האורחים הושלמו"],
-    "Dados dos hóspedes pendentes": ["Guest details incomplete", "חסרים פרטי אורחים"],
-    "Editar hóspedes": ["Edit guests", "עריכת אורחים"],
-    "Preencher hóspedes": ["Add guest details", "מילוי פרטי אורחים"],
-    "Você pode fechar e continuar depois nesta página.": ["You can close this window and continue later on this page.", "אפשר לסגור את החלון ולהמשיך מאוחר יותר בעמוד זה."],
-    "Voltar aos quartos": ["Back to rooms", "חזרה לחדרים"],
-    "Concluir quarto": ["Finish room", "סיום מילוי החדר"],
-    "Fechar edição do quarto": ["Close room editor", "סגירת עריכת החדר"],
-    "Preencha os nomes, as idades das crianças e inclua pelo menos um adulto no quarto.": ["Enter all names and children’s ages, and include at least one adult in the room.", "מלאו את השמות ואת גילי הילדים, וכללו לפחות מבוגר אחד בחדר."],
-    "Complete os hóspedes dos quartos selecionados antes de conferir o orçamento.": ["Complete the guest details for all selected rooms before checking the quote.", "השלימו את פרטי האורחים בכל החדרים שנבחרו לפני בדיקת הצעת המחיר."],
-    "Boas viagens começam com boas companhias.": ["Good trips begin with good company.", "טיולים טובים מתחילים בחברה טובה."],
-    "Organize sua excursão, escolha as acomodações e prepare dias especiais em Itacaré.": ["Plan your group trip, choose your rooms and look forward to special days in Itacaré.", "תכננו את הטיול הקבוצתי, בחרו חדרים והתכוננו לימים מיוחדים באיטקרה."],
-    "Datas e responsável": ["Dates and organizer", "תאריכים ומארגן"],
-    "Escolha dos quartos": ["Choose your rooms", "בחירת חדרים"],
-    "Conferir e solicitar": ["Review and request", "בדיקה ושליחת בקשה"],
-    "Distribuição dos hóspedes": ["Guest distribution", "חלוקת האורחים"],
-    "O primeiro passo para reunir sua turma.": ["The first step to bringing your group together.", "הצעד הראשון למפגש של הקבוצה שלכם."],
-    "Revise os detalhes da viagem do seu grupo.": ["Review the details of your group trip.", "בדקו את פרטי הנסיעה של הקבוצה שלכם."],
-    "Noites": ["Nights", "לילות"],
-    "Freezer disponível para guardar os peixes durante a estadia.": ["Freezer available to store fish during your stay.", "מקפיא זמין לאחסון הדגים במהלך השהייה."],
-    "Ir para o conteúdo": ["Skip to content", "דלגו לתוכן"],
-    "Consultar hospedagem": ["Check accommodation", "בירור אירוח"],
-    "ITACARÉ · BAHIA / GRUPOS DE PESCA": ["ITACARÉ · BAHIA / FISHING GROUPS", "איטקרה · באהיה / קבוצות דיג"],
-    "Entre uma pescaria e outra, um lugar para reunir seu grupo e guardar boas memórias.": ["Between fishing trips, a place to gather your group and make lasting memories.", "בין מסעות הדיג, מקום למפגש קבוצתי ולזיכרונות טובים."],
-    "Conheça nossas histórias": ["Discover our stories", "גלו את הסיפורים שלנו"],
-    "Encontros, pescarias e boas histórias.": ["Gatherings, fishing trips and great stories.", "מפגשים, מסעות דיג וסיפורים טובים."],
-    "NOSSO ÁLBUM DE PESCARIAS": ["OUR FISHING ALBUM", "אלבום הדיג שלנו"],
-    "Gente de verdade.": ["Real people.", "אנשים אמיתיים."],
-    "Memórias que ficam.": ["Memories that last.", "זיכרונות שנשארים."],
-    "Registros compartilhados pelos pescadores que passaram pela pousada. Clique nas fotos para ver de perto.": ["Photos shared by anglers who stayed at the inn. Click a photo for a closer look.", "תמונות ששיתפו דייגים שהתארחו אצלנו. לחצו על תמונה לצפייה מקרוב."],
-    "Nosso álbum está sendo preparado. Em breve, novos registros das pescarias por aqui.": ["Our album is being prepared. New fishing photos will be shared here soon.", "האלבום שלנו בהכנה. תמונות דיג חדשות יופיעו כאן בקרוב."],
-    "O PRÓXIMO ENCONTRO PODE SER O SEU": ["THE NEXT GATHERING COULD BE YOURS", "המפגש הבא יכול להיות שלכם"],
-    "Traga sua turma.": ["Bring your group.", "בואו עם החברים."],
-    "A gente recebe vocês.": ["We look forward to welcoming you.", "נשמח לארח אתכם."],
-    "Consulte as datas e a hospedagem para o seu grupo de pescadores na Flor de Lótus.": ["Check dates and accommodation for your fishing group at Flor de Lótus.", "בררו תאריכים ואפשרויות אירוח לקבוצת הדיג שלכם בפלור דה לוטוס."],
-    "Conhecer quartos e disponibilidade": ["View rooms and availability", "צפו בחדרים ובזמינות"],
-    "Itacaré, Bahia · Boas histórias começam com uma boa estadia.": ["Itacaré, Bahia · Great stories begin with a great stay.", "איטקרה, באהיה · סיפורים טובים מתחילים באירוח טוב."],
-    "Fechar ×": ["Close ×", "סגירה ×"],
-    "(WhatsApp, abre em nova aba)": ["(WhatsApp, opens in a new tab)", "(וואטסאפ, נפתח בלשונית חדשה)"],
-    "Planeje sua excursão na Flor de Lótus.": ["Plan your group trip to Flor de Lótus.", "תכננו את הטיול הקבוצתי שלכם בפלור דה לוטוס."],
-    "Recebemos excursões em um lugar acolhedor para reunir seu grupo, descansar e aproveitar o melhor de Itacaré.": ["We welcome tour groups to a cozy place to gather, relax and enjoy the best of Itacaré.", "אנו מקבלים קבוצות מטיילים במקום נעים להתכנס, לנוח וליהנות מהמיטב של איטקרה."],
+    "Até 3 pessoas por quarto": [
+      "Up to 3 guests per room",
+      "עד 3 אורחים בחדר",
+      "Hasta 3 personas por habitación"
+    ],
+    "Até 6 pessoas por quarto": [
+      "Up to 6 guests per room",
+      "עד 6 אורחים בחדר",
+      "Hasta 6 personas por habitación"
+    ],
+    "ACOMODAÇÕES PARA REUNIR SUA TURMA": [
+      "ROOMS FOR YOUR GROUP",
+      "חדרים לקבוצה שלכם",
+      "ALOJAMIENTO PARA REUNIR A TU GRUPO"
+    ],
+    "Conforto para cada": [
+      "Comfort for every",
+      "נוחות לכל",
+      "Comodidad para cada"
+    ],
+    "parte do grupo.": [
+      "part of the group.",
+      "חלק מהקבוצה.",
+      "integrante del grupo."
+    ],
+    "Conheça algumas acomodações. A disponibilidade é consultada ao escolher as datas no painel de grupos.": [
+      "Explore some of our rooms. Check availability by selecting dates in the group planner.",
+      "הכירו כמה מהחדרים שלנו. בדקו זמינות בבחירת תאריכים בעמוד הקבוצות.",
+      "Conoce algunas de nuestras habitaciones. Puedes consultar la disponibilidad al elegir las fechas en el panel de grupos."
+    ],
+    "Carregando acomodações do catálogo…": [
+      "Loading rooms from the catalogue…",
+      "טוען חדרים מהקטלוג…",
+      "Cargando habitaciones del catálogo…"
+    ],
+    "Não foi possível carregar as acomodações.": [
+      "The rooms could not be loaded.",
+      "לא ניתן לטעון את החדרים.",
+      "No se pudieron cargar las habitaciones."
+    ],
+    "Falar com a pousada pelo WhatsApp": [
+      "Contact the inn on WhatsApp",
+      "צרו קשר עם בית האירוח בוואטסאפ",
+      "Hablar con la posada por WhatsApp"
+    ],
+    "DA ESCOLHA DOS QUARTOS À SOLICITAÇÃO": [
+      "FROM ROOM SELECTION TO YOUR REQUEST",
+      "מבחירת החדרים ועד שליחת הבקשה",
+      "DE LA ELECCIÓN DE HABITACIONES A LA SOLICITUD"
+    ],
+    "Informe a entrada e a saída da sua estadia.": [
+      "Enter your check-in and check-out dates.",
+      "הזינו את תאריכי הכניסה והיציאה.",
+      "Indica las fechas de entrada y salida de tu estancia."
+    ],
+    "Organize seu grupo": [
+      "Organize your group",
+      "ארגנו את הקבוצה",
+      "Organiza tu grupo"
+    ],
+    "Selecione os quartos e distribua os hóspedes.": [
+      "Select rooms and assign your guests.",
+      "בחרו חדרים וחלקו את האורחים.",
+      "Selecciona las habitaciones y distribuye a los huéspedes."
+    ],
+    "Envie a solicitação": [
+      "Send your request",
+      "שלחו את הבקשה",
+      "Envía la solicitud"
+    ],
+    "Aguarde a confirmação da pousada.": [
+      "Wait for confirmation from the inn.",
+      "המתינו לאישור מבית האירוח.",
+      "Espera la confirmación de la posada."
+    ],
+    "O envio da solicitação não confirma automaticamente a reserva.": [
+      "Sending a request does not automatically confirm a booking.",
+      "שליחת הבקשה אינה מאשרת את ההזמנה באופן אוטומטי.",
+      "Enviar la solicitud no confirma automáticamente la reserva."
+    ],
+    "QUEM JÁ SE HOSPEDOU": [
+      "FROM OUR GUESTS",
+      "מפי האורחים שלנו",
+      "QUIENES YA SE ALOJARON"
+    ],
+    "Ver avaliações dos hóspedes →": [
+      "Read guest reviews →",
+      "קראו חוות דעת של אורחים ←",
+      "Ver opiniones de los huéspedes →"
+    ],
+    "Prefere organizar os quartos agora ou conversar com a equipe? Escolha o caminho que combina com sua viagem.": [
+      "Would you like to organize rooms now or speak with our team? Choose what suits your trip.",
+      "רוצים לארגן את החדרים עכשיו או לדבר עם הצוות? בחרו בדרך המתאימה לנסיעה שלכם.",
+      "¿Prefieres organizar las habitaciones ahora o hablar con el equipo? Elige la opción que mejor se adapte a tu viaje."
+    ],
+    "Combine o café antecipado com antecedência.": [
+      "Arrange an early breakfast in advance.",
+      "תאמו ארוחת בוקר מוקדמת מראש.",
+      "Acuerda el desayuno anticipado con antelación."
+    ],
+    "Consulte a disponibilidade e as condições de uso do freezer.": [
+      "Ask about freezer availability and conditions of use.",
+      "בררו זמינות ותנאי שימוש במקפיא.",
+      "Consulta la disponibilidad y las condiciones de uso del congelador."
+    ],
+    "A hospedagem depende da confirmação da pousada.": [
+      "Your stay is subject to confirmation by the inn.",
+      "האירוח כפוף לאישור בית האירוח.",
+      "El alojamiento está sujeto a la confirmación de la posada."
+    ],
+    "HOSPEDAGEM PARA GRUPOS DE PESCA": [
+      "ACCOMMODATION FOR FISHING GROUPS",
+      "אירוח לקבוצות דיג",
+      "ALOJAMIENTO PARA GRUPOS DE PESCA"
+    ],
+    "Sua viagem de pesca, com a turma organizada.": [
+      "Your fishing trip, with your group organized.",
+      "טיול הדיג שלכם, עם קבוצה מסודרת.",
+      "Tu viaje de pesca, con el grupo organizado."
+    ],
+    "Escolha as datas, organize os pescadores por quarto e envie sua solicitação para a Flor de Lótus.": [
+      "Choose dates, assign anglers to rooms and send your request to Flor de Lótus.",
+      "בחרו תאריכים, חלקו את הדייגים לחדרים ושלחו בקשה לפלור דה לוטוס.",
+      "Elige las fechas, organiza a los pescadores por habitación y envía tu solicitud a Flor de Lótus."
+    ],
+    "Grupo de excursão reunido no jardim da Pousada Flor de Lótus": [
+      "Tour group gathered in the garden at Pousada Flor de Lótus",
+      "קבוצת מטיילים בגינה של פוסאדה פלור דה לוטוס",
+      "Grupo de excursión reunido en el jardín de Pousada Flor de Lótus"
+    ],
+    "A 3 minutos da praia a pé": [
+      "A 3-minute walk from the beach",
+      "שלוש דקות הליכה מהחוף",
+      "A 3 minutos de la playa a pie"
+    ],
+    "Carrossel de fotos das pescarias": [
+      "Fishing photo carousel",
+      "קרוסלת תמונות הדיג",
+      "Carrusel de fotos de pesca"
+    ],
+    "Controles do carrossel": [
+      "Carousel controls",
+      "פקדי הקרוסלה",
+      "Controles del carrusel"
+    ],
+    "Pausar": [
+      "Pause",
+      "השהיה",
+      "Pausar"
+    ],
+    "Reproduzir": [
+      "Play",
+      "הפעלה",
+      "Reproducir"
+    ],
+    "SUA TURMA, SUA ESTADIA": [
+      "YOUR GROUP, YOUR STAY",
+      "הקבוצה שלכם, השהייה שלכם",
+      "TU GRUPO, TU ESTANCIA"
+    ],
+    "ORGANIZE SUA VIAGEM DE PESCA": [
+      "PLAN YOUR FISHING TRIP",
+      "תכננו את טיול הדיג שלכם",
+      "ORGANIZA TU VIAJE DE PESCA"
+    ],
+    "Um quarto para cada parte da turma.": [
+      "A room for everyone in your group.",
+      "חדר לכל חלק מהקבוצה.",
+      "Una habitación para cada parte del grupo."
+    ],
+    "Escolha as datas, consulte os quartos disponíveis e organize os hóspedes do seu grupo no mesmo lugar.": [
+      "Choose dates, check available rooms and arrange your group’s guests in one place.",
+      "בחרו תאריכים, בדקו חדרים פנויים וארגנו את אורחי הקבוצה במקום אחד.",
+      "Elige las fechas, consulta las habitaciones disponibles y organiza a los huéspedes de tu grupo en un solo lugar."
+    ],
+    "Selecione os quartos": [
+      "Select rooms",
+      "בחרו חדרים",
+      "Selecciona las habitaciones"
+    ],
+    "Distribua os hóspedes": [
+      "Assign guests",
+      "שבצו אורחים",
+      "Distribuye a los huéspedes"
+    ],
+    "Escolher quartos para meu grupo": [
+      "Choose rooms for my group",
+      "בחירת חדרים לקבוצה שלי",
+      "Elegir habitaciones para mi grupo"
+    ],
+    "Prefere conversar com a pousada? Preencha o Fale Conosco logo abaixo.": [
+      "Prefer to talk to the inn? Fill out the contact form below.",
+      "מעדיפים לדבר עם בית ההארחה? מלאו את טופס יצירת הקשר למטה.",
+      "¿Prefieres hablar con la posada? Completa el formulario de contacto de abajo."
+    ],
+    "Cuidado com quem sai cedo para pescar:": [
+      "A little care for early fishing departures:",
+      "דואגים למי שיוצאים מוקדם לדוג:",
+      "Atención para quienes salen temprano a pescar:"
+    ],
+    "Itens do café da manhã antes do horário habitual, mediante solicitação com antecedência.": [
+      "Selected breakfast items before the usual hours, by advance request.",
+      "פריטים מארוחת הבוקר לפני השעה הרגילה, בתיאום מראש.",
+      "Algunos productos del desayuno están disponibles antes del horario habitual, previa solicitud."
+    ],
+    "Café da manhã para quem sai mais cedo": [
+      "Breakfast for early departures",
+      "ארוחת בוקר ליוצאים מוקדם",
+      "Desayuno para quienes salen más temprano"
+    ],
+    "Vai sair de madrugada para pescar? Combinando com a pousada com antecedência, podemos deixar alguns itens do café da manhã preparados antes do horário habitual, para você sair alimentado.": [
+      "Heading out before dawn to fish? Arrange it with the inn in advance and we can prepare some breakfast items before the usual hours, so you can eat before leaving.",
+      "יוצאים לדוג לפנות בוקר? בתיאום מראש עם בית ההארחה נוכל להכין כמה פריטים מארוחת הבוקר לפני השעה הרגילה, כדי שתאכלו לפני היציאה.",
+      "¿Vas a salir de madrugada a pescar? Si lo acuerdas con la posada con antelación, podemos preparar algunos productos del desayuno antes del horario habitual para que salgas después de comer."
+    ],
+    "Café, leite, misto quente, frutas e suco são algumas das opções que podem ser combinadas com a equipe.": [
+      "Coffee, milk, toasted ham and cheese sandwiches, fruit and juice are some of the options you can arrange with the team.",
+      "קפה, חלב, טוסט עם גבינה ונקניק, פירות ומיץ הם חלק מהאפשרויות שניתן לתאם עם הצוות.",
+      "Café, leche, sándwich de jamón y queso, frutas y zumo son algunas de las opciones que puedes acordar con el equipo."
+    ],
+    "Solicite com antecedência e combine o horário e os itens disponíveis. Esse atendimento antecipado inclui alguns itens, não o café da manhã completo.": [
+      "Request in advance and agree on the time and available items. This early service includes selected items, rather than the full breakfast.",
+      "בקשו מראש ותאמו את השעה ואת הפריטים הזמינים. השירות המוקדם כולל כמה פריטים ולא את ארוחת הבוקר המלאה.",
+      "Solicítalo con antelación y acuerda el horario y los productos disponibles. Este servicio anticipado incluye algunos productos, no el desayuno completo."
+    ],
+    "Escolha os quartos e distribua os hóspedes no painel de grupos.": [
+      "Choose rooms and assign guests in the group planner.",
+      "בחרו חדרים ושבצו אורחים בלוח הקבוצות.",
+      "Elige las habitaciones y distribuye a los huéspedes en el panel de grupos."
+    ],
+    "Prefere conversar com a pousada? Informe os dados da sua estadia.": [
+      "Prefer to talk to the inn? Enter your stay details.",
+      "מעדיפים לדבר עם בית ההארחה? מלאו את פרטי השהייה.",
+      "¿Prefieres hablar con la posada? Indica los datos de tu estancia."
+    ],
+    "Check-in e check-out": [
+      "Check-in and check-out",
+      "צ׳ק-אין וצ׳ק-אאוט",
+      "Entrada y salida"
+    ],
+    "Escolha a data de entrada e a data de saída.": [
+      "Choose your check-in and check-out dates.",
+      "בחרו את תאריכי הכניסה והיציאה.",
+      "Elige las fechas de entrada y salida."
+    ],
+    "Quantidade de pessoas": [
+      "Number of people",
+      "מספר האנשים",
+      "Número de personas"
+    ],
+    "Data da viagem": [
+      "Trip date",
+      "תאריך הנסיעה",
+      "Fecha del viaje"
+    ],
+    "VAMOS CONVERSAR": [
+      "LET’S TALK",
+      "בואו נדבר",
+      "HABLEMOS"
+    ],
+    "Converse com a pousada sobre a viagem do seu grupo de pescadores.": [
+      "Talk to the inn about your fishing group’s trip.",
+      "דברו עם בית ההארחה על הנסיעה של קבוצת הדייגים שלכם.",
+      "Habla con la posada sobre el viaje de tu grupo de pescadores."
+    ],
+    "Conversar pelo WhatsApp": [
+      "Chat on WhatsApp",
+      "שיחה בוואטסאפ",
+      "Chatear por WhatsApp"
+    ],
+    "A conversa será aberta no WhatsApp em uma nova aba.": [
+      "The conversation will open in WhatsApp in a new tab.",
+      "השיחה תיפתח בוואטסאפ בלשונית חדשה.",
+      "La conversación se abrirá en WhatsApp en una nueva pestaña."
+    ],
+    "Selecione um quarto e preencha os hóspedes na janela de edição.": [
+      "Select a room and enter its guests in the editor.",
+      "בחרו חדר ומלאו את פרטי האורחים בחלון העריכה.",
+      "Selecciona una habitación e introduce los datos de los huéspedes en la ventana de edición."
+    ],
+    "DISTRIBUIÇÃO DOS HÓSPEDES": [
+      "GUEST DISTRIBUTION",
+      "חלוקת האורחים",
+      "DISTRIBUCIÓN DE LOS HUÉSPEDES"
+    ],
+    "Hóspedes do quarto": [
+      "Room guests",
+      "אורחי החדר",
+      "Huéspedes de la habitación"
+    ],
+    "Hóspedes preenchidos": [
+      "Guest details complete",
+      "פרטי האורחים הושלמו",
+      "Datos de huéspedes completados"
+    ],
+    "Dados dos hóspedes pendentes": [
+      "Guest details incomplete",
+      "חסרים פרטי אורחים",
+      "Datos de huéspedes pendientes"
+    ],
+    "Editar hóspedes": [
+      "Edit guests",
+      "עריכת אורחים",
+      "Editar huéspedes"
+    ],
+    "Preencher hóspedes": [
+      "Add guest details",
+      "מילוי פרטי אורחים",
+      "Introducir huéspedes"
+    ],
+    "Você pode fechar e continuar depois nesta página.": [
+      "You can close this window and continue later on this page.",
+      "אפשר לסגור את החלון ולהמשיך מאוחר יותר בעמוד זה.",
+      "Puedes cerrar y continuar más tarde en esta página."
+    ],
+    "Voltar aos quartos": [
+      "Back to rooms",
+      "חזרה לחדרים",
+      "Volver a las habitaciones"
+    ],
+    "Concluir quarto": [
+      "Finish room",
+      "סיום מילוי החדר",
+      "Completar habitación"
+    ],
+    "Fechar edição do quarto": [
+      "Close room editor",
+      "סגירת עריכת החדר",
+      "Cerrar edición de la habitación"
+    ],
+    "Preencha os nomes, as idades das crianças e inclua pelo menos um adulto no quarto.": [
+      "Enter all names and children’s ages, and include at least one adult in the room.",
+      "מלאו את השמות ואת גילי הילדים, וכללו לפחות מבוגר אחד בחדר.",
+      "Completa los nombres y las edades de los niños e incluye al menos un adulto en la habitación."
+    ],
+    "Complete os hóspedes dos quartos selecionados antes de conferir o orçamento.": [
+      "Complete the guest details for all selected rooms before checking the quote.",
+      "השלימו את פרטי האורחים בכל החדרים שנבחרו לפני בדיקת הצעת המחיר.",
+      "Completa los datos de los huéspedes de las habitaciones seleccionadas antes de revisar el presupuesto."
+    ],
+    "Boas viagens começam com boas companhias.": [
+      "Good trips begin with good company.",
+      "טיולים טובים מתחילים בחברה טובה.",
+      "Los buenos viajes empiezan con buena compañía."
+    ],
+    "Organize sua excursão, escolha as acomodações e prepare dias especiais em Itacaré.": [
+      "Plan your group trip, choose your rooms and look forward to special days in Itacaré.",
+      "תכננו את הטיול הקבוצתי, בחרו חדרים והתכוננו לימים מיוחדים באיטקרה.",
+      "Organiza tu excursión, elige las habitaciones y prepara unos días especiales en Itacaré."
+    ],
+    "Datas e responsável": [
+      "Dates and organizer",
+      "תאריכים ומארגן",
+      "Fechas y responsable"
+    ],
+    "Escolha dos quartos": [
+      "Choose your rooms",
+      "בחירת חדרים",
+      "Elección de habitaciones"
+    ],
+    "Conferir e solicitar": [
+      "Review and request",
+      "בדיקה ושליחת בקשה",
+      "Revisar y solicitar"
+    ],
+    "Distribuição dos hóspedes": [
+      "Guest distribution",
+      "חלוקת האורחים",
+      "Distribución de los huéspedes"
+    ],
+    "O primeiro passo para reunir sua turma.": [
+      "The first step to bringing your group together.",
+      "הצעד הראשון למפגש של הקבוצה שלכם.",
+      "El primer paso para reunir a tu grupo."
+    ],
+    "Revise os detalhes da viagem do seu grupo.": [
+      "Review the details of your group trip.",
+      "בדקו את פרטי הנסיעה של הקבוצה שלכם.",
+      "Revisa los detalles del viaje de tu grupo."
+    ],
+    "Noites": [
+      "Nights",
+      "לילות",
+      "Noches"
+    ],
+    "Freezer disponível para guardar os peixes durante a estadia.": [
+      "Freezer available to store fish during your stay.",
+      "מקפיא זמין לאחסון הדגים במהלך השהייה.",
+      "Congelador disponible para guardar el pescado durante la estancia."
+    ],
+    "Ir para o conteúdo": [
+      "Skip to content",
+      "דלגו לתוכן",
+      "Ir al contenido"
+    ],
+    "Consultar hospedagem": [
+      "Check accommodation",
+      "בירור אירוח",
+      "Consultar alojamiento"
+    ],
+    "ITACARÉ · BAHIA / GRUPOS DE PESCA": [
+      "ITACARÉ · BAHIA / FISHING GROUPS",
+      "איטקרה · באהיה / קבוצות דיג",
+      "ITACARÉ · BAHÍA / GRUPOS DE PESCA"
+    ],
+    "Entre uma pescaria e outra, um lugar para reunir seu grupo e guardar boas memórias.": [
+      "Between fishing trips, a place to gather your group and make lasting memories.",
+      "בין מסעות הדיג, מקום למפגש קבוצתי ולזיכרונות טובים.",
+      "Entre una jornada de pesca y otra, un lugar para reunir a tu grupo y guardar buenos recuerdos."
+    ],
+    "Conheça nossas histórias": [
+      "Discover our stories",
+      "גלו את הסיפורים שלנו",
+      "Conoce nuestras historias"
+    ],
+    "Encontros, pescarias e boas histórias.": [
+      "Gatherings, fishing trips and great stories.",
+      "מפגשים, מסעות דיג וסיפורים טובים.",
+      "Encuentros, pesca y buenas historias."
+    ],
+    "NOSSO ÁLBUM DE PESCARIAS": [
+      "OUR FISHING ALBUM",
+      "אלבום הדיג שלנו",
+      "NUESTRO ÁLBUM DE PESCA"
+    ],
+    "Gente de verdade.": [
+      "Real people.",
+      "אנשים אמיתיים.",
+      "Gente de verdad."
+    ],
+    "Memórias que ficam.": [
+      "Memories that last.",
+      "זיכרונות שנשארים.",
+      "Recuerdos que perduran."
+    ],
+    "Registros compartilhados pelos pescadores que passaram pela pousada. Clique nas fotos para ver de perto.": [
+      "Photos shared by anglers who stayed at the inn. Click a photo for a closer look.",
+      "תמונות ששיתפו דייגים שהתארחו אצלנו. לחצו על תמונה לצפייה מקרוב.",
+      "Fotos compartidas por los pescadores que se alojaron en la posada. Haz clic para verlas de cerca."
+    ],
+    "Nosso álbum está sendo preparado. Em breve, novos registros das pescarias por aqui.": [
+      "Our album is being prepared. New fishing photos will be shared here soon.",
+      "האלבום שלנו בהכנה. תמונות דיג חדשות יופיעו כאן בקרוב.",
+      "Estamos preparando nuestro álbum. Pronto compartiremos nuevas fotos de pesca."
+    ],
+    "O PRÓXIMO ENCONTRO PODE SER O SEU": [
+      "THE NEXT GATHERING COULD BE YOURS",
+      "המפגש הבא יכול להיות שלכם",
+      "EL PRÓXIMO ENCUENTRO PUEDE SER EL TUYO"
+    ],
+    "Traga sua turma.": [
+      "Bring your group.",
+      "בואו עם החברים.",
+      "Trae a tu grupo."
+    ],
+    "A gente recebe vocês.": [
+      "We look forward to welcoming you.",
+      "נשמח לארח אתכם.",
+      "Nosotros los recibimos."
+    ],
+    "Consulte as datas e a hospedagem para o seu grupo de pescadores na Flor de Lótus.": [
+      "Check dates and accommodation for your fishing group at Flor de Lótus.",
+      "בררו תאריכים ואפשרויות אירוח לקבוצת הדיג שלכם בפלור דה לוטוס.",
+      "Consulta las fechas y el alojamiento para tu grupo de pescadores en Flor de Lótus."
+    ],
+    "Conhecer quartos e disponibilidade": [
+      "View rooms and availability",
+      "צפו בחדרים ובזמינות",
+      "Ver habitaciones y disponibilidad"
+    ],
+    "Itacaré, Bahia · Boas histórias começam com uma boa estadia.": [
+      "Itacaré, Bahia · Great stories begin with a great stay.",
+      "איטקרה, באהיה · סיפורים טובים מתחילים באירוח טוב.",
+      "Itacaré, Bahía · Las buenas historias empiezan con una buena estancia."
+    ],
+    "Fechar ×": [
+      "Close ×",
+      "סגירה ×",
+      "Cerrar ×"
+    ],
+    "(WhatsApp, abre em nova aba)": [
+      "(WhatsApp, opens in a new tab)",
+      "(וואטסאפ, נפתח בלשונית חדשה)",
+      "(WhatsApp, se abre en una nueva pestaña)"
+    ],
+    "Planeje sua excursão na Flor de Lótus.": [
+      "Plan your group trip to Flor de Lótus.",
+      "תכננו את הטיול הקבוצתי שלכם בפלור דה לוטוס.",
+      "Planifica tu excursión en Flor de Lótus."
+    ],
+    "Recebemos excursões em um lugar acolhedor para reunir seu grupo, descansar e aproveitar o melhor de Itacaré.": [
+      "We welcome tour groups to a cozy place to gather, relax and enjoy the best of Itacaré.",
+      "אנו מקבלים קבוצות מטיילים במקום נעים להתכנס, לנוח וליהנות מהמיטב של איטקרה.",
+      "Recibimos excursiones en un lugar acogedor donde reunir a tu grupo, descansar y disfrutar de lo mejor de Itacaré."
+    ],
     "(abrir consulta de disponibilidade)": [
       "(open availability search)",
-      "(פתיחת חיפוש זמינות)"
+      "(פתיחת חיפוש זמינות)",
+      "(abrir consulta de disponibilidad)"
     ],
     "(opcional)": [
       "(optional)",
-      "(לא חובה)"
+      "(לא חובה)",
+      "(opcional)"
     ],
     ". Confirme com a equipe as regras ainda não publicadas.": [
       ". Confirm any unpublished rules with the team.",
-      ". יש לברר עם הצוות כללים שטרם פורסמו."
+      ". יש לברר עם הצוות כללים שטרם פורסמו.",
+      ". Confirma con el equipo las normas que aún no se hayan publicado."
     ],
     "1 cama de casal": [
       "1 double bed",
-      "מיטה זוגית אחת"
+      "מיטה זוגית אחת",
+      "1 cama doble"
     ],
     "2 hóspedes, 1 quarto": [
       "2 guests, 1 room",
-      "2 אורחים, חדר אחד"
+      "2 אורחים, חדר אחד",
+      "2 huéspedes, 1 habitación"
     ],
     "4 praias + cachoeira": [
       "4 beaches + waterfall",
-      "4 חופים ומפל"
+      "4 חופים ומפל",
+      "4 playas + cascada"
     ],
     "A PRÓXIMA HISTÓRIA PODE SER A SUA": [
       "YOUR STORY COULD BE NEXT",
-      "הסיפור הבא יכול להיות שלכם"
+      "הסיפור הבא יכול להיות שלכם",
+      "LA PRÓXIMA HISTORIA PUEDE SER LA TUYA"
     ],
     "A SUA ESTADIA COMEÇA AQUI": [
       "YOUR STAY STARTS HERE",
-      "החופשה שלכם מתחילה כאן"
+      "החופשה שלכם מתחילה כאן",
+      "TU ESTANCIA EMPIEZA AQUÍ"
     ],
     "A acomodação oferece produtos de banho gratuitos e banheiro privativo com chuveiro. A varanda tem vista para o jardim, e o quarto conta com ar-condicionado e TV de tela plana.": [
       "The accommodation offers complimentary toiletries and a private bathroom with a shower. The balcony overlooks the garden, and the room includes air conditioning and a flat-screen TV.",
-      "החדר כולל מוצרי רחצה ללא תשלום וחדר רחצה פרטי עם מקלחת. מהמרפסת נשקף הגן, ובחדר יש מיזוג אוויר וטלוויזיה בעלת מסך שטוח."
+      "החדר כולל מוצרי רחצה ללא תשלום וחדר רחצה פרטי עם מקלחת. מהמרפסת נשקף הגן, ובחדר יש מיזוג אוויר וטלוויזיה בעלת מסך שטוח.",
+      "El alojamiento ofrece artículos de aseo gratuitos y baño privado con ducha. El balcón tiene vistas al jardín y la habitación dispone de aire acondicionado y TV de pantalla plana."
     ],
     "A disponibilidade para sua estadia está bloqueada para sua solicitação. A pousada precisa confirmar a estadia e combinar o pagamento; nenhum pagamento foi cobrado no site.": [
       "Your requested stay is being held for you. The inn must confirm the stay and arrange payment; no payment has been taken on the website.",
-      "התאריכים המבוקשים שמורים לבקשה שלכם. צוות בית ההארחה צריך לאשר את השהייה ולתאם את התשלום; לא נגבה תשלום באתר."
+      "התאריכים המבוקשים שמורים לבקשה שלכם. צוות בית ההארחה צריך לאשר את השהייה ולתאם את התשלום; לא נגבה תשלום באתר.",
+      "Las fechas de tu estancia están bloqueadas para tu solicitud. La posada debe confirmar la estancia y acordar el pago; no se ha realizado ningún cobro en el sitio."
     ],
     "A experiência de quem se sentiu em casa.": [
       "Stories from guests who felt at home.",
-      "חוויות של אורחים שהרגישו בבית."
+      "חוויות של אורחים שהרגישו בבית.",
+      "La experiencia de quienes se sintieron como en casa."
     ],
     "A melhor escolha para quem viaja com toda a família. Amplo espaço interno garantindo conforto para adultos e crianças, com todas as comodidades necessárias para se sentirem em casa.": [
       "A comfortable choice for the whole family, with plenty of space for adults and children and the amenities you need to feel at home.",
-      "בחירה נוחה לכל המשפחה, עם מרחב למבוגרים ולילדים ועם כל מה שצריך כדי להרגיש בבית."
+      "בחירה נוחה לכל המשפחה, עם מרחב למבוגרים ולילדים ועם כל מה שצריך כדי להרגיש בבית.",
+      "La mejor opción para quienes viajan con toda la familia. Amplio espacio interior que ofrece comodidad a adultos y niños, con todo lo necesario para sentirse como en casa."
     ],
     "A paisagem é só o começo.": [
       "The scenery is just the beginning.",
-      "הנוף הוא רק ההתחלה."
+      "הנוף הוא רק ההתחלה.",
+      "El paisaje es solo el comienzo."
     ],
     "A poucos minutos a pé da Praia da Concha, você encontra quartos com varanda, café da manhã em estilo buffet e espaços para descansar depois da praia. Aproveite a piscina, sinta a tranquilidade do jardim e deixe o resto com a gente.": [
       "Just a few minutes' walk from Concha Beach, you'll find rooms with balconies, a buffet breakfast and spaces to unwind after the beach. Enjoy the pool, relax in the garden and leave the rest to us.",
-      "במרחק כמה דקות הליכה מחוף קונשה מחכים לכם חדרים עם מרפסת, ארוחת בוקר בסגנון בופה ומקומות לנוח בהם אחרי הים. תיהנו מהבריכה ומשלוות הגן, והשאירו לנו את השאר."
+      "במרחק כמה דקות הליכה מחוף קונשה מחכים לכם חדרים עם מרפסת, ארוחת בוקר בסגנון בופה ומקומות לנוח בהם אחרי הים. תיהנו מהבריכה ומשלוות הגן, והשאירו לנו את השאר.",
+      "A pocos minutos a pie de Praia da Concha, encontrarás habitaciones con balcón, desayuno tipo bufé y espacios para descansar después de la playa. Disfruta de la piscina, siente la tranquilidad del jardín y déjanos el resto a nosotros."
     ],
     "A pousada": [
       "The inn",
-      "בית ההארחה"
+      "בית ההארחה",
+      "La posada"
     ],
     "A pousada aceita pets de pequeno porte.": [
       "The inn welcomes small pets.",
-      "בית ההארחה מקבל חיות מחמד קטנות."
+      "בית ההארחה מקבל חיות מחמד קטנות.",
+      "La posada admite mascotas pequeñas."
     ],
     "Acomodação para três pessoas": [
       "Accommodation for three guests",
-      "אירוח לשלושה אורחים"
+      "אירוח לשלושה אורחים",
+      "Alojamiento para tres personas"
     ],
     "Acomodação preparada para receber hóspedes": [
       "A room ready to welcome guests",
-      "חדר מוכן לקבלת אורחים"
+      "חדר מוכן לקבלת אורחים",
+      "Alojamiento preparado para recibir huéspedes"
     ],
     "Acomodações": [
       "Accommodation",
-      "חדרי האירוח"
+      "חדרי האירוח",
+      "Habitaciones"
     ],
     "Acompanhar em Minha conta": [
       "Track in My account",
@@ -186,31 +598,38 @@
     ],
     "Acompanhar minha solicitação": [
       "Track my request",
-      "מעקב אחר הבקשה שלי"
+      "מעקב אחר הבקשה שלי",
+      "Seguir mi solicitud"
     ],
     "Acompanhe a pousada": [
       "Follow the inn",
-      "עקבו אחרינו"
+      "עקבו אחרינו",
+      "Sigue a la posada"
     ],
     "Aconchego para desacelerar depois de um dia em Itacaré. São 17 m² com cama de casal, banheiro privativo e varanda com vista para o jardim — um convite ao descanso.": [
       "Unwind after a day in Itacaré. This cosy 17 m² room has a double bed, private bathroom and balcony overlooking the garden — an invitation to rest.",
-      "מקום נעים לנוח בו אחרי יום באיטקרה. בחדר ששטחו 17 מ״ר יש מיטה זוגית, חדר רחצה פרטי ומרפסת המשקיפה אל הגן — הזמנה למנוחה."
+      "מקום נעים לנוח בו אחרי יום באיטקרה. בחדר ששטחו 17 מ״ר יש מיטה זוגית, חדר רחצה פרטי ומרפסת המשקיפה אל הגן — הזמנה למנוחה.",
+      "Un lugar acogedor para desconectar después de un día en Itacaré. Son 17 m² con cama doble, baño privado y balcón con vistas al jardín: una invitación al descanso."
     ],
     "Adultos, crianças e quartos": [
       "Adults, children and rooms",
-      "מבוגרים, ילדים וחדרים"
+      "מבוגרים, ילדים וחדרים",
+      "Adultos, niños y habitaciones"
     ],
     "Agosto e setembro": [
       "August and September",
-      "אוגוסט וספטמבר"
+      "אוגוסט וספטמבר",
+      "Agosto y septiembre"
     ],
     "Ampliar fotos de Quarto Standard": [
       "Enlarge Standard Room photos",
-      "הגדלת תמונות החדר הסטנדרטי"
+      "הגדלת תמונות החדר הסטנדרטי",
+      "Ampliar fotos de Habitación Estándar"
     ],
     "Ampliar fotos de Quarto Superior": [
       "Enlarge Superior Room photos",
-      "הגדלת תמונות חדר הסופריור"
+      "הגדלת תמונות חדר הסופריור",
+      "Ampliar fotos de Habitación Superior"
     ],
     "Andar": [
       "Floor",
@@ -219,315 +638,393 @@
     ],
     "Antes de solicitar, consulte as": [
       "Before requesting a booking, check the",
-      "לפני שליחת בקשת ההזמנה, עיינו ב"
+      "לפני שליחת בקשת ההזמנה, עיינו ב",
+      "Antes de solicitar, consulta las"
     ],
     "Aproveite nossa área gourmet equipada para preparar aquele churrasco especial. Um espaço amplo, rústico e acolhedor para confraternizar com quem você ama.": [
       "Make the most of our barbecue area, equipped for preparing a special meal. A spacious, rustic and welcoming place to get together with the people you love.",
-      "תיהנו מאזור המנגל המאובזר להכנת ארוחה מיוחדת. מרחב כפרי ומזמין לבילוי עם האנשים שאתם אוהבים."
+      "תיהנו מאזור המנגל המאובזר להכנת ארוחה מיוחדת. מרחב כפרי ומזמין לבילוי עם האנשים שאתם אוהבים.",
+      "Disfruta de nuestra zona gastronómica equipada para preparar una barbacoa especial. Un espacio amplio, rústico y acogedor para compartir con tus seres queridos."
     ],
     "Após entrar, volte para conferir seus dados e solicitar a reserva.": [
       "After signing in, return to check your details and request the booking.",
-      "לאחר הכניסה, חזרו לבדוק את הפרטים ולשלוח את בקשת ההזמנה."
+      "לאחר הכניסה, חזרו לבדוק את הפרטים ולשלוח את בקשת ההזמנה.",
+      "Después de iniciar sesión, vuelve para revisar tus datos y solicitar la reserva."
     ],
     "Ar-condicionado": [
       "Air conditioning",
-      "מיזוג אוויר"
+      "מיזוג אוויר",
+      "Aire acondicionado"
     ],
     "Areia e coqueiros": [
       "Sand and palm trees",
-      "חול ועצי דקל"
+      "חול ועצי דקל",
+      "Arena y cocoteros"
     ],
     "As datas estão bloqueadas para sua solicitação. Aguarde o contato da pousada para confirmar a estadia e combinar o pagamento.": [
       "The dates are being held for your request. Please wait for the inn to contact you to confirm the stay and arrange payment.",
-      "התאריכים שמורים לבקשה שלכם. המתינו ליצירת קשר מהצוות לאישור השהייה ולתיאום התשלום."
+      "התאריכים שמורים לבקשה שלכם. המתינו ליצירת קשר מהצוות לאישור השהייה ולתיאום התשלום.",
+      "Las fechas están bloqueadas para tu solicitud. Espera a que la posada se ponga en contacto para confirmar la estancia y acordar el pago."
     ],
     "Atualizar consulta": [
       "Refresh search",
-      "עדכון החיפוש"
+      "עדכון החיפוש",
+      "Actualizar consulta"
     ],
     "Avaliações": [
       "Reviews",
-      "חוות דעת"
+      "חוות דעת",
+      "Opiniones"
     ],
     "Avaliações dos": [
       "Reviews from",
-      "חוות דעת של"
+      "חוות דעת של",
+      "Opiniones de los"
     ],
     "Avaliações dos Hóspedes": [
       "Guest reviews",
-      "חוות דעת אורחים"
+      "חוות דעת אורחים",
+      "Opiniones de los huéspedes"
     ],
     "Avaliações dos hóspedes | Flor de Lótus": [
       "Guest reviews · Flor de Lótus",
-      "חוות דעת אורחים · Flor de Lótus"
+      "חוות דעת אורחים · Flor de Lótus",
+      "Opiniones de los huéspedes | Flor de Lótus"
     ],
     "Bahia · Brasil": [
       "Bahia · Brazil",
-      "באהיה · ברזיל"
+      "באהיה · ברזיל",
+      "Bahía · Brasil"
     ],
     "Banheiro privativo": [
       "Private bathroom",
-      "חדר רחצה פרטי"
+      "חדר רחצה פרטי",
+      "Baño privado"
     ],
     "Bem-vindo à Flor de Lótus": [
       "Welcome to Flor de Lótus",
-      "ברוכים הבאים ל־Flor de Lótus"
+      "ברוכים הבאים ל־Flor de Lótus",
+      "Bienvenido a Flor de Lótus"
     ],
     "Buscar avaliações por nome ou comentário": [
       "Search reviews by name or comment",
-      "חיפוש חוות דעת לפי שם או תגובה"
+      "חיפוש חוות דעת לפי שם או תגובה",
+      "Buscar opiniones por nombre o comentario"
     ],
     "Buscar destino": [
       "Search destinations",
-      "חיפוש יעד"
+      "חיפוש יעד",
+      "Buscar destino"
     ],
     "Buscar · 2 hóspedes · 1 quarto": [
       "Search · 2 guests · 1 room",
-      "חיפוש · 2 אורחים · חדר אחד"
+      "חיפוש · 2 אורחים · חדר אחד",
+      "Buscar · 2 huéspedes · 1 habitación"
     ],
     "Busque uma experiência…": [
       "Find an experience…",
-      "חיפוש חוויה…"
+      "חיפוש חוויה…",
+      "Busca una experiencia…"
     ],
     "CADA PLATAFORMA, SUA ESCALA": [
       "EACH PLATFORM HAS ITS OWN SCALE",
-      "לכל פלטפורמה סולם דירוג משלה"
+      "לכל פלטפורמה סולם דירוג משלה",
+      "CADA PLATAFORMA, SU ESCALA"
     ],
     "Cachoeira": [
       "Waterfall",
-      "מפל"
+      "מפל",
+      "Cascada"
     ],
     "Cachoeiras": [
       "Waterfalls",
-      "מפלים"
+      "מפלים",
+      "Cascadas"
     ],
     "Café da manhã incluso": [
       "Breakfast included",
-      "ארוחת בוקר כלולה"
+      "ארוחת בוקר כלולה",
+      "Desayuno incluido"
     ],
     "Caminhada pela cidade": [
       "A walk through town",
-      "טיול בעיר"
+      "טיול בעיר",
+      "Paseo por la ciudad"
     ],
     "Carregando acomodações…": [
       "Loading accommodation…",
-      "טעינת חדרי האירוח…"
+      "טעינת חדרי האירוח…",
+      "Cargando habitaciones…"
     ],
     "Carregando informações da pousada…": [
       "Loading information about the inn…",
-      "טעינת מידע על בית ההארחה…"
+      "טעינת מידע על בית ההארחה…",
+      "Cargando información de la posada…"
     ],
     "Carregando pacotes…": [
       "Loading packages…",
-      "טעינת החבילות…"
+      "טעינת החבילות…",
+      "Cargando paquetes…"
     ],
     "Churrasqueira": [
       "Barbecue area",
-      "אזור מנגל"
+      "אזור מנגל",
+      "Barbacoa"
     ],
     "Chuveiro": [
       "Shower",
-      "מקלחת"
+      "מקלחת",
+      "Ducha"
     ],
     "Clima agradável com Split silencioso": [
       "Comfortable climate with a quiet split air conditioner",
-      "מיזוג שקט ונעים"
+      "מיזוג שקט ונעים",
+      "Temperatura agradable con aire acondicionado split silencioso"
     ],
     "Combine a Praia de Jeribucaçu com as cachoeiras da Usina e da Arruda. Um convite para alternar água doce, mar e caminhos cercados de verde.": [
       "Combine Jeribucaçu Beach with the Usina and Arruda waterfalls. Alternate between freshwater, the sea and paths surrounded by greenery.",
-      "שלבו ביקור בחוף ז׳ריבוקאסו עם מפלי אוזינה וארודה. הזדמנות ליהנות לסירוגין ממים מתוקים, מהים ומשבילים מוקפים בירק."
+      "שלבו ביקור בחוף ז׳ריבוקאסו עם מפלי אוזינה וארודה. הזדמנות ליהנות לסירוגין ממים מתוקים, מהים ומשבילים מוקפים בירק.",
+      "Combina Praia de Jeribucaçu con las cascadas de Usina y Arruda. Una invitación a alternar agua dulce, mar y senderos entre la vegetación."
     ],
     "Como chegar": [
       "Getting here",
-      "איך מגיעים"
+      "איך מגיעים",
+      "Cómo llegar"
     ],
     "Como podemos chamar você?": [
       "What should we call you?",
-      "איך קוראים לכם?"
+      "איך קוראים לכם?",
+      "¿Cómo te llamas?"
     ],
     "Comodidades": [
       "Amenities",
-      "מתקנים ואבזור"
+      "מתקנים ואבזור",
+      "Servicios"
     ],
     "Compartilhar": [
       "Share",
-      "שיתוף"
+      "שיתוף",
+      "Compartir"
     ],
     "Compartilhar a pousada": [
       "Share the inn",
-      "שיתוף בית ההארחה"
+      "שיתוף בית ההארחה",
+      "Compartir la posada"
     ],
     "Compartilhar link da pousada": [
       "Share a link to the inn",
-      "שיתוף קישור לבית ההארחה"
+      "שיתוף קישור לבית ההארחה",
+      "Compartir enlace de la posada"
     ],
     "Conexão Wi-Fi de alta velocidade": [
       "High-speed Wi-Fi",
-      "אינטרנט אלחוטי מהיר"
+      "אינטרנט אלחוטי מהיר",
+      "Conexión wifi de alta velocidad"
     ],
     "Conforto e silêncio com ar Split": [
       "Comfort and quiet with split air conditioning",
-      "נוחות ושקט עם מיזוג אוויר"
+      "נוחות ושקט עם מיזוג אוויר",
+      "Comodidad y silencio con aire acondicionado split"
     ],
     "Conheça Itacaré": [
       "Discover Itacaré",
-      "גלו את איטקרה"
+      "גלו את איטקרה",
+      "Conoce Itacaré"
     ],
     "Conheça a pousada em imagens": [
       "Discover the inn in pictures",
-      "גלו את בית ההארחה בתמונות"
+      "גלו את בית ההארחה בתמונות",
+      "Conoce la posada en imágenes"
     ],
     "Conheça as experiências de quem escolheu a Flor de Lótus para viver Itacaré.": [
       "Discover the experiences of guests who chose Flor de Lótus for their stay in Itacaré.",
-      "גלו את חוויות האורחים שבחרו ב־Flor de Lótus לחופשה באיטקרה."
+      "גלו את חוויות האורחים שבחרו ב־Flor de Lótus לחופשה באיטקרה.",
+      "Conoce las experiencias de quienes eligieron Flor de Lótus para vivir Itacaré."
     ],
     "Conheça as notas registradas pela pousada e confira cada plataforma para ver as informações mais recentes.": [
       "See the ratings recorded by the inn and visit each platform for the latest information.",
-      "עיינו בדירוגים שנרשמו על ידי בית ההארחה ובדקו בכל פלטפורמה את המידע העדכני ביותר."
+      "עיינו בדירוגים שנרשמו על ידי בית ההארחה ובדקו בכל פלטפורמה את המידע העדכני ביותר.",
+      "Consulta las puntuaciones registradas por la posada y visita cada plataforma para ver la información más reciente."
     ],
     "Conheça nossas acomodações e escolha o seu refúgio perfeito.": [
       "Explore our accommodation and choose your perfect retreat.",
-      "הכירו את חדרי האירוח ובחרו את המקום המושלם למנוחה."
+      "הכירו את חדרי האירוח ובחרו את המקום המושלם למנוחה.",
+      "Conoce nuestras habitaciones y elige tu refugio perfecto."
     ],
     "Conheça os quartos": [
       "Explore the rooms",
-      "גלו את החדרים"
+      "גלו את החדרים",
+      "Conoce las habitaciones"
     ],
     "Consultar disponibilidade": [
       "Check availability",
-      "בדיקת זמינות"
+      "בדיקת זמינות",
+      "Consultar disponibilidad"
     ],
     "Consultar outras datas": [
       "Check other dates",
-      "בדיקת תאריכים אחרים"
+      "בדיקת תאריכים אחרים",
+      "Consultar otras fechas"
     ],
     "Contato": [
       "Contact",
-      "יצירת קשר"
+      "יצירת קשר",
+      "Contacto"
     ],
     "Conte o que você gostaria de conhecer. A equipe da Flor de Lótus pode ajudar você a planejar os próximos dias em Itacaré.": [
       "Tell us what you'd like to discover. The Flor de Lótus team can help you plan your next days in Itacaré.",
-      "ספרו לנו מה תרצו להכיר. צוות Flor de Lótus יכול לעזור לכם לתכנן את הימים הבאים באיטקרה."
+      "ספרו לנו מה תרצו להכיר. צוות Flor de Lótus יכול לעזור לכם לתכנן את הימים הבאים באיטקרה.",
+      "Cuéntanos qué te gustaría conocer. El equipo de Flor de Lótus puede ayudarte a planificar tus próximos días en Itacaré."
     ],
     "Continuar no WhatsApp": [
       "Continue on WhatsApp",
-      "המשך ב־WhatsApp"
+      "המשך ב־WhatsApp",
+      "Continuar en WhatsApp"
     ],
     "Continuar no WhatsApp ↗": [
       "Continue on WhatsApp ↗",
-      "המשך ב־WhatsApp ↗"
+      "המשך ב־WhatsApp ↗",
+      "Continuar en WhatsApp ↗"
     ],
     "Continuar preenchendo": [
       "Continue filling in",
-      "המשך מילוי הפרטים"
+      "המשך מילוי הפרטים",
+      "Seguir completando"
     ],
     "Conversar com a pousada": [
       "Talk to the inn",
-      "דברו איתנו"
+      "דברו איתנו",
+      "Hablar con la posada"
     ],
     "Converse com a pousada": [
       "Talk to the inn",
-      "דברו איתנו"
+      "דברו איתנו",
+      "Habla con la posada"
     ],
     "Copiar link": [
       "Copy link",
-      "העתקת קישור"
+      "העתקת קישור",
+      "Copiar enlace"
     ],
     "Copie este link e envie para quem vai viajar com você": [
       "Copy this link and send it to your travel companions",
-      "העתיקו את הקישור ושלחו אותו לשותפים שלכם לנסיעה"
+      "העתיקו את הקישור ושלחו אותו לשותפים שלכם לנסיעה",
+      "Copia este enlace y envíaselo a tus compañeros de viaje"
     ],
     "Crianças de até 5 anos não pagam, mas contam na lotação. Informe a idade na data da entrada.": [
       "Children aged 5 and under stay free, but count towards room capacity. Enter their age on the check-in date.",
-      "ילדים עד גיל 5 מתארחים ללא תשלום, אך נכללים בתפוסת החדר. ציינו את גילם בתאריך ההגעה."
+      "ילדים עד גיל 5 מתארחים ללא תשלום, אך נכללים בתפוסת החדר. ציינו את גילם בתאריך ההגעה.",
+      "Los niños de hasta 5 años no pagan, pero cuentan para la capacidad. Indica su edad en la fecha de entrada."
     ],
     "Cultura do surfe": [
       "Surf culture",
-      "תרבות הגלישה"
+      "תרבות הגלישה",
+      "Cultura del surf"
     ],
     "DIAS PARA DESCOBRIR": [
       "DAYS OF DISCOVERY",
-      "ימים של גילוי"
+      "ימים של גילוי",
+      "DÍAS PARA DESCUBRIR"
     ],
     "Datas": [
       "Dates",
-      "תאריכים"
+      "תאריכים",
+      "Fechas"
     ],
     "Deixe seu nome e telefone. A gente continua a conversa pelo WhatsApp.": [
       "Leave your name and phone number. We'll continue the conversation on WhatsApp.",
-      "השאירו שם ומספר טלפון, ונמשיך את השיחה ב־WhatsApp."
+      "השאירו שם ומספר טלפון, ונמשיך את השיחה ב־WhatsApp.",
+      "Déjanos tu nombre y teléfono. Continuamos la conversación por WhatsApp."
     ],
     "Desacelere ao ar livre.": [
       "Slow down outdoors.",
-      "האטו את הקצב באוויר הפתוח."
+      "האטו את הקצב באוויר הפתוח.",
+      "Desconecta al aire libre."
     ],
     "Desafie seus amigos ou familiares para uma partida descontraída. O ambiente perfeito para fechar a noite com boas risadas após os passeios por Itacaré.": [
       "Challenge your friends or family to a friendly game. The perfect setting to end the evening with a few laughs after exploring Itacaré.",
-      "הזמינו חברים או בני משפחה למשחק ידידותי. מקום מושלם לסיים בו את הערב בחיוכים אחרי הטיולים באיטקרה."
+      "הזמינו חברים או בני משפחה למשחק ידידותי. מקום מושלם לסיים בו את הערב בחיוכים אחרי הטיולים באיטקרה.",
+      "Reta a tus amigos o familiares a una partida distendida. El ambiente perfecto para terminar la noche entre risas después de recorrer Itacaré."
     ],
     "Descubra Itacaré": [
       "Discover Itacaré",
-      "גלו את איטקרה"
+      "גלו את איטקרה",
+      "Descubre Itacaré"
     ],
     "Descubra a pousada": [
       "Discover the inn",
-      "גלו את בית ההארחה"
+      "גלו את בית ההארחה",
+      "Descubre la posada"
     ],
     "Descubra o melhor de Itacaré.": [
       "Discover the best of Itacaré.",
-      "גלו את המיטב של איטקרה."
+      "גלו את המיטב של איטקרה.",
+      "Descubre lo mejor de Itacaré."
     ],
     "Destaques do quarto": [
       "Room highlights",
-      "עיקרי החדר"
+      "עיקרי החדר",
+      "Lo más destacado de la habitación"
     ],
     "Detalhes da acomodação com cama e toalhas": [
       "Room details with bed and towels",
-      "פרטי החדר, המיטה והמגבות"
+      "פרטי החדר, המיטה והמגבות",
+      "Detalles del alojamiento con cama y toallas"
     ],
     "ESTAMOS POR AQUI": [
       "WE'RE HERE FOR YOU",
-      "אנחנו כאן בשבילכם"
+      "אנחנו כאן בשבילכם",
+      "ESTAMOS AQUÍ"
     ],
     "Encontre relatos sobre acolhimento, descanso e os pequenos momentos da estadia.": [
       "Find stories about warm welcomes, rest and the little moments of a stay.",
-      "קראו סיפורים על קבלת פנים חמה, מנוחה והרגעים הקטנים של החופשה."
+      "קראו סיפורים על קבלת פנים חמה, מנוחה והרגעים הקטנים של החופשה.",
+      "Encuentra opiniones sobre la hospitalidad, el descanso y los pequeños momentos de la estancia."
     ],
     "Encontre seu próximo passeio": [
       "Find your next outing",
-      "מצאו את הטיול הבא שלכם"
+      "מצאו את הטיול הבא שלכם",
+      "Encuentra tu próxima excursión"
     ],
     "Encontre seu quarto": [
       "Find your room",
-      "מצאו את החדר שלכם"
+      "מצאו את החדר שלכם",
+      "Encuentra tu habitación"
     ],
     "Encontre seu refúgio.": [
       "Find your retreat.",
-      "מצאו את הפינה שלכם."
+      "מצאו את הפינה שלכם.",
+      "Encuentra tu refugio."
     ],
     "Encontre seus dias de descanso.": [
       "Find your days of rest.",
-      "מצאו את ימי המנוחה שלכם."
+      "מצאו את ימי המנוחה שלכם.",
+      "Encuentra tus días de descanso."
     ],
     "Encontre um lugar…": [
       "Find a place…",
-      "חפשו מקום…"
+      "חפשו מקום…",
+      "Encuentra un lugar…"
     ],
     "Encontre um motivo a mais para aproveitar Itacaré.": [
       "One more reason to enjoy Itacaré.",
-      "עוד סיבה ליהנות מאיטקרה."
+      "עוד סיבה ליהנות מאיטקרה.",
+      "Encuentra un motivo más para disfrutar de Itacaré."
     ],
     "Encontro com as baleias": [
       "Whale watching",
-      "צפייה בלווייתנים"
+      "צפייה בלווייתנים",
+      "Encuentro con las ballenas"
     ],
     "Encontro do rio com o mar": [
       "Where the river meets the sea",
-      "המקום שבו הנהר פוגש את הים"
+      "המקום שבו הנהר פוגש את הים",
+      "Encuentro del río con el mar"
     ],
     "Entendi": [
       "Got it",
-      "הבנתי"
+      "הבנתי",
+      "Entendido"
     ],
     "Entrada": [
       "Check-in",
@@ -536,7 +1033,8 @@
     ],
     "Entrada da Pousada Flor de Lótus": [
       "Entrance to Pousada Flor de Lótus",
-      "הכניסה לבית ההארחה Flor de Lótus"
+      "הכניסה לבית ההארחה Flor de Lótus",
+      "Entrada de la Pousada Flor de Lótus"
     ],
     "Entrar com Google": [
       "Sign in with Google",
@@ -545,35 +1043,43 @@
     ],
     "Entrar com Google para continuar": [
       "Sign in with Google to continue",
-      "כדי להמשיך, היכנסו עם Google"
+      "כדי להמשיך, היכנסו עם Google",
+      "Iniciar sesión con Google para continuar"
     ],
     "Entre com Google para registrar a solicitação na sua conta. Depois de entrar, volte a esta aba para continuar.": [
       "Sign in with Google to save the request to your account. After signing in, return to this tab to continue.",
-      "היכנסו עם Google כדי לשמור את הבקשה בחשבון שלכם. לאחר הכניסה, חזרו ללשונית זו כדי להמשיך."
+      "היכנסו עם Google כדי לשמור את הבקשה בחשבון שלכם. לאחר הכניסה, חזרו ללשונית זו כדי להמשיך.",
+      "Inicia sesión con Google para registrar la solicitud en tu cuenta. Después, vuelve a esta pestaña para continuar."
     ],
     "Entre dias de praia e momentos de descanso, ficam histórias. Conheça os relatos de hóspedes que passaram pela Flor de Lótus.": [
       "Between beach days and moments of rest, memories remain. Read the stories of guests who have stayed at Flor de Lótus.",
-      "בין ימים בחוף לרגעי מנוחה נשארים זיכרונות. קראו את הסיפורים של אורחים שהתארחו ב־Flor de Lótus."
+      "בין ימים בחוף לרגעי מנוחה נשארים זיכרונות. קראו את הסיפורים של אורחים שהתארחו ב־Flor de Lótus.",
+      "Entre días de playa y momentos de descanso, quedan historias. Conoce las opiniones de los huéspedes que se alojaron en Flor de Lótus."
     ],
     "Entre o mar e a natureza.": [
       "Between the sea and nature.",
-      "בין הים לטבע."
+      "בין הים לטבע.",
+      "Entre el mar y la naturaleza."
     ],
     "Entre o verde da mata e o azul do mar, a Ribeira oferece um belo cenário para aproveitar um dia ao ar livre.": [
       "Between green forest and blue sea, Ribeira offers a lovely setting for a day outdoors.",
-      "בין היער הירוק לים הכחול, ריביירה מציעה נוף יפה לבילוי יום באוויר הפתוח."
+      "בין היער הירוק לים הכחול, ריביירה מציעה נוף יפה לבילוי יום באוויר הפתוח.",
+      "Entre el verde del bosque y el azul del mar, Ribeira ofrece un hermoso paisaje para disfrutar de un día al aire libre."
     ],
     "Entre o verde do jardim e a brisa de Itacaré, a Flor de Lótus é um convite para viver dias mais leves.": [
       "Between the green garden and the breeze of Itacaré, Flor de Lótus invites you to enjoy lighter days.",
-      "בין הגן הירוק לרוח של איטקרה, Flor de Lótus מזמין אתכם ליהנות מימים רגועים יותר."
+      "בין הגן הירוק לרוח של איטקרה, Flor de Lótus מזמין אתכם ליהנות מימים רגועים יותר.",
+      "Entre el verde del jardín y la brisa de Itacaré, Flor de Lótus es una invitación a vivir días más tranquilos."
     ],
     "Entre para continuar sua reserva": [
       "Sign in to continue your booking",
-      "היכנסו כדי להמשיך בהזמנה"
+      "היכנסו כדי להמשיך בהזמנה",
+      "Inicia sesión para continuar con tu reserva"
     ],
     "Entre um mergulho e outro, escolha um roteiro para descobrir novos lados de Itacaré.": [
       "Between swims, choose an outing to discover another side of Itacaré.",
-      "בין שחייה לשחייה, בחרו טיול שיחשוף בפניכם צד נוסף של איטקרה."
+      "בין שחייה לשחייה, בחרו טיול שיחשוף בפניכם צד נוסף של איטקרה.",
+      "Entre un baño y otro, elige un recorrido para descubrir nuevas facetas de Itacaré."
     ],
     "Escolha a entrada": [
       "Choose check-in",
@@ -582,7 +1088,8 @@
     ],
     "Escolha a praia:": [
       "Choose a beach:",
-      "בחרו חוף:"
+      "בחרו חוף:",
+      "Elige la playa:"
     ],
     "Escolha as datas": [
       "Choose your dates",
@@ -591,187 +1098,233 @@
     ],
     "Escolha as datas para ver os preços": [
       "Choose dates to see prices",
-      "בחרו תאריכים להצגת מחירים"
+      "בחרו תאריכים להצגת מחירים",
+      "Elige las fechas para ver los precios"
     ],
     "Escolha entrada e saída": [
       "Choose check-in and check-out",
-      "בחרו תאריכי הגעה ועזיבה"
+      "בחרו תאריכי הגעה ועזיבה",
+      "Elige la entrada y la salida"
     ],
     "Escolha seu quarto": [
       "Choose your room",
-      "בחרו את החדר שלכם"
+      "בחרו את החדר שלכם",
+      "Elige tu habitación"
     ],
     "Escolha seu quarto e venha descobrir os detalhes que tornam uma estadia especial.": [
       "Choose your room and discover the details that make a stay special.",
-      "בחרו את החדר שלכם וגלו את הפרטים שהופכים חופשה למיוחדת."
+      "בחרו את החדר שלכם וגלו את הפרטים שהופכים חופשה למיוחדת.",
+      "Elige tu habitación y ven a descubrir los detalles que hacen especial una estancia."
     ],
     "Escolha um lugar, explore as fotos e deixe a paisagem inspirar os seus dias.": [
       "Choose a place, explore the photos and let the scenery inspire your stay.",
-      "בחרו מקום, עיינו בתמונות ותנו לנוף להעניק השראה לחופשה שלכם."
+      "בחרו מקום, עיינו בתמונות ותנו לנוף להעניק השראה לחופשה שלכם.",
+      "Elige un lugar, explora las fotos y deja que el paisaje inspire tus días."
     ],
     "Escolha um momento para descobrir mais.": [
       "Choose a moment to discover more.",
-      "בחרו רגע וגלו עוד."
+      "בחרו רגע וגלו עוד.",
+      "Elige un momento para descubrir más."
     ],
     "Escolher foto": [
       "Choose photo",
-      "בחירת תמונה"
+      "בחירת תמונה",
+      "Elegir foto"
     ],
     "Escolher quarto": [
       "Choose a room",
-      "בחירת חדר"
+      "בחירת חדר",
+      "Elegir habitación"
     ],
     "Estacionamento rotativo": [
       "Parking subject to availability",
-      "חניה על בסיס מקום פנוי"
+      "חניה על בסיס מקום פנוי",
+      "Aparcamiento sujeto a disponibilidad"
     ],
     "Estamos por aqui": [
       "We're here for you",
-      "אנחנו כאן בשבילכם"
+      "אנחנו כאן בשבילכם",
+      "Estamos aquí"
     ],
     "Ex.: 2": [
       "E.g. 2",
-      "לדוגמה: 2"
+      "לדוגמה: 2",
+      "Ej.: 2"
     ],
     "Experiências para levar na memória": [
       "Experiences to remember",
-      "חוויות שיישארו בזיכרון"
+      "חוויות שיישארו בזיכרון",
+      "Experiencias para recordar"
     ],
     "Experiências que inspiram confiança.": [
       "Experiences that inspire trust.",
-      "חוויות שמעוררות אמון."
+      "חוויות שמעוררות אמון.",
+      "Experiencias que inspiran confianza."
     ],
     "Explore Itacaré": [
       "Explore Itacaré",
-      "גלו את איטקרה"
+      "גלו את איטקרה",
+      "Explora Itacaré"
     ],
     "Explore a estadia": [
       "Explore your stay",
-      "גלו את אפשרויות האירוח"
+      "גלו את אפשרויות האירוח",
+      "Explora la estancia"
     ],
     "Explore a pousada": [
       "Explore the inn",
-      "גלו את בית ההארחה"
+      "גלו את בית ההארחה",
+      "Explora la posada"
     ],
     "Explore a área de lazer": [
       "Explore the leisure area",
-      "גלו את אזור הפנאי"
+      "גלו את אזור הפנאי",
+      "Explora la zona de ocio"
     ],
     "Fale Conosco": [
       "Contact us",
-      "צרו קשר"
+      "צרו קשר",
+      "Contáctanos"
     ],
     "Fale conosco": [
       "Contact us",
-      "צרו קשר"
+      "צרו קשר",
+      "Contáctanos"
     ],
     "Fale conosco pelo WhatsApp": [
       "Contact us on WhatsApp",
-      "צרו קשר ב־WhatsApp"
+      "צרו קשר ב־WhatsApp",
+      "Contáctanos por WhatsApp"
     ],
     "Fechar compartilhamento": [
       "Close sharing",
-      "סגירת חלון השיתוף"
+      "סגירת חלון השיתוף",
+      "Cerrar opciones para compartir"
     ],
     "Fechar confirmação": [
       "Close confirmation",
-      "סגירת האישור"
+      "סגירת האישור",
+      "Cerrar confirmación"
     ],
     "Fechar consulta": [
       "Close availability search",
-      "סגירת חיפוש הזמינות"
+      "סגירת חיפוש הזמינות",
+      "Cerrar consulta"
     ],
     "Fechar detalhes": [
       "Close details",
-      "סגירת הפרטים"
+      "סגירת הפרטים",
+      "Cerrar detalles"
     ],
     "Fechar detalhes de Churrasqueira": [
       "Close barbecue area details",
-      "סגירת פרטי אזור המנגל"
+      "סגירת פרטי אזור המנגל",
+      "Cerrar detalles de la barbacoa"
     ],
     "Fechar detalhes de Piscina": [
       "Close pool details",
-      "סגירת פרטי הבריכה"
+      "סגירת פרטי הבריכה",
+      "Cerrar detalles de la piscina"
     ],
     "Fechar detalhes de Sinuca": [
       "Close billiards details",
-      "סגירת פרטי הביליארד"
+      "סגירת פרטי הביליארד",
+      "Cerrar detalles del billar"
     ],
     "Fechar detalhes do quarto": [
       "Close room details",
-      "סגירת פרטי החדר"
+      "סגירת פרטי החדר",
+      "Cerrar detalles de la habitación"
     ],
     "Fechar fotos": [
       "Close photos",
-      "סגירת התמונות"
+      "סגירת התמונות",
+      "Cerrar fotos"
     ],
     "Fechar login": [
       "Close sign-in",
-      "סגירת חלון הכניסה"
+      "סגירת חלון הכניסה",
+      "Cerrar inicio de sesión"
     ],
     "Fechar menu": [
       "Close menu",
-      "סגירת התפריט"
+      "סגירת התפריט",
+      "Cerrar menú"
     ],
     "Fechar solicitação": [
       "Close request",
-      "סגירת הבקשה"
+      "סגירת הבקשה",
+      "Cerrar solicitud"
     ],
     "Filtrar avaliações por origem": [
       "Filter reviews by source",
-      "סינון חוות דעת לפי מקור"
+      "סינון חוות דעת לפי מקור",
+      "Filtrar opiniones por origen"
     ],
     "Filtrar destinos": [
       "Filter destinations",
-      "סינון יעדים"
+      "סינון יעדים",
+      "Filtrar destinos"
     ],
     "Flor de Lótus — início": [
       "Flor de Lótus — home",
-      "Flor de Lótus — דף הבית"
+      "Flor de Lótus — דף הבית",
+      "Flor de Lótus — inicio"
     ],
     "Flor de Lótus — voltar ao site": [
       "Flor de Lótus — back to website",
-      "Flor de Lótus — חזרה לאתר"
+      "Flor de Lótus — חזרה לאתר",
+      "Flor de Lótus — volver al sitio"
     ],
     "Foto anterior": [
       "Previous photo",
-      "התמונה הקודמת"
+      "התמונה הקודמת",
+      "Foto anterior"
     ],
     "Foto anterior da pousada": [
       "Previous photo of the inn",
-      "התמונה הקודמת של בית ההארחה"
+      "התמונה הקודמת של בית ההארחה",
+      "Foto anterior de la posada"
     ],
     "Foto anterior de Quarto Standard": [
       "Previous Standard Room photo",
-      "התמונה הקודמת של החדר הסטנדרטי"
+      "התמונה הקודמת של החדר הסטנדרטי",
+      "Foto anterior de Habitación Estándar"
     ],
     "Foto anterior de Quarto Superior": [
       "Previous Superior Room photo",
-      "התמונה הקודמת של חדר הסופריור"
+      "התמונה הקודמת של חדר הסופריור",
+      "Foto anterior de Habitación Superior"
     ],
     "Foto da sua conta Google": [
       "Your Google account photo",
-      "תמונת חשבון Google שלכם"
+      "תמונת חשבון Google שלכם",
+      "Foto de tu cuenta de Google"
     ],
     "Fotos da Pousada Flor de Lótus": [
       "Photos of Pousada Flor de Lótus",
-      "תמונות בית ההארחה Flor de Lótus"
+      "תמונות בית ההארחה Flor de Lótus",
+      "Fotos de la Pousada Flor de Lótus"
     ],
     "Fotos do destino": [
       "Destination photos",
-      "תמונות היעד"
+      "תמונות היעד",
+      "Fotos del destino"
     ],
     "Fotos do quarto": [
       "Room photos",
-      "תמונות החדר"
+      "תמונות החדר",
+      "Fotos de la habitación"
     ],
     "HISTÓRIAS DE QUEM JÁ ESTEVE AQUI": [
       "STORIES FROM THOSE WHO HAVE BEEN HERE",
-      "סיפורים של מי שכבר היו כאן"
+      "סיפורים של מי שכבר היו כאן",
+      "HISTORIAS DE QUIENES YA ESTUVIERON AQUÍ"
     ],
     "Histórias de quem passou por aqui.": [
       "Stories from our guests.",
-      "סיפורים של האורחים שלנו."
+      "סיפורים של האורחים שלנו.",
+      "Historias de quienes pasaron por aquí."
     ],
     "Hóspedes": [
       "Guests",
@@ -780,67 +1333,83 @@
     ],
     "Informações | Pousada Flor de Lótus": [
       "Information · Pousada Flor de Lótus",
-      "מידע · Pousada Flor de Lótus"
+      "מידע · Pousada Flor de Lótus",
+      "Información | Pousada Flor de Lótus"
     ],
     "Informe seu nome e o período da estadia. A gente continua a conversa pelo WhatsApp.": [
       "Enter your name and stay dates. We'll continue the conversation on WhatsApp.",
-      "הזינו שם ותאריכי שהייה, ונמשיך את השיחה ב־WhatsApp."
+      "הזינו שם ותאריכי שהייה, ונמשיך את השיחה ב־WhatsApp.",
+      "Indica tu nombre y las fechas de la estancia. Continuamos la conversación por WhatsApp."
     ],
     "Itacaré, Bahia · Brasil": [
       "Itacaré, Bahia · Brazil",
-      "איטקרה, באהיה · ברזיל"
+      "איטקרה, באהיה · ברזיל",
+      "Itacaré, Bahía · Brasil"
     ],
     "Jardim e acomodações da Pousada Flor de Lótus": [
       "Garden and accommodation at Pousada Flor de Lótus",
-      "הגן וחדרי האירוח של Flor de Lótus"
+      "הגן וחדרי האירוח של Flor de Lótus",
+      "Jardín y habitaciones de la Pousada Flor de Lótus"
     ],
     "Jardim e varandas da Pousada Flor de Lótus": [
       "Garden and balconies at Pousada Flor de Lótus",
-      "הגן והמרפסות של Flor de Lótus"
+      "הגן והמרפסות של Flor de Lótus",
+      "Jardín y balcones de la Pousada Flor de Lótus"
     ],
     "Já entrei, verificar acesso": [
       "I've signed in — check access",
-      "כבר נכנסתי — בדיקת גישה"
+      "כבר נכנסתי — בדיקת גישה",
+      "Ya inicié sesión, verificar acceso"
     ],
     "Lazer": [
       "Leisure",
-      "פנאי"
+      "פנאי",
+      "Ocio"
     ],
     "Leia as experiências": [
       "Read guest experiences",
-      "קראו חוויות אורחים"
+      "קראו חוויות אורחים",
+      "Lee las experiencias"
     ],
     "Localização": [
       "Location",
-      "מיקום"
+      "מיקום",
+      "Ubicación"
     ],
     "Localização da Pousada Flor de Lótus no Google Maps": [
       "Location of Pousada Flor de Lótus on Google Maps",
-      "מיקום בית ההארחה Flor de Lótus במפות Google"
+      "מיקום בית ההארחה Flor de Lótus במפות Google",
+      "Ubicación de la Pousada Flor de Lótus en Google Maps"
     ],
     "MAIS TEMPO PARA APROVEITAR": [
       "MORE TIME TO ENJOY",
-      "יותר זמן ליהנות"
+      "יותר זמן ליהנות",
+      "MÁS TIEMPO PARA DISFRUTAR"
     ],
     "Mar e Mata Atlântica": [
       "Sea and Atlantic Forest",
-      "ים והיער האטלנטי"
+      "ים והיער האטלנטי",
+      "Mar y Mata Atlántica"
     ],
     "Menu": [
       "Menu",
-      "תפריט"
+      "תפריט",
+      "Menú"
     ],
     "Mesa de café da manhã da pousada": [
       "Breakfast table at the inn",
-      "שולחן ארוחת הבוקר בבית ההארחה"
+      "שולחן ארוחת הבוקר בבית ההארחה",
+      "Mesa de desayuno de la posada"
     ],
     "Mesa de sinuca na área de lazer": [
       "Billiards table in the leisure area",
-      "שולחן ביליארד באזור הפנאי"
+      "שולחן ביליארד באזור הפנאי",
+      "Mesa de billar en la zona de ocio"
     ],
     "Minha Conta": [
       "My account",
-      "החשבון שלי"
+      "החשבון שלי",
+      "Mi cuenta"
     ],
     "Minha conta": [
       "My account",
@@ -849,15 +1418,18 @@
     ],
     "Mirante de Itacarezinho": [
       "Itacarezinho viewpoint",
-      "תצפית איטקרזיניו"
+      "תצפית איטקרזיניו",
+      "Mirador de Itacarezinho"
     ],
     "Momentos de diversão e relaxamento para sua estadia.": [
       "Moments of fun and relaxation during your stay.",
-      "רגעים של כיף ורוגע בחופשה שלכם."
+      "רגעים של כיף ורוגע בחופשה שלכם.",
+      "Momentos de diversión y relajación durante tu estancia."
     ],
     "Momentos de lazer": [
       "Leisure moments",
-      "רגעי פנאי"
+      "רגעי פנאי",
+      "Momentos de ocio"
     ],
     "Mês anterior": [
       "Previous month",
@@ -866,19 +1438,23 @@
     ],
     "Natureza ao redor": [
       "Nature all around",
-      "טבע מסביב"
+      "טבע מסביב",
+      "Naturaleza alrededor"
     ],
     "Natureza e descanso": [
       "Nature and rest",
-      "טבע ומנוחה"
+      "טבע ומנוחה",
+      "Naturaleza y descanso"
     ],
     "Navegação": [
       "Navigation",
-      "ניווט"
+      "ניווט",
+      "Navegación"
     ],
     "Navegação principal": [
       "Main navigation",
-      "ניווט ראשי"
+      "ניווט ראשי",
+      "Navegación principal"
     ],
     "Nenhum lugar nesta categoria. Escolha “Todos”.": [
       "No places in this category. Select “All”.",
@@ -887,147 +1463,183 @@
     ],
     "Nenhum pagamento foi cobrado no site. Acompanhe o andamento em Minha conta.": [
       "No payment has been taken on the website. Track the request in My account.",
-      "לא נגבה תשלום באתר. עקבו אחר הבקשה בחשבון שלי."
+      "לא נגבה תשלום באתר. עקבו אחר הבקשה בחשבון שלי.",
+      "No se ha realizado ningún cobro en el sitio. Sigue el estado en Mi cuenta."
     ],
     "Nenhuma avaliação encontrada. Tente outro termo ou selecione “Todas”.": [
       "No reviews found. Try another search or select “All”.",
-      "לא נמצאו חוות דעת. נסו חיפוש אחר או בחרו ״הכול״."
+      "לא נמצאו חוות דעת. נסו חיפוש אחר או בחרו ״הכול״.",
+      "No se encontraron opiniones. Prueba otro término o selecciona «Todas»."
     ],
     "Nome completo": [
       "Full name",
-      "שם מלא"
+      "שם מלא",
+      "Nombre completo"
     ],
     "Nossos Quartos": [
       "Our rooms",
-      "החדרים שלנו"
+      "החדרים שלנו",
+      "Nuestras habitaciones"
     ],
     "Nossos quartos": [
       "Our rooms",
-      "החדרים שלנו"
+      "החדרים שלנו",
+      "Nuestras habitaciones"
     ],
     "Não": [
       "No",
-      "לא"
+      "לא",
+      "No"
     ],
     "Não encontramos disponibilidade para essas datas.": [
       "No availability found for these dates.",
-      "לא נמצאה זמינות לתאריכים אלה."
+      "לא נמצאה זמינות לתאריכים אלה.",
+      "No encontramos disponibilidad para esas fechas."
     ],
     "Não é permitido fumar": [
       "No smoking",
-      "העישון אסור"
+      "העישון אסור",
+      "No está permitido fumar"
     ],
     "Não, é de outro porte": [
       "No, it's a different size",
-      "לא, בגודל אחר"
+      "לא, בגודל אחר",
+      "No, es de otro tamaño"
     ],
     "O MELHOR DO ENCONTRO ESTÁ NOS DETALHES": [
       "THE BEST CONNECTIONS ARE IN THE DETAILS",
-      "הקסם טמון בפרטים הקטנים"
+      "הקסם טמון בפרטים הקטנים",
+      "LO MEJOR DE LOS ENCUENTROS ESTÁ EN LOS DETALLES"
     ],
     "O encontro do rio com o mar e a trilha em meio ao verde fazem de Jeribucaçu uma experiência que começa antes de chegar à areia.": [
       "Where the river meets the sea and a green forest trail make Jeribucaçu an experience that begins before you reach the sand.",
-      "מפגש הנהר והים והשביל בתוך הירק הופכים את ז׳ריבוקאסו לחוויה שמתחילה עוד לפני שמגיעים לחוף."
+      "מפגש הנהר והים והשביל בתוך הירק הופכים את ז׳ריבוקאסו לחוויה שמתחילה עוד לפני שמגיעים לחוף.",
+      "El encuentro del río con el mar y el sendero entre la vegetación hacen de Jeribucaçu una experiencia que empieza antes de llegar a la arena."
     ],
     "Observação no mar": [
       "Watching the sea",
-      "תצפית בים"
+      "תצפית בים",
+      "Observación en el mar"
     ],
     "Ondas e paisagens": [
       "Waves and scenery",
-      "גלים ונופים"
+      "גלים ונופים",
+      "Olas y paisajes"
     ],
     "Orla com nascer do sol": [
       "Sunrise by the waterfront",
-      "זריחה בטיילת"
+      "זריחה בטיילת",
+      "Paseo marítimo al amanecer"
     ],
     "Orla de Itacaré": [
       "Itacaré waterfront",
-      "הטיילת של איטקרה"
+      "הטיילת של איטקרה",
+      "Paseo marítimo de Itacaré"
     ],
     "PARA UMA ESTADIA TRANQUILA": [
       "FOR A RELAXING STAY",
-      "לחופשה רגועה"
+      "לחופשה רגועה",
+      "PARA UNA ESTANCIA TRANQUILA"
     ],
     "PARA VIVER ITACARÉ": [
       "EXPERIENCE ITACARÉ",
-      "לחוות את איטקרה"
+      "לחוות את איטקרה",
+      "PARA VIVIR ITACARÉ"
     ],
     "PERTINHO DO MAR": [
       "CLOSE TO THE SEA",
-      "קרוב לים"
+      "קרוב לים",
+      "MUY CERCA DEL MAR"
     ],
     "Pacotes para datas especiais": [
       "Packages for special dates",
-      "חבילות למועדים מיוחדים"
+      "חבילות למועדים מיוחדים",
+      "Paquetes para fechas especiales"
     ],
     "Pacotes | Pousada Flor de Lótus": [
       "Packages · Pousada Flor de Lótus",
-      "חבילות · Pousada Flor de Lótus"
+      "חבילות · Pousada Flor de Lótus",
+      "Paquetes | Pousada Flor de Lótus"
     ],
     "Paisagem da Praia de Jeribucaçu em Itacaré": [
       "Jeribucaçu Beach scenery in Itacaré",
-      "נוף חוף ז׳ריבוקאסו באיטקרה"
+      "נוף חוף ז׳ריבוקאסו באיטקרה",
+      "Paisaje de Praia de Jeribucaçu en Itacaré"
     ],
     "Paisagem para contemplar": [
       "Scenery to admire",
-      "נוף להתפעל ממנו"
+      "נוף להתפעל ממנו",
+      "Paisaje para contemplar"
     ],
     "Paisagem à beira-rio": [
       "Riverside scenery",
-      "נוף לצד הנהר"
+      "נוף לצד הנהר",
+      "Paisaje junto al río"
     ],
     "Paisagens do Rio de Contas": [
       "Rio de Contas scenery",
-      "נופי ריו דה קונטס"
+      "נופי ריו דה קונטס",
+      "Paisajes del río de Contas"
     ],
     "Papel higiênico": [
       "Toilet paper",
-      "נייר טואלט"
+      "נייר טואלט",
+      "Papel higiénico"
     ],
     "Para conversar sem preencher o formulário,": [
       "To get in touch without filling in the form,",
-      "כדי ליצור קשר בלי למלא את הטופס,"
+      "כדי ליצור קשר בלי למלא את הטופס,",
+      "Para hablar sin completar el formulario,"
     ],
     "Parada em cachoeira": [
       "A stop at a waterfall",
-      "עצירה ליד מפל"
+      "עצירה ליד מפל",
+      "Parada en una cascada"
     ],
     "Passeio em meio à natureza": [
       "An outing in nature",
-      "טיול בטבע"
+      "טיול בטבע",
+      "Paseo en plena naturaleza"
     ],
     "Passeios e experiências": [
       "Outings and experiences",
-      "טיולים וחוויות"
+      "טיולים וחוויות",
+      "Paseos y experiencias"
     ],
     "Perto da pousada": [
       "Near the inn",
-      "קרוב לבית ההארחה"
+      "קרוב לבית ההארחה",
+      "Cerca de la posada"
     ],
     "Perto da pousada, a Praia da Concha é um convite para aproveitar o mar e desacelerar sem ir longe.": [
       "Close to the inn, Concha Beach invites you to enjoy the sea and slow down without going far.",
-      "בקרבת בית ההארחה, חוף קונשה מזמין אתכם ליהנות מהים ולהאט את הקצב בלי להרחיק."
+      "בקרבת בית ההארחה, חוף קונשה מזמין אתכם ליהנות מהים ולהאט את הקצב בלי להרחיק.",
+      "Cerca de la posada, Praia da Concha te invita a disfrutar del mar y desconectar sin ir lejos."
     ],
     "Piscina": [
       "Swimming pool",
-      "בריכת שחייה"
+      "בריכת שחייה",
+      "Piscina"
     ],
     "Piscina cercada pelo jardim": [
       "Pool surrounded by the garden",
-      "בריכה מוקפת בגן"
+      "בריכה מוקפת בגן",
+      "Piscina rodeada por el jardín"
     ],
     "Piscina da Pousada Flor de Lótus": [
       "Swimming pool at Pousada Flor de Lótus",
-      "הבריכה של Flor de Lótus"
+      "הבריכה של Flor de Lótus",
+      "Piscina de la Pousada Flor de Lótus"
     ],
     "Piscina e churrasqueira": [
       "Pool and barbecue area",
-      "בריכה ואזור מנגל"
+      "בריכה ואזור מנגל",
+      "Piscina y barbacoa"
     ],
     "Piscina e espaço de descanso da pousada": [
       "Pool and relaxation area at the inn",
-      "הבריכה ואזור המנוחה בבית ההארחה"
+      "הבריכה ואזור המנוחה בבית ההארחה",
+      "Piscina y zona de descanso de la posada"
     ],
     "Piso superior": [
       "Upper floor",
@@ -1036,79 +1648,98 @@
     ],
     "Planejar estadia": [
       "Plan your stay",
-      "תכנון החופשה"
+      "תכנון החופשה",
+      "Planificar estancia"
     ],
     "Planejar estadia ↗": [
       "Plan your stay ↗",
-      "תכנון החופשה ↗"
+      "תכנון החופשה ↗",
+      "Planificar estancia ↗"
     ],
     "Planeje com a equipe da pousada": [
       "Plan with the inn's team",
-      "תכננו עם צוות בית ההארחה"
+      "תכננו עם צוות בית ההארחה",
+      "Planifica con el equipo de la posada"
     ],
     "Planeje com a pousada": [
       "Plan with the inn",
-      "תכננו עם בית ההארחה"
+      "תכננו עם בית ההארחה",
+      "Planifica con la posada"
     ],
     "Políticas": [
       "Policies",
-      "מדיניות"
+      "מדיניות",
+      "Políticas"
     ],
     "Políticas da pousada": [
       "Inn policies",
-      "מדיניות בית ההארחה"
+      "מדיניות בית ההארחה",
+      "Políticas de la posada"
     ],
     "Pousada · Itacaré, Bahia": [
       "Inn · Itacaré, Bahia",
-      "בית הארחה · איטקרה, באהיה"
+      "בית הארחה · איטקרה, באהיה",
+      "Posada · Itacaré, Bahía"
     ],
     "Praias": [
       "Beaches",
-      "חופים"
+      "חופים",
+      "Playas"
     ],
     "Praias cercadas de verde, trilhas que levam a cachoeiras e encontros inesquecíveis com o mar. Encontre o passeio que combina com a sua estadia.": [
       "Beaches surrounded by greenery, trails leading to waterfalls and unforgettable encounters with the sea. Find the outing that suits your stay.",
-      "חופים מוקפים בירק, שבילים שמובילים למפלים ומפגשים בלתי נשכחים עם הים. מצאו את הטיול שמתאים לחופשה שלכם."
+      "חופים מוקפים בירק, שבילים שמובילים למפלים ומפגשים בלתי נשכחים עם הים. מצאו את הטיול שמתאים לחופשה שלכם.",
+      "Playas rodeadas de vegetación, senderos que llevan a cascadas y encuentros inolvidables con el mar. Encuentra la excursión que mejor se adapte a tu estancia."
     ],
     "Praias de": [
       "Beaches of",
-      "החופים של"
+      "החופים של",
+      "Playas de"
     ],
     "Praias de Itacaré": [
       "Beaches of Itacaré",
-      "החופים של איטקרה"
+      "החופים של איטקרה",
+      "Playas de Itacaré"
     ],
     "Praias e cachoeiras": [
       "Beaches and waterfalls",
-      "חופים ומפלים"
+      "חופים ומפלים",
+      "Playas y cascadas"
     ],
     "Praias e passeios em Itacaré | Flor de Lótus": [
       "Beaches and outings in Itacaré · Flor de Lótus",
-      "חופים וטיולים באיטקרה · Flor de Lótus"
+      "חופים וטיולים באיטקרה · Flor de Lótus",
+      "Playas y excursiones en Itacaré | Flor de Lótus"
     ],
     "Praias e trilhas": [
       "Beaches and trails",
-      "חופים ושבילי הליכה"
+      "חופים ושבילי הליכה",
+      "Playas y senderos"
     ],
     "Produtos de banho gratuitos": [
       "Complimentary toiletries",
-      "מוצרי רחצה ללא תשלום"
+      "מוצרי רחצה ללא תשלום",
+      "Artículos de aseo gratuitos"
     ],
     "Próxima foto": [
       "Next photo",
-      "התמונה הבאה"
+      "התמונה הבאה",
+      "Siguiente foto"
     ],
     "Próxima foto da pousada": [
       "Next photo of the inn",
-      "התמונה הבאה של בית ההארחה"
+      "התמונה הבאה של בית ההארחה",
+      "Siguiente foto de la posada"
     ],
     "Próxima foto de Quarto Standard": [
       "Next Standard Room photo",
-      "התמונה הבאה של החדר הסטנדרטי"
+      "התמונה הבאה של החדר הסטנדרטי",
+      "Siguiente foto de Habitación Estándar"
     ],
     "Próxima foto de Quarto Superior": [
       "Next Superior Room photo",
-      "התמונה הבאה של חדר הסופריור"
+      "התמונה הבאה של חדר הסופריור",
+      "Siguiente foto de Habitación Superior"
     ],
     "Próximo mês": [
       "Next month",
@@ -1117,47 +1748,58 @@
     ],
     "Pular para as avaliações": [
       "Skip to reviews",
-      "דילוג לחוות הדעת"
+      "דילוג לחוות הדעת",
+      "Saltar a las opiniones"
     ],
     "Pular para o conteúdo": [
       "Skip to content",
-      "דילוג לתוכן"
+      "דילוג לתוכן",
+      "Saltar al contenido"
     ],
     "Pular para o guia": [
       "Skip to the guide",
-      "דילוג למדריך"
+      "דילוג למדריך",
+      "Saltar a la guía"
     ],
     "Pular para os quartos": [
       "Skip to rooms",
-      "דילוג לחדרים"
+      "דילוג לחדרים",
+      "Saltar a las habitaciones"
     ],
     "Qual será a sua próxima descoberta?": [
       "What will you discover next?",
-      "מה תהיה התגלית הבאה שלכם?"
+      "מה תהיה התגלית הבאה שלכם?",
+      "¿Cuál será tu próximo descubrimiento?"
     ],
     "Quantas pessoas?": [
       "How many guests?",
-      "כמה אורחים?"
+      "כמה אורחים?",
+      "¿Cuántas personas?"
     ],
     "Quarto Família": [
       "Family Room",
-      "חדר משפחתי"
+      "חדר משפחתי",
+      "Habitación Familiar"
     ],
     "Quarto Standard": [
       "Standard Room",
-      "חדר סטנדרטי"
+      "חדר סטנדרטי",
+      "Habitación Estándar"
     ],
     "Quarto Superior": [
       "Superior Room",
-      "חדר סופריור"
+      "חדר סופריור",
+      "Habitación Superior"
     ],
     "Quarto Triplo Standard": [
       "Standard Triple Room",
-      "חדר סטנדרטי לשלושה"
+      "חדר סטנדרטי לשלושה",
+      "Habitación Triple Estándar"
     ],
     "Quarto de casal da pousada": [
       "Double room at the inn",
-      "חדר זוגי בבית ההארחה"
+      "חדר זוגי בבית ההארחה",
+      "Habitación doble de la posada"
     ],
     "Quartos": [
       "Rooms",
@@ -1166,51 +1808,63 @@
     ],
     "Quartos com varanda": [
       "Rooms with balconies",
-      "חדרים עם מרפסת"
+      "חדרים עם מרפסת",
+      "Habitaciones con balcón"
     ],
     "Quartos e disponibilidade | Pousada Flor de Lótus": [
       "Rooms and availability · Pousada Flor de Lótus",
-      "חדרים וזמינות · Pousada Flor de Lótus"
+      "חדרים וזמינות · Pousada Flor de Lótus",
+      "Habitaciones y disponibilidad | Pousada Flor de Lótus"
     ],
     "Quer contar algo?": [
       "Anything you'd like to tell us?",
-      "רוצים לספר לנו משהו?"
+      "רוצים לספר לנו משהו?",
+      "¿Quieres contarnos algo?"
     ],
     "Refresque-se em nossa piscina ao ar livre. Cercada por muito verde e com espreguiçadeiras, é o local ideal para relaxar, ler um livro e tomar um banho de sol.": [
       "Cool off in our outdoor pool. Surrounded by greenery with sun loungers, it's the ideal place to relax, read a book and soak up the sun.",
-      "התרעננו בבריכה החיצונית שלנו. מוקפת בירק ועם כיסאות נוח, זה המקום המושלם להירגע, לקרוא ספר וליהנות מהשמש."
+      "התרעננו בבריכה החיצונית שלנו. מוקפת בירק ועם כיסאות נוח, זה המקום המושלם להירגע, לקרוא ספר וליהנות מהשמש.",
+      "Refréscate en nuestra piscina al aire libre. Rodeada de vegetación y con tumbonas, es el lugar ideal para relajarse, leer un libro y tomar el sol."
     ],
     "Reservar": [
       "Book",
-      "הזמנה"
+      "הזמנה",
+      "Reservar"
     ],
     "Reservar sua estadia": [
       "Book your stay",
-      "הזמנת חופשה"
+      "הזמנת חופשה",
+      "Reservar tu estancia"
     ],
     "Reserve tempo para viver Itacaré.": [
       "Make time to experience Itacaré.",
-      "פנו זמן לחוות את איטקרה."
+      "פנו זמן לחוות את איטקרה.",
+      "Reserva tiempo para vivir Itacaré."
     ],
     "Resumo cadastrado pela pousada. As notas não são atualizadas automaticamente; cada plataforma utiliza sua própria escala.": [
       "Summary recorded by the inn. Ratings are not updated automatically; each platform uses its own scale.",
-      "סיכום שנרשם על ידי בית ההארחה. הדירוגים אינם מתעדכנים אוטומטית; כל פלטפורמה משתמשת בסולם משלה."
+      "סיכום שנרשם על ידי בית ההארחה. הדירוגים אינם מתעדכנים אוטומטית; כל פלטפורמה משתמשת בסולם משלה.",
+      "Resumen registrado por la posada. Las puntuaciones no se actualizan automáticamente; cada plataforma utiliza su propia escala."
     ],
     "Roupa de cama": [
       "Bed linen",
-      "מצעים"
+      "מצעים",
+      "Ropa de cama"
     ],
     "SEUS DIAS EM ITACARÉ": [
       "YOUR DAYS IN ITACARÉ",
-      "הימים שלכם באיטקרה"
+      "הימים שלכם באיטקרה",
+      "TUS DÍAS EN ITACARÉ"
     ],
     "SEUS DIAS, NO SEU RITMO": [
       "YOUR DAYS, YOUR PACE",
-      "הימים שלכם, הקצב שלכם"
+      "הימים שלכם, הקצב שלכם",
+      "TUS DÍAS, A TU RITMO"
     ],
     "Saiba mais sobre privacidade.": [
       "Learn more about privacy.",
-      "למידע נוסף על פרטיות."
+      "למידע נוסף על פרטיות.",
+      "Más información sobre privacidad."
     ],
     "Saída": [
       "Check-out",
@@ -1219,7 +1873,8 @@
     ],
     "Se a janela não abrir,": [
       "If the window doesn't open,",
-      "אם החלון לא נפתח,"
+      "אם החלון לא נפתח,",
+      "Si la ventana no se abre,"
     ],
     "Selecionar datas": [
       "Select dates",
@@ -1233,115 +1888,143 @@
     ],
     "Selecione o andar": [
       "Select a floor",
-      "בחרו קומה"
+      "בחרו קומה",
+      "Selecciona la planta"
     ],
     "Selecione outras datas e tente novamente.": [
       "Choose other dates and try again.",
-      "בחרו תאריכים אחרים ונסו שוב."
+      "בחרו תאריכים אחרים ונסו שוב.",
+      "Selecciona otras fechas e inténtalo de nuevo."
     ],
     "Sem disponibilidade": [
       "No availability",
-      "אין זמינות"
+      "אין זמינות",
+      "Sin disponibilidad"
     ],
     "Seu descanso com o charme de Itacaré. Em 17 m², a cama de casal, o banheiro privativo e a varanda com vista para o jardim compõem um ambiente acolhedor para aproveitar a estadia.": [
       "Relax with the charm of Itacaré. This welcoming 17 m² room features a double bed, private bathroom and balcony overlooking the garden.",
-      "מנוחה באווירה של איטקרה. בחדר הנעים ששטחו 17 מ״ר יש מיטה זוגית, חדר רחצה פרטי ומרפסת המשקיפה אל הגן."
+      "מנוחה באווירה של איטקרה. בחדר הנעים ששטחו 17 מ״ר יש מיטה זוגית, חדר רחצה פרטי ומרפסת המשקיפה אל הגן.",
+      "Tu descanso con el encanto de Itacaré. En 17 m², la cama doble, el baño privado y el balcón con vistas al jardín crean un ambiente acogedor para disfrutar de tu estancia."
     ],
     "Seu nome": [
       "Your name",
-      "השם שלכם"
+      "השם שלכם",
+      "Tu nombre"
     ],
     "Seu refúgio entre o mar e a natureza, na Praia da Concha em Itacaré, Bahia.": [
       "Your retreat between the sea and nature, at Concha Beach in Itacaré, Bahia.",
-      "הפינה שלכם בין הים לטבע, בחוף קונשה באיטקרה, באהיה."
+      "הפינה שלכם בין הים לטבע, בחוף קונשה באיטקרה, באהיה.",
+      "Tu refugio entre el mar y la naturaleza, en Praia da Concha, Itacaré, Bahía."
     ],
     "Seu refúgio entre o mar e a natureza.": [
       "Your retreat between the sea and nature.",
-      "הפינה שלכם בין הים לטבע."
+      "הפינה שלכם בין הים לטבע.",
+      "Tu refugio entre el mar y la naturaleza."
     ],
     "Seu tempo, seu ritmo.": [
       "Your time, your pace.",
-      "הזמן שלכם, הקצב שלכם."
+      "הזמן שלכם, הקצב שלכם.",
+      "Tu tiempo, tu ritmo."
     ],
     "Seus streamings favoritos na Smart TV": [
       "Your favourite streaming on Smart TV",
-      "תכני הסטרימינג האהובים עליכם בטלוויזיה חכמה"
+      "תכני הסטרימינג האהובים עליכם בטלוויזיה חכמה",
+      "Tus plataformas de streaming favoritas en la Smart TV"
     ],
     "Sim": [
       "Yes",
-      "כן"
+      "כן",
+      "Sí"
     ],
     "Sim, é de pequeno porte": [
       "Yes, it's a small pet",
-      "כן, חיית מחמד קטנה"
+      "כן, חיית מחמד קטנה",
+      "Sí, es pequeña"
     ],
     "Sinuca": [
       "Billiards",
-      "ביליארד"
+      "ביליארד",
+      "Billar"
     ],
     "Smart TV com acesso aos seus streamings": [
       "Smart TV with access to your streaming services",
-      "טלוויזיה חכמה עם גישה לשירותי הסטרימינג שלכם"
+      "טלוויזיה חכמה עם גישה לשירותי הסטרימינג שלכם",
+      "Smart TV con acceso a tus plataformas de streaming"
     ],
     "Smart TV para curtir seus streamings": [
       "Smart TV for your streaming",
-      "טלוויזיה חכמה לתכני הסטרימינג שלכם"
+      "טלוויזיה חכמה לתכני הסטרימינג שלכם",
+      "Smart TV para disfrutar de tus plataformas de streaming"
     ],
     "Sobre Churrasqueira": [
       "About the barbecue area",
-      "על אזור המנגל"
+      "על אזור המנגל",
+      "Acerca de la barbacoa"
     ],
     "Sobre Piscina": [
       "About the swimming pool",
-      "על בריכת השחייה"
+      "על בריכת השחייה",
+      "Acerca de la piscina"
     ],
     "Sobre Sinuca": [
       "About billiards",
-      "על הביליארד"
+      "על הביליארד",
+      "Acerca del billar"
     ],
     "Sobre a Pousada": [
       "About the inn",
-      "על בית ההארחה"
+      "על בית ההארחה",
+      "Acerca de la posada"
     ],
     "Sobre a pousada": [
       "About the inn",
-      "על בית ההארחה"
+      "על בית ההארחה",
+      "Acerca de la posada"
     ],
     "Solicitar reserva": [
       "Request a booking",
-      "בקשת הזמנה"
+      "בקשת הזמנה",
+      "Solicitar reserva"
     ],
     "Solicitação de reserva recebida": [
       "Booking request received",
-      "בקשת ההזמנה התקבלה"
+      "בקשת ההזמנה התקבלה",
+      "Solicitud de reserva recibida"
     ],
     "Solicitação recebida!": [
       "Request received!",
-      "הבקשה התקבלה!"
+      "הבקשה התקבלה!",
+      "¡Solicitud recibida!"
     ],
     "Split silencioso para noites tranquilas": [
       "Quiet split air conditioning for peaceful nights",
-      "מיזוג שקט ללילות רגועים"
+      "מיזוג שקט ללילות רגועים",
+      "Aire acondicionado split silencioso para noches tranquilas"
     ],
     "Sua próxima estadia": [
       "Your next stay",
-      "החופשה הבאה שלכם"
+      "החופשה הבאה שלכם",
+      "Tu próxima estancia"
     ],
     "Sua solicitação ficará pendente até a confirmação da pousada. Nenhum pagamento é cobrado nesta página.": [
       "Your request remains pending until confirmed by the inn. No payment is taken on this page.",
-      "הבקשה שלכם ממתינה לאישור בית ההארחה. לא נגבה תשלום בעמוד זה."
+      "הבקשה שלכם ממתינה לאישור בית ההארחה. לא נגבה תשלום בעמוד זה.",
+      "Tu solicitud quedará pendiente hasta la confirmación de la posada. No se realiza ningún cobro en esta página."
     ],
     "Sua solicitação ficará registrada na sua conta Google. O quarto, as datas e os dados que você já preencheu serão mantidos enquanto você entra.": [
       "Your request will be saved to your Google account. The room, dates and details you've entered will be kept while you sign in.",
-      "הבקשה תישמר בחשבון Google שלכם. החדר, התאריכים והפרטים שהזנתם יישמרו בזמן הכניסה לחשבון."
+      "הבקשה תישמר בחשבון Google שלכם. החדר, התאריכים והפרטים שהזנתם יישמרו בזמן הכניסה לחשבון.",
+      "Tu solicitud quedará registrada en tu cuenta de Google. La habitación, las fechas y los datos que ya has completado se conservarán mientras inicias sesión."
     ],
     "Sua varanda, sua rede, seu descanso": [
       "Your balcony, your hammock, your rest",
-      "המרפסת שלכם, הערסל שלכם, המנוחה שלכם"
+      "המרפסת שלכם, הערסל שלכם, המנוחה שלכם",
+      "Tu balcón, tu hamaca, tu descanso"
     ],
     "TV de tela plana": [
       "Flat-screen TV",
-      "טלוויזיה בעלת מסך שטוח"
+      "טלוויזיה בעלת מסך שטוח",
+      "TV de pantalla plana"
     ],
     "Telefone / WhatsApp": [
       "Phone / WhatsApp",
@@ -1350,31 +2033,38 @@
     ],
     "Tempo para estar junto.": [
       "Time to be together.",
-      "זמן להיות יחד."
+      "זמן להיות יחד.",
+      "Tiempo para estar juntos."
     ],
     "Toalhas": [
       "Towels",
-      "מגבות"
+      "מגבות",
+      "Toallas"
     ],
     "Todas": [
       "All",
-      "הכול"
+      "הכול",
+      "Todas"
     ],
     "Todos": [
       "All",
-      "הכול"
+      "הכול",
+      "Todos"
     ],
     "Trilha pela natureza": [
       "Nature trail",
-      "שביל בטבע"
+      "שביל בטבע",
+      "Sendero por la naturaleza"
     ],
     "Tudo certo: sua solicitação foi registrada.": [
       "All set: your request has been recorded.",
-      "הכול מוכן: הבקשה שלכם נרשמה."
+      "הכול מוכן: הבקשה שלכם נרשמה.",
+      "Todo listo: tu solicitud se ha registrado."
     ],
     "Tudo para uma estadia tranquila.": [
       "Everything for a relaxing stay.",
-      "כל מה שצריך לחופשה רגועה."
+      "כל מה שצריך לחופשה רגועה.",
+      "Todo para una estancia tranquila."
     ],
     "Térreo": [
       "Ground floor",
@@ -1383,347 +2073,433 @@
     ],
     "UM DESTINO, MUITOS CAMINHOS": [
       "ONE DESTINATION, MANY PATHS",
-      "יעד אחד, הרבה דרכים"
+      "יעד אחד, הרבה דרכים",
+      "UN DESTINO, MUCHOS CAMINOS"
     ],
     "UM OUTRO RITMO EM ITACARÉ": [
       "A DIFFERENT PACE IN ITACARÉ",
-      "קצב אחר באיטקרה"
+      "קצב אחר באיטקרה",
+      "OTRO RITMO EN ITACARÉ"
     ],
     "Um convite para desacelerar.": [
       "An invitation to slow down.",
-      "הזמנה להאט את הקצב."
+      "הזמנה להאט את הקצב.",
+      "Una invitación a desconectar."
     ],
     "Um dia em contato com a natureza": [
       "A day close to nature",
-      "יום קרוב לטבע"
+      "יום קרוב לטבע",
+      "Un día en contacto con la naturaleza"
     ],
     "Um dia para alternar mar, trilhas e água doce. Descubra diferentes paisagens da região e aproveite uma parada em cachoeira para completar o passeio.": [
       "A day of sea, trails and freshwater. Discover the region's different landscapes and stop at a waterfall to complete the outing.",
-      "יום של ים, שבילים ומים מתוקים. גלו את נופי האזור ועצרו ליד מפל להשלמת הטיול."
+      "יום של ים, שבילים ומים מתוקים. גלו את נופי האזור ועצרו ליד מפל להשלמת הטיול.",
+      "Un día para alternar mar, senderos y agua dulce. Descubre los diferentes paisajes de la región y disfruta de una parada en una cascada para completar la excursión."
     ],
     "Um dia para relaxar": [
       "A day to relax",
-      "יום של רוגע"
+      "יום של רוגע",
+      "Un día para relajarse"
     ],
     "Um dos cenários mais conhecidos do surfe em Itacaré. Aproveite o passeio para sentir a energia do mar e acompanhar o movimento das ondas.": [
       "One of Itacaré's best-known surfing spots. Enjoy the outing, feel the sea's energy and watch the waves.",
-      "אחד מאתרי הגלישה המוכרים באיטקרה. תיהנו מהטיול, הרגישו את האנרגיה של הים וצפו בגלים."
+      "אחד מאתרי הגלישה המוכרים באיטקרה. תיהנו מהטיול, הרגישו את האנרגיה של הים וצפו בגלים.",
+      "Uno de los paisajes más conocidos del surf en Itacaré. Disfruta del paseo para sentir la energía del mar y observar el movimiento de las olas."
     ],
     "Um lugar para ir além da paisagem. Explore praias, cachoeiras e passeios e comece a imaginar os seus dias na Bahia.": [
       "Go beyond the scenery. Explore beaches, waterfalls and outings, and start imagining your days in Bahia.",
-      "גלו מעבר לנוף. הכירו חופים, מפלים וטיולים, והתחילו לדמיין את הימים שלכם בבאהיה."
+      "גלו מעבר לנוף. הכירו חופים, מפלים וטיולים, והתחילו לדמיין את הימים שלכם בבאהיה.",
+      "Un lugar para ir más allá del paisaje. Explora playas, cascadas y excursiones y empieza a imaginar tus días en Bahía."
     ],
     "Um outro ritmo em Itacaré": [
       "A different pace in Itacaré",
-      "קצב אחר באיטקרה"
+      "קצב אחר באיטקרה",
+      "Otro ritmo en Itacaré"
     ],
     "Um passeio para conhecer outro lado de Itacaré, com água doce e vegetação exuberante no entorno do Rio de Contas.": [
       "Discover another side of Itacaré, with freshwater and lush vegetation along the Rio de Contas.",
-      "גלו צד נוסף של איטקרה, עם מים מתוקים וצמחייה עשירה לאורך ריו דה קונטס."
+      "גלו צד נוסף של איטקרה, עם מים מתוקים וצמחייה עשירה לאורך ריו דה קונטס.",
+      "Un paseo para conocer otra faceta de Itacaré, con agua dulce y vegetación exuberante alrededor del río de Contas."
     ],
     "Um passeio para sentir o ritmo da cidade, caminhar à beira-rio e apreciar a paisagem da orla de Itacaré.": [
       "Feel the city's rhythm on a walk along the river and enjoy the scenery of Itacaré's waterfront.",
-      "הרגישו את קצב העיר בטיול לצד הנהר ותיהנו מהנוף בטיילת של איטקרה."
+      "הרגישו את קצב העיר בטיול לצד הנהר ותיהנו מהנוף בטיילת של איטקרה.",
+      "Un paseo para sentir el ritmo de la ciudad, caminar junto al río y contemplar el paisaje del paseo marítimo de Itacaré."
     ],
     "Um refúgio acolhedor para compartilhar os dias em Itacaré. O Quarto Triplo Standard é uma opção para quem viaja em três e quer aproveitar a estadia com tranquilidade.": [
       "A welcoming retreat for sharing your days in Itacaré. The Standard Triple Room is an option for three guests seeking a relaxing stay.",
-      "מקום נעים לחלוק בו את הימים באיטקרה. החדר הסטנדרטי לשלושה מתאים למי שמטיילים בשלישייה ורוצים ליהנות מחופשה רגועה."
+      "מקום נעים לחלוק בו את הימים באיטקרה. החדר הסטנדרטי לשלושה מתאים למי שמטיילים בשלישייה ורוצים ליהנות מחופשה רגועה.",
+      "Un refugio acogedor para compartir tus días en Itacaré. La Habitación Triple Estándar es una opción para quienes viajan de tres y quieren disfrutar de una estancia tranquila."
     ],
     "Uma conversa para começar seus dias em Itacaré.": [
       "A conversation to start your days in Itacaré.",
-      "שיחה שתפתח את הימים שלכם באיטקרה."
+      "שיחה שתפתח את הימים שלכם באיטקרה.",
+      "Una conversación para empezar tus días en Itacaré."
     ],
     "Uma dúvida, um pedido especial ou só um oi...": [
       "A question, a special request or just a hello…",
-      "שאלה, בקשה מיוחדת או פשוט שלום…"
+      "שאלה, בקשה מיוחדת או פשוט שלום…",
+      "Una duda, una petición especial o simplemente un hola..."
     ],
     "Uma estadia com o aconchego da Flor de Lótus.": [
       "A stay with the warmth of Flor de Lótus.",
-      "חופשה באווירה החמה של Flor de Lótus."
+      "חופשה באווירה החמה של Flor de Lótus.",
+      "Una estancia con la calidez de Flor de Lótus."
     ],
     "Uma estadia que fica na memória.": [
       "A stay to remember.",
-      "חופשה שנשארת בזיכרון."
+      "חופשה שנשארת בזיכרון.",
+      "Una estancia para recordar."
     ],
     "Uma experiência de temporada": [
       "A seasonal experience",
-      "חוויה עונתית"
+      "חוויה עונתית",
+      "Una experiencia de temporada"
     ],
     "Uma experiência para quem sonha em observar baleias no mar. Planeje sua visita para agosto ou setembro e converse com a equipe sobre as possibilidades de saída durante a sua estadia.": [
       "An experience for those who dream of seeing whales at sea. Plan a visit in August or September and ask the team about outings during your stay.",
-      "חוויה למי שחולמים לצפות בלווייתנים בים. תכננו ביקור באוגוסט או בספטמבר ושאלו את הצוות על אפשרויות היציאה במהלך השהייה."
+      "חוויה למי שחולמים לצפות בלווייתנים בים. תכננו ביקור באוגוסט או בספטמבר ושאלו את הצוות על אפשרויות היציאה במהלך השהייה.",
+      "Una experiencia para quienes sueñan con observar ballenas en el mar. Planifica tu visita para agosto o septiembre y habla con el equipo sobre las salidas disponibles durante tu estancia."
     ],
     "Uma faixa de areia extensa, coqueiros e um horizonte que parece não ter fim. Itacarezinho é um convite para caminhar e apreciar a costa.": [
       "A long stretch of sand, palm trees and a seemingly endless horizon. Itacarezinho invites you to walk and admire the coast.",
-      "רצועת חול ארוכה, עצי דקל ואופק שנראה אינסופי. איטקרזיניו מזמין אתכם לטייל ולהתפעל מהחוף."
+      "רצועת חול ארוכה, עצי דקל ואופק שנראה אינסופי. איטקרזיניו מזמין אתכם לטייל ולהתפעל מהחוף.",
+      "Una extensa franja de arena, cocoteros y un horizonte que parece no tener fin. Itacarezinho es una invitación a caminar y contemplar la costa."
     ],
     "Uma partida, boas histórias.": [
       "A game and good stories.",
-      "משחק וסיפורים טובים."
+      "משחק וסיפורים טובים.",
+      "Una partida, buenas historias."
     ],
     "Uma pausa de água doce entre os passeios pela região. Descubra um cenário de cachoeira cercado pela vegetação da Mata Atlântica.": [
       "A freshwater break between outings. Discover a waterfall surrounded by Atlantic Forest vegetation.",
-      "הפסקה של מים מתוקים בין הטיולים. גלו מפל מוקף בצמחיית היער האטלנטי."
+      "הפסקה של מים מתוקים בין הטיולים. גלו מפל מוקף בצמחיית היער האטלנטי.",
+      "Una pausa de agua dulce entre las excursiones por la región. Descubre una cascada rodeada de vegetación de la Mata Atlántica."
     ],
     "Uma praia pequena e cercada de verde, com um cenário que convida a deixar a pressa para depois.": [
       "A small beach surrounded by greenery, in a setting that invites you to leave the rush behind.",
-      "חוף קטן מוקף בירק, בנוף שמזמין להשאיר את החיפזון מאחור."
+      "חוף קטן מוקף בירק, בנוף שמזמין להשאיר את החיפזון מאחור.",
+      "Una playa pequeña y rodeada de vegetación, con un paisaje que invita a dejar las prisas para después."
     ],
     "Uma rede na varanda só de vocês": [
       "A hammock on a balcony just for you",
-      "ערסל במרפסת רק בשבילכם"
+      "ערסל במרפסת רק בשבילכם",
+      "Una hamaca en el balcón solo para ustedes"
     ],
     "Usamos estes dados para atender seu contato.": [
       "We use these details to respond to your enquiry.",
-      "אנו משתמשים בפרטים האלה כדי להשיב לפנייה שלכם."
+      "אנו משתמשים בפרטים האלה כדי להשיב לפנייה שלכם.",
+      "Utilizamos estos datos para atender tu consulta."
     ],
     "Vai levar pet?": [
       "Bringing a pet?",
-      "מביאים חיית מחמד?"
+      "מביאים חיית מחמד?",
+      "¿Vas a traer una mascota?"
     ],
     "Vamos conversar?": [
       "Shall we talk?",
-      "נדבר?"
+      "נדבר?",
+      "¿Hablamos?"
     ],
     "Varanda": [
       "Balcony",
-      "מרפסת"
+      "מרפסת",
+      "Balcón"
     ],
     "Varanda privativa com rede para relaxar": [
       "Private balcony with a hammock",
-      "מרפסת פרטית עם ערסל"
+      "מרפסת פרטית עם ערסל",
+      "Balcón privado con hamaca para relajarse"
     ],
     "Varandas e jardim da pousada": [
       "Balconies and garden at the inn",
-      "המרפסות והגן של בית ההארחה"
+      "המרפסות והגן של בית ההארחה",
+      "Balcones y jardín de la posada"
     ],
     "Veja o que nossos visitantes dizem sobre a experiência na Pousada Flor de Lotus.": [
       "See what our visitors say about their experience at Pousada Flor de Lótus.",
-      "קראו מה האורחים מספרים על החוויה שלהם בבית ההארחה Flor de Lótus."
+      "קראו מה האורחים מספרים על החוויה שלהם בבית ההארחה Flor de Lótus.",
+      "Descubre qué dicen nuestros visitantes sobre su experiencia en la Pousada Flor de Lotus."
     ],
     "Venha nos visitar": [
       "Come visit us",
-      "בואו לבקר"
+      "בואו לבקר",
+      "Ven a visitarnos"
     ],
     "Ver 3 fotos": [
       "See 3 photos",
-      "צפייה ב־3 תמונות"
+      "צפייה ב־3 תמונות",
+      "Ver 3 fotos"
     ],
     "Ver disponibilidade": [
       "Check availability",
-      "בדיקת זמינות"
+      "בדיקת זמינות",
+      "Ver disponibilidad"
     ],
     "Ver mais": [
       "See more",
-      "לפרטים נוספים"
+      "לפרטים נוספים",
+      "Ver más"
     ],
     "Ver mais avaliações": [
       "Read more reviews",
-      "לקריאת חוות דעת נוספות"
+      "לקריאת חוות דעת נוספות",
+      "Ver más opiniones"
     ],
     "Ver mais praias e passeios": [
       "More beaches and outings",
-      "חופים וטיולים נוספים"
+      "חופים וטיולים נוספים",
+      "Ver más playas y excursiones"
     ],
     "Ver tarifas": [
       "View rates",
-      "הצגת מחירים"
+      "הצגת מחירים",
+      "Ver tarifas"
     ],
     "Vista da costa de Itacaré cercada de vegetação": [
       "Itacaré's coast surrounded by greenery",
-      "חוף איטקרה מוקף בצמחייה"
+      "חוף איטקרה מוקף בצמחייה",
+      "Vista de la costa de Itacaré rodeada de vegetación"
     ],
     "Vista para o jardim": [
       "Garden view",
-      "נוף לגן"
+      "נוף לגן",
+      "Vistas al jardín"
     ],
     "Vista para o oceano": [
       "Ocean view",
-      "נוף לים"
+      "נוף לים",
+      "Vistas al océano"
     ],
     "Você abrirá o WhatsApp com a mensagem pronta. O envio é confirmado por lá.": [
       "WhatsApp will open with a prepared message. You confirm sending it there.",
-      "WhatsApp ייפתח עם הודעה מוכנה. אישור השליחה מתבצע שם."
+      "WhatsApp ייפתח עם הודעה מוכנה. אישור השליחה מתבצע שם.",
+      "Se abrirá WhatsApp con el mensaje preparado. El envío se confirma allí."
     ],
     "Voltar ao Menu de Praias": [
       "Back to the beach menu",
-      "חזרה לתפריט החופים"
+      "חזרה לתפריט החופים",
+      "Volver al menú de playas"
     ],
     "Voltar à pousada": [
       "Back to the inn",
-      "חזרה לבית ההארחה"
+      "חזרה לבית ההארחה",
+      "Volver a la posada"
     ],
     "Voltar à página inicial": [
       "Back to home page",
-      "חזרה לדף הבית"
+      "חזרה לדף הבית",
+      "Volver a la página de inicio"
     ],
     "Wi-Fi gratuito": [
       "Free Wi-Fi",
-      "אינטרנט אלחוטי חינם"
+      "אינטרנט אלחוטי חינם",
+      "Wifi gratuito"
     ],
     "Wi-Fi rápido para ficar conectado": [
       "Fast Wi-Fi to stay connected",
-      "אינטרנט אלחוטי מהיר כדי להישאר מחוברים"
+      "אינטרנט אלחוטי מהיר כדי להישאר מחוברים",
+      "Wifi rápido para mantenerte conectado"
     ],
     "Wi-Fi veloz para toda a família": [
       "Fast Wi-Fi for the whole family",
-      "אינטרנט אלחוטי מהיר לכל המשפחה"
+      "אינטרנט אלחוטי מהיר לכל המשפחה",
+      "Wifi rápido para toda la familia"
     ],
     "abra nosso WhatsApp": [
       "open our WhatsApp",
-      "פתחו את ה־WhatsApp שלנו"
+      "פתחו את ה־WhatsApp שלנו",
+      "abre nuestro WhatsApp"
     ],
     "baleias": [
       "whales",
-      "לווייתנים"
+      "לווייתנים",
+      "ballenas"
     ],
     "cachoeira": [
       "waterfall",
-      "מפל"
+      "מפל",
+      "cascada"
     ],
     "condições disponíveis": [
       "available conditions",
-      "תנאים זמינים"
+      "תנאים זמינים",
+      "condiciones disponibles"
     ],
     "e a": [
       "and the",
-      "וגם"
+      "וגם",
+      "y la"
     ],
     "e depois volte para continuar.": [
       "and then come back to continue.",
-      "ואז חזרו כדי להמשיך."
+      "ואז חזרו כדי להמשיך.",
+      "y después vuelve para continuar."
     ],
     "entre pela página Minha conta": [
       "sign in on the My account page",
-      "היכנסו דרך עמוד החשבון שלי"
+      "היכנסו דרך עמוד החשבון שלי",
+      "inicia sesión desde la página Mi cuenta"
     ],
     "informação de privacidade": [
       "privacy information",
-      "מידע על פרטיות"
+      "מידע על פרטיות",
+      "información de privacidad"
     ],
     "praia": [
       "beach",
-      "חוף"
+      "חוף",
+      "playa"
     ],
     "trilha": [
       "trail",
-      "שביל"
+      "שביל",
+      "sendero"
     ],
     "© 2026 - Pousada Flor de Lótus - Todos os direitos reservados!": [
       "© 2026 - Pousada Flor de Lótus - All rights reserved!",
-      "© 2026 - Pousada Flor de Lótus - כל הזכויות שמורות!"
+      "© 2026 - Pousada Flor de Lótus - כל הזכויות שמורות!",
+      "© 2026 - Pousada Flor de Lótus - ¡Todos los derechos reservados!"
     ],
     "Água doce": [
       "Freshwater",
-      "מים מתוקים"
+      "מים מתוקים",
+      "Agua dulce"
     ],
     "Área de Lazer": [
       "Leisure area",
-      "אזור הפנאי"
+      "אזור הפנאי",
+      "Zona de ocio"
     ],
     "Área de convivência junto ao jardim": [
       "Garden lounge area",
-      "אזור ישיבה לצד הגן"
+      "אזור ישיבה לצד הגן",
+      "Zona de encuentro junto al jardín"
     ],
     "É de pequeno porte?": [
       "Is it a small pet?",
-      "האם זו חיית מחמד קטנה?"
+      "האם זו חיית מחמד קטנה?",
+      "¿Es pequeña?"
     ],
     "← Ver todos os quartos": [
       "← View all rooms",
-      "← הצגת כל החדרים"
+      "← הצגת כל החדרים",
+      "← Ver todas las habitaciones"
     ],
     "← Voltar à pousada": [
       "← Back to the inn",
-      "← חזרה לבית ההארחה"
+      "← חזרה לבית ההארחה",
+      "← Volver a la posada"
     ],
     "A partir de": [
       "From",
-      "החל מ־"
+      "החל מ־",
+      "Desde"
     ],
     "Mais detalhes": [
       "More details",
-      "לפרטים נוספים"
+      "לפרטים נוספים",
+      "Más detalles"
     ],
     "Mais detalhes e fotos": [
       "More details and photos",
-      "פרטים ותמונות נוספים"
+      "פרטים ותמונות נוספים",
+      "Más detalles y fotos"
     ],
     "Escolher datas": [
       "Choose dates",
-      "בחירת תאריכים"
+      "בחירת תאריכים",
+      "Elegir fechas"
     ],
     "Ver opções e reservar": [
       "View options and book",
-      "הצגת אפשרויות והזמנה"
+      "הצגת אפשרויות והזמנה",
+      "Ver opciones y reservar"
     ],
     "Consultar pacote": [
       "Enquire about package",
-      "בירור על החבילה"
+      "בירור על החבילה",
+      "Consultar paquete"
     ],
     "Pacote por quarto": [
       "Package per room",
-      "חבילה לכל חדר"
+      "חבילה לכל חדר",
+      "Paquete por habitación"
     ],
     "Período do pacote": [
       "Package dates",
-      "תאריכי החבילה"
+      "תאריכי החבילה",
+      "Fechas del paquete"
     ],
     "Comodidades do quarto:": [
       "Room amenities:",
-      "אבזור החדר:"
+      "אבזור החדר:",
+      "Servicios de la habitación:"
     ],
     "Banheiro Privativo": [
       "Private bathroom",
-      "חדר רחצה פרטי"
+      "חדר רחצה פרטי",
+      "Baño privado"
     ],
     "Wi-Fi grátis": [
       "Free Wi-Fi",
-      "אינטרנט אלחוטי חינם"
+      "אינטרנט אלחוטי חינם",
+      "Wifi gratuito"
     ],
     "Frigobar": [
       "Minibar",
-      "מיני בר"
+      "מיני בר",
+      "Minibar"
     ],
     "Quartos para não fumantes": [
       "Non-smoking rooms",
-      "חדרים ללא עישון"
+      "חדרים ללא עישון",
+      "Habitaciones para no fumadores"
     ],
     "Secador de cabelo": [
       "Hair dryer",
-      "מייבש שיער"
+      "מייבש שיער",
+      "Secador de pelo"
     ],
     "Vaso sanitário": [
       "Toilet",
-      "אסלה"
+      "אסלה",
+      "Inodoro"
     ],
     "Produtos de higiene grátis": [
       "Complimentary toiletries",
-      "מוצרי טיפוח ללא תשלום"
+      "מוצרי טיפוח ללא תשלום",
+      "Artículos de aseo gratuitos"
     ],
     "Cofre": [
       "Safe",
-      "כספת"
+      "כספת",
+      "Caja fuerte"
     ],
     "Chaleira/cafeteira": [
       "Kettle/coffee maker",
-      "קומקום ומכונת קפה"
+      "קומקום ומכונת קפה",
+      "Hervidor/cafetera"
     ],
     "Aquecimento": [
       "Heating",
-      "חימום"
+      "חימום",
+      "Calefacción"
     ],
     "Escrivaninha": [
       "Desk",
-      "שולחן כתיבה"
+      "שולחן כתיבה",
+      "Escritorio"
     ],
     "Guarda-roupa ou armário": [
       "Wardrobe or closet",
-      "ארון בגדים"
+      "ארון בגדים",
+      "Armario"
     ],
     "Andares superiores acessíveis por elevador": [
       "Upper floors accessible by lift",
-      "גישה לקומות העליונות במעלית"
+      "גישה לקומות העליונות במעלית",
+      "Plantas superiores accesibles en ascensor"
     ],
     "Adultos": [
       "Adults",
@@ -1737,19 +2513,23 @@
     ],
     "A partir de 18 anos": [
       "Aged 18 and over",
-      "מגיל 18"
+      "מגיל 18",
+      "A partir de 18 años"
     ],
     "De 0 a 17 anos": [
       "Aged 0–17",
-      "בגילי 0–17"
+      "בגילי 0–17",
+      "De 0 a 17 años"
     ],
     "De quantos quartos você precisa?": [
       "How many rooms do you need?",
-      "לכמה חדרים אתם זקוקים?"
+      "לכמה חדרים אתם זקוקים?",
+      "¿Cuántas habitaciones necesitas?"
     ],
     "Menos de 1 ano": [
       "Under 1 year",
-      "פחות משנה"
+      "פחות משנה",
+      "Menos de 1 año"
     ],
     "Idade da criança": [
       "Child's age",
@@ -1758,11 +2538,13 @@
     ],
     "Selecione a idade": [
       "Select an age",
-      "בחרו גיל"
+      "בחרו גיל",
+      "Selecciona la edad"
     ],
     "Idade na entrada": [
       "Age at check-in",
-      "גיל בעת הצ׳ק-אין"
+      "גיל בעת הצ׳ק-אין",
+      "Edad en la fecha de entrada"
     ],
     "Escolha a saída": [
       "Choose check-out",
@@ -1771,119 +2553,148 @@
     ],
     "Selecione a saída": [
       "Select check-out",
-      "בחרו תאריך עזיבה"
+      "בחרו תאריך עזיבה",
+      "Selecciona la salida"
     ],
     "A saída deve ser depois da entrada.": [
       "Check-out must be after check-in.",
-      "תאריך העזיבה חייב להיות אחרי תאריך ההגעה."
+      "תאריך העזיבה חייב להיות אחרי תאריך ההגעה.",
+      "La salida debe ser posterior a la entrada."
     ],
     "Escolha uma data de entrada a partir de hoje.": [
       "Choose a check-in date from today onwards.",
-      "בחרו תאריך הגעה מהיום ואילך."
+      "בחרו תאריך הגעה מהיום ואילך.",
+      "Elige una fecha de entrada a partir de hoy."
     ],
     "Cada quarto acomoda até 6 pessoas, incluindo crianças. Ajuste a composição ou adicione outro quarto.": [
       "Each room accommodates up to 6 guests, including children. Adjust the group or add another room.",
-      "בכל חדר ניתן לארח עד 6 אנשים, כולל ילדים. התאימו את הרכב האורחים או הוסיפו חדר."
+      "בכל חדר ניתן לארח עד 6 אנשים, כולל ילדים. התאימו את הרכב האורחים או הוסיפו חדר.",
+      "Cada habitación admite hasta 6 personas, incluidos los niños. Ajusta la distribución o añade otra habitación."
     ],
     "Disponibilidade ainda não confirmada.": [
       "Availability has not yet been confirmed.",
-      "הזמינות עדיין לא אושרה."
+      "הזמינות עדיין לא אושרה.",
+      "Disponibilidad aún no confirmada."
     ],
     "Disponibilidade atualizada. Escolha uma acomodação abaixo.": [
       "Availability updated. Choose accommodation below.",
-      "הזמינות עודכנה. בחרו חדר למטה."
+      "הזמינות עודכנה. בחרו חדר למטה.",
+      "Disponibilidad actualizada. Elige una habitación a continuación."
     ],
     "Consultando disponibilidade…": [
       "Checking availability…",
-      "בדיקת זמינות…"
+      "בדיקת זמינות…",
+      "Consultando disponibilidad…"
     ],
     "Acomodações Flor de Lótus": [
       "Flor de Lótus accommodation",
-      "חדרי האירוח של Flor de Lótus"
+      "חדרי האירוח של Flor de Lótus",
+      "Habitaciones Flor de Lótus"
     ],
     "Acomodação": [
       "Accommodation",
-      "חדר אירוח"
+      "חדר אירוח",
+      "Habitación"
     ],
     "Família": [
       "Family",
-      "משפחה"
+      "משפחה",
+      "Familiar"
     ],
     "Quádruplo": [
       "Quadruple",
-      "חדר לארבעה"
+      "חדר לארבעה",
+      "Cuádruple"
     ],
     "Planeje sua estadia": [
       "Plan your stay",
-      "תכננו את החופשה שלכם"
+      "תכננו את החופשה שלכם",
+      "Planifica tu estancia"
     ],
     "Valor sob consulta.": [
       "Price on request.",
-      "מחיר לפי בקשה."
+      "מחיר לפי בקשה.",
+      "Precio a consultar."
     ],
     "Consulte os valores com a pousada.": [
       "Ask the inn about prices.",
-      "פנו לבית ההארחה לבירור מחירים."
+      "פנו לבית ההארחה לבירור מחירים.",
+      "Consulta los precios con la posada."
     ],
     "Experimente outras datas.": [
       "Try other dates.",
-      "נסו תאריכים אחרים."
+      "נסו תאריכים אחרים.",
+      "Prueba otras fechas."
     ],
     "Não foi possível carregar as acomodações. Atualize a consulta ou converse com a pousada.": [
       "Accommodation could not be loaded. Refresh the search or contact the inn.",
-      "לא ניתן לטעון את חדרי האירוח. עדכנו את החיפוש או פנו לבית ההארחה."
+      "לא ניתן לטעון את חדרי האירוח. עדכנו את החיפוש או פנו לבית ההארחה.",
+      "No se pudieron cargar las habitaciones. Actualiza la consulta o habla con la posada."
     ],
     "Consultar a pousada no WhatsApp ↗": [
       "Contact the inn on WhatsApp ↗",
-      "יצירת קשר ב־WhatsApp ↗"
+      "יצירת קשר ב־WhatsApp ↗",
+      "Consultar con la posada por WhatsApp ↗"
     ],
     "Não foi possível concluir a consulta.": [
       "The search could not be completed.",
-      "לא ניתן להשלים את החיפוש."
+      "לא ניתן להשלים את החיפוש.",
+      "No se pudo completar la consulta."
     ],
     "Não foi possível conectar ao sistema de reservas. Tente novamente ou converse com a pousada.": [
       "Could not connect to the booking system. Try again or contact the inn.",
-      "לא ניתן להתחבר למערכת ההזמנות. נסו שוב או פנו לבית ההארחה."
+      "לא ניתן להתחבר למערכת ההזמנות. נסו שוב או פנו לבית ההארחה.",
+      "No se pudo conectar con el sistema de reservas. Inténtalo de nuevo o habla con la posada."
     ],
     "Esta categoria ainda não possui uma unidade ativa para reserva. Consulte a pousada.": [
       "This category has no active room available to book. Contact the inn.",
-      "בקטגוריה זו עדיין אין חדר פעיל להזמנה. פנו לבית ההארחה."
+      "בקטגוריה זו עדיין אין חדר פעיל להזמנה. פנו לבית ההארחה.",
+      "Esta categoría aún no tiene ninguna habitación activa para reservar. Consulta con la posada."
     ],
     "Não há quartos suficientes nesta categoria para a composição escolhida. Ajuste os quartos ou consulte a pousada.": [
       "There aren't enough rooms in this category for your group. Adjust the rooms or contact the inn.",
-      "אין מספיק חדרים בקטגוריה זו להרכב שבחרתם. שנו את חלוקת החדרים או פנו לבית ההארחה."
+      "אין מספיק חדרים בקטגוריה זו להרכב שבחרתם. שנו את חלוקת החדרים או פנו לבית ההארחה.",
+      "No hay suficientes habitaciones en esta categoría para la distribución elegida. Ajusta las habitaciones o consulta con la posada."
     ],
     "Sem disponibilidade para estas datas e hóspedes. Consulte outro período ou converse com a pousada.": [
       "No availability for these dates and guests. Try another period or contact the inn.",
-      "אין זמינות לתאריכים ולהרכב האורחים האלה. בדקו תקופה אחרת או פנו לבית ההארחה."
+      "אין זמינות לתאריכים ולהרכב האורחים האלה. בדקו תקופה אחרת או פנו לבית ההארחה.",
+      "No hay disponibilidad para estas fechas y huéspedes. Consulta otro periodo o habla con la posada."
     ],
     "Nenhuma avaliação encontrada": [
       "No reviews found",
-      "לא נמצאו חוות דעת"
+      "לא נמצאו חוות דעת",
+      "No se encontraron opiniones"
     ],
     "Link copiado! Envie para quem vai viajar com você.": [
       "Link copied! Send it to your travel companions.",
-      "הקישור הועתק! שלחו אותו לשותפים שלכם לנסיעה."
+      "הקישור הועתק! שלחו אותו לשותפים שלכם לנסיעה.",
+      "¡Enlace copiado! Envíalo a tus compañeros de viaje."
     ],
     "Não foi possível abrir o contato agora. Tente novamente em instantes.": [
       "Contact could not be opened. Try again in a moment.",
-      "לא ניתן לפתוח את הקישור כעת. נסו שוב בעוד רגע."
+      "לא ניתן לפתוח את הקישור כעת. נסו שוב בעוד רגע.",
+      "No se pudo abrir el contacto ahora. Inténtalo de nuevo en unos instantes."
     ],
     "Não foi possível carregar a foto. Tente novamente.": [
       "The photo could not be loaded. Try again.",
-      "לא ניתן לטעון את התמונה. נסו שוב."
+      "לא ניתן לטעון את התמונה. נסו שוב.",
+      "No se pudo cargar la foto. Inténtalo de nuevo."
     ],
     "Não foi possível carregar as políticas.": [
       "The policies could not be loaded.",
-      "לא ניתן לטעון את המדיניות."
+      "לא ניתן לטעון את המדיניות.",
+      "No se pudieron cargar las políticas."
     ],
     "Não há pacotes disponíveis neste momento. Você pode consultar as diárias dos quartos.": [
       "No packages are currently available. You can check the room rates.",
-      "כרגע אין חבילות זמינות. ניתן לבדוק את המחירים ללילה בחדרים."
+      "כרגע אין חבילות זמינות. ניתן לבדוק את המחירים ללילה בחדרים.",
+      "No hay paquetes disponibles en este momento. Puedes consultar las tarifas de las habitaciones."
     ],
     "Não foi possível carregar os pacotes.": [
       "Packages could not be loaded.",
-      "לא ניתן לטעון את החבילות."
+      "לא ניתן לטעון את החבילות.",
+      "No se pudieron cargar los paquetes."
     ],
     "Tentar novamente": [
       "Try again",
@@ -1892,591 +2703,738 @@
     ],
     "Confirmar": [
       "Confirm",
-      "אישור"
+      "אישור",
+      "Confirmar"
     ],
     "Confirmação da reserva": [
       "Booking confirmation",
-      "אישור ההזמנה"
+      "אישור ההזמנה",
+      "Confirmación de la reserva"
     ],
     "Solicitando…": [
       "Submitting…",
-      "שליחת הבקשה…"
+      "שליחת הבקשה…",
+      "Enviando solicitud…"
     ],
     "Sua reserva ficará vinculada à conta Google. Acompanhe datas, status e avisos em Minha conta.": [
       "Your booking will be linked to your Google account. Track dates, status and updates in My account.",
-      "ההזמנה תקושר לחשבון Google שלכם. עקבו אחר התאריכים, המצב וההודעות בחשבון שלי."
+      "ההזמנה תקושר לחשבון Google שלכם. עקבו אחר התאריכים, המצב וההודעות בחשבון שלי.",
+      "Tu reserva quedará vinculada a tu cuenta de Google. Consulta las fechas, el estado y los avisos en Mi cuenta."
     ],
     "Sua solicitação foi registrada na conta Google. Aguarde a confirmação da pousada.": [
       "Your request has been saved to your Google account. Please wait for confirmation from the inn.",
-      "הבקשה נשמרה בחשבון Google שלכם. המתינו לאישור בית ההארחה."
+      "הבקשה נשמרה בחשבון Google שלכם. המתינו לאישור בית ההארחה.",
+      "Tu solicitud se ha registrado en tu cuenta de Google. Espera la confirmación de la posada."
     ],
     "Entre com Google para registrar a solicitação na sua conta. Clique em Entrar com Google para continuar.": [
       "Sign in with Google to save the request to your account. Click Sign in with Google to continue.",
-      "היכנסו עם Google כדי לשמור את הבקשה בחשבון שלכם. לחצו על כניסה עם Google כדי להמשיך."
+      "היכנסו עם Google כדי לשמור את הבקשה בחשבון שלכם. לחצו על כניסה עם Google כדי להמשיך.",
+      "Inicia sesión con Google para registrar la solicitud en tu cuenta. Haz clic en Iniciar sesión con Google para continuar."
     ],
     "Aguardando seu login na janela do Google. Se ela não abrir, use o link Minha conta abaixo.": [
       "Waiting for you to sign in in the Google window. If it doesn't open, use the My account link below.",
-      "ממתינים לכניסה בחלון Google. אם הוא לא נפתח, השתמשו בקישור החשבון שלי למטה."
+      "ממתינים לכניסה בחלון Google. אם הוא לא נפתח, השתמשו בקישור החשבון שלי למטה.",
+      "Esperando que inicies sesión en la ventana de Google. Si no se abre, utiliza el enlace Mi cuenta de abajo."
     ],
     "Se você já entrou, clique em Já entrei, verificar acesso. Caso tenha cancelado, pode tentar novamente.": [
       "If you've signed in, click I've signed in — check access. If you cancelled, you can try again.",
-      "אם כבר נכנסתם, לחצו על כבר נכנסתי — בדיקת גישה. אם ביטלתם, תוכלו לנסות שוב."
+      "אם כבר נכנסתם, לחצו על כבר נכנסתי — בדיקת גישה. אם ביטלתם, תוכלו לנסות שוב.",
+      "Si ya has iniciado sesión, haz clic en Ya inicié sesión, verificar acceso. Si lo has cancelado, puedes intentarlo de nuevo."
     ],
     "Não foi possível verificar seu acesso. Tente novamente em Já entrei, verificar acesso.": [
       "Your access could not be verified. Try I've signed in — check access again.",
-      "לא ניתן לאמת את הגישה. נסו שוב דרך כבר נכנסתי — בדיקת גישה."
+      "לא ניתן לאמת את הגישה. נסו שוב דרך כבר נכנסתי — בדיקת גישה.",
+      "No se pudo verificar tu acceso. Inténtalo de nuevo en Ya inicié sesión, verificar acceso."
     ],
     "Verificando seu acesso…": [
       "Checking your access…",
-      "בדיקת הגישה שלכם…"
+      "בדיקת הגישה שלכם…",
+      "Verificando tu acceso…"
     ],
     "Se não abriu, continuar no WhatsApp": [
       "If it didn't open, continue on WhatsApp",
-      "אם לא נפתח, המשיכו ב־WhatsApp"
+      "אם לא נפתח, המשיכו ב־WhatsApp",
+      "Si no se abrió, continuar en WhatsApp"
     ],
     "Sua conversa está pronta. Confirme o envio no WhatsApp.": [
       "Your message is ready. Confirm sending it on WhatsApp.",
-      "ההודעה שלכם מוכנה. אשרו את השליחה ב־WhatsApp."
+      "ההודעה שלכם מוכנה. אשרו את השליחה ב־WhatsApp.",
+      "Tu conversación está preparada. Confirma el envío en WhatsApp."
     ],
     "Animais de estimação": [
       "Pets",
-      "חיות מחמד"
+      "חיות מחמד",
+      "Mascotas"
     ],
     "Crianças e camas extras": [
       "Children and extra beds",
-      "ילדים ומיטות נוספות"
+      "ילדים ומיטות נוספות",
+      "Niños y camas supletorias"
     ],
     "Outras informações": [
       "Other information",
-      "מידע נוסף"
+      "מידע נוסף",
+      "Más información"
     ],
     "Privacidade": [
       "Privacy",
-      "פרטיות"
+      "פרטיות",
+      "Privacidad"
     ],
     "Condições da estadia": [
       "Stay conditions",
-      "תנאי האירוח"
+      "תנאי האירוח",
+      "Condiciones de la estancia"
     ],
     "Informações da pousada": [
       "Inn information",
-      "מידע על בית ההארחה"
+      "מידע על בית ההארחה",
+      "Información de la posada"
     ],
     "WhatsApp da pousada": [
       "The inn's WhatsApp",
-      "ה־WhatsApp של בית ההארחה"
+      "ה־WhatsApp של בית ההארחה",
+      "WhatsApp de la posada"
     ],
     "SEUS DADOS, COM CLAREZA": [
       "YOUR DATA, CLEARLY EXPLAINED",
-      "הנתונים שלכם, בשקיפות"
+      "הנתונים שלכם, בשקיפות",
+      "TUS DATOS, CON CLARIDAD"
     ],
     "ANTES DE PLANEJAR SUA ESTADIA": [
       "BEFORE PLANNING YOUR STAY",
-      "לפני תכנון החופשה"
+      "לפני תכנון החופשה",
+      "ANTES DE PLANIFICAR TU ESTANCIA"
     ],
     "Informações utilizadas": [
       "Information we use",
-      "המידע שבו אנו משתמשים"
+      "המידע שבו אנו משתמשים",
+      "Información utilizada"
     ],
     "Para que usamos os dados": [
       "How we use the data",
-      "למה אנו משתמשים בנתונים"
+      "למה אנו משתמשים בנתונים",
+      "Para qué utilizamos los datos"
     ],
     "Serviços envolvidos": [
       "Services involved",
-      "שירותים מעורבים"
+      "שירותים מעורבים",
+      "Servicios involucrados"
     ],
     "Segurança e armazenamento": [
       "Security and storage",
-      "אבטחה ואחסון"
+      "אבטחה ואחסון",
+      "Seguridad y almacenamiento"
     ],
     "Seus direitos e contato": [
       "Your rights and contact",
-      "הזכויות שלכם ויצירת קשר"
+      "הזכויות שלכם ויצירת קשר",
+      "Tus derechos y contacto"
     ],
     "Informações adicionais da pousada": [
       "Additional information from the inn",
-      "מידע נוסף מבית ההארחה"
+      "מידע נוסף מבית ההארחה",
+      "Información adicional de la posada"
     ],
     "Consultar as condições da estadia →": [
       "View stay conditions →",
-      "עיון בתנאי האירוח ←"
+      "עיון בתנאי האירוח ←",
+      "Consultar las condiciones de la estancia →"
     ],
     "Consultar acomodações e datas →": [
       "Check accommodation and dates →",
-      "בדיקת חדרים ותאריכים ←"
+      "בדיקת חדרים ותאריכים ←",
+      "Consultar habitaciones y fechas →"
     ],
     "A solicitação pelo site fica pendente até a confirmação da equipe. Nenhum pagamento é cobrado nesta página. Antes de concluir a combinação com a pousada, confirme as condições de pagamento, cancelamento e as necessidades da sua estadia.": [
       "Website requests remain pending until confirmed by the team. No payment is taken on this page. Before finalising arrangements, confirm payment and cancellation terms and any needs for your stay with the inn.",
-      "בקשות דרך האתר ממתינות לאישור הצוות. לא נגבה תשלום בעמוד זה. לפני סיכום ההזמנה, בדקו עם בית ההארחה את תנאי התשלום, הביטול והצרכים שלכם במהלך השהייה."
+      "בקשות דרך האתר ממתינות לאישור הצוות. לא נגבה תשלום בעמוד זה. לפני סיכום ההזמנה, בדקו עם בית ההארחה את תנאי התשלום, הביטול והצרכים שלכם במהלך השהייה.",
+      "La solicitud a través del sitio queda pendiente hasta la confirmación del equipo. No se realiza ningún cobro en esta página. Antes de cerrar el acuerdo con la posada, confirma las condiciones de pago, cancelación y las necesidades de tu estancia."
     ],
     "Uma informação não publicada não deve ser interpretada como gratuidade ou ausência de restrições.": [
       "Unpublished information should not be taken to mean a service is free or unrestricted.",
-      "אין לפרש מידע שלא פורסם כאילו השירות ניתן ללא תשלום או ללא מגבלות."
+      "אין לפרש מידע שלא פורסם כאילו השירות ניתן ללא תשלום או ללא מגבלות.",
+      "Que una información no esté publicada no debe interpretarse como gratuidad o ausencia de restricciones."
     ],
     "para confirmar.": [
       "to confirm.",
-      "לאישור."
+      "לאישור.",
+      "para confirmar."
     ],
     "jan.": [
       "Jan",
-      "ינו׳"
+      "ינו׳",
+      "ene."
     ],
     "fev.": [
       "Feb",
-      "פבר׳"
+      "פבר׳",
+      "feb."
     ],
     "mar.": [
       "Mar",
-      "מרץ"
+      "מרץ",
+      "mar."
     ],
     "abr.": [
       "Apr",
-      "אפר׳"
+      "אפר׳",
+      "abr."
     ],
     "mai.": [
       "May",
-      "מאי"
+      "מאי",
+      "may."
     ],
     "jun.": [
       "Jun",
-      "יוני"
+      "יוני",
+      "jun."
     ],
     "jul.": [
       "Jul",
-      "יולי"
+      "יולי",
+      "jul."
     ],
     "ago.": [
       "Aug",
-      "אוג׳"
+      "אוג׳",
+      "ago."
     ],
     "set.": [
       "Sep",
-      "ספט׳"
+      "ספט׳",
+      "sept."
     ],
     "out.": [
       "Oct",
-      "אוק׳"
+      "אוק׳",
+      "oct."
     ],
     "nov.": [
       "Nov",
-      "נוב׳"
+      "נוב׳",
+      "nov."
     ],
     "dez.": [
       "Dec",
-      "דצמ׳"
+      "דצמ׳",
+      "dic."
     ],
     "janeiro": [
       "January",
-      "ינואר"
+      "ינואר",
+      "enero"
     ],
     "fevereiro": [
       "February",
-      "פברואר"
+      "פברואר",
+      "febrero"
     ],
     "março": [
       "March",
-      "מרץ"
+      "מרץ",
+      "marzo"
     ],
     "abril": [
       "April",
-      "אפריל"
+      "אפריל",
+      "abril"
     ],
     "maio": [
       "May",
-      "מאי"
+      "מאי",
+      "mayo"
     ],
     "junho": [
       "June",
-      "יוני"
+      "יוני",
+      "junio"
     ],
     "julho": [
       "July",
-      "יולי"
+      "יולי",
+      "julio"
     ],
     "agosto": [
       "August",
-      "אוגוסט"
+      "אוגוסט",
+      "agosto"
     ],
     "setembro": [
       "September",
-      "ספטמבר"
+      "ספטמבר",
+      "septiembre"
     ],
     "outubro": [
       "October",
-      "אוקטובר"
+      "אוקטובר",
+      "octubre"
     ],
     "novembro": [
       "November",
-      "נובמבר"
+      "נובמבר",
+      "noviembre"
     ],
     "dezembro": [
       "December",
-      "דצמבר"
+      "דצמבר",
+      "diciembre"
     ],
     "dom.": [
       "Sun",
-      "א׳"
+      "א׳",
+      "dom."
     ],
     "seg.": [
       "Mon",
-      "ב׳"
+      "ב׳",
+      "lun."
     ],
     "ter.": [
       "Tue",
-      "ג׳"
+      "ג׳",
+      "mar."
     ],
     "qua.": [
       "Wed",
-      "ד׳"
+      "ד׳",
+      "mié."
     ],
     "qui.": [
       "Thu",
-      "ה׳"
+      "ה׳",
+      "jue."
     ],
     "sex.": [
       "Fri",
-      "ו׳"
+      "ו׳",
+      "vie."
     ],
     "sáb.": [
       "Sat",
-      "ש׳"
+      "ש׳",
+      "sáb."
     ],
     "“A localização da Pousada e Maravilhosa , o tratamento da Josi e do seu esposo foram excelentes. Voltaremos sem dúvida alguma O ambiente e totalmente acolhedor. Café da manhã muito bom Amamos a experiência”": [
       "“The inn's location is wonderful. Josi and her husband treated us so well. We'll definitely return. The whole place is welcoming, the breakfast was very good and we loved the experience.”",
-      "״המיקום של בית ההארחה נהדר. היחס של ז׳וזי ובעלה היה מצוין. נחזור בוודאות. האווירה כולה נעימה ומזמינה, ארוחת הבוקר טובה מאוד ואהבנו את החוויה.״"
+      "״המיקום של בית ההארחה נהדר. היחס של ז׳וזי ובעלה היה מצוין. נחזור בוודאות. האווירה כולה נעימה ומזמינה, ארוחת הבוקר טובה מאוד ואהבנו את החוויה.״",
+      "«La ubicación de la posada es maravillosa y el trato de Josi y su esposo fue excelente. Volveremos sin duda. El ambiente es muy acogedor. El desayuno es muy bueno. Nos encantó la experiencia»."
     ],
     "“Gostei que as praias ficam perto da pra ir a pé. A dona do estabelecimento e muito simpática O local é aconchegante café da manhã sempre tem novidades, muito bom eu recomendo.”": [
       "“I liked that the beaches are close enough to walk to. The owner is very friendly. The place is cosy and breakfast always has something new. Very good — I recommend it.”",
-      "״אהבתי שהחופים קרובים ואפשר ללכת אליהם ברגל. בעלת המקום נחמדה מאוד. המקום נעים ובארוחת הבוקר תמיד יש משהו חדש. טוב מאוד, אני ממליץ.״"
+      "״אהבתי שהחופים קרובים ואפשר ללכת אליהם ברגל. בעלת המקום נחמדה מאוד. המקום נעים ובארוחת הבוקר תמיד יש משהו חדש. טוב מאוד, אני ממליץ.״",
+      "«Me gustó que las playas están cerca y se puede ir andando. La dueña es muy simpática. El lugar es acogedor y el desayuno siempre tiene novedades. Es muy bueno, lo recomiendo»."
     ],
     "“OLHA ,O CAFÉ DA MANHÃ EXTRAORDINÁRIO, A EDUCAÇÃO DAS MOÇAS QUE SERVEM ,O CAFÉ E FAZ A LIMPEZA, DISPENSA COMENTÁRIOS, O ZILTER E UMA FIGURA, A SEGUNDA VEZ ,QUE VOU EM ITACARÉ, VOLTAREI LA ,E HOSPEDAREI LA.POUSADA FLOR DE LOTUS.”": [
       "“The breakfast is extraordinary. The women serving breakfast and cleaning are so polite. Zilter is quite a character. This was my second visit to Itacaré; I'll come back and stay at Pousada Flor de Lótus again.”",
-      "״ארוחת הבוקר יוצאת מן הכלל. העובדות שמגישות ארוחת בוקר ומנקות אדיבות מאוד. זילטר הוא אדם מיוחד. זו הפעם השנייה שלי באיטקרה; אחזור ואתארח שוב ב־Pousada Flor de Lótus.״"
+      "״ארוחת הבוקר יוצאת מן הכלל. העובדות שמגישות ארוחת בוקר ומנקות אדיבות מאוד. זילטר הוא אדם מיוחד. זו הפעם השנייה שלי באיטקרה; אחזור ואתארח שוב ב־Pousada Flor de Lótus.״",
+      "«EL DESAYUNO ES EXTRAORDINARIO. LA AMABILIDAD DE LAS CHICAS QUE SIRVEN EL CAFÉ Y HACEN LA LIMPIEZA NO NECESITA COMENTARIOS. ZILTER ES TODO UN PERSONAJE. ES LA SEGUNDA VEZ QUE VOY A ITACARÉ; VOLVERÉ Y ME ALOJARÉ ALLÍ, EN LA POUSADA FLOR DE LOTUS»."
     ],
     "“😀 A hospedagem foi fabulosa! O local é excelente! O atendimentos de todos foi maravilhoso! Até a próxima.”": [
       "“😀 The stay was fabulous! An excellent place, and everyone treated us wonderfully. See you next time.”",
-      "״😀 האירוח היה נפלא! המקום מצוין והיחס של כולם היה נהדר. עד הפעם הבאה.״"
+      "״😀 האירוח היה נפלא! המקום מצוין והיחס של כולם היה נהדר. עד הפעם הבאה.״",
+      "«😀 ¡La estancia fue fabulosa! ¡El lugar es excelente! ¡La atención de todos fue maravillosa! Hasta la próxima»."
     ],
     "“😀 A melhor decisão para passa a minha estadia em Itacaré! Com nota 10 10 Eu amei o conforto do quarto, o café da manhã da pousada, a tapioca é ótima! O atendimento da recepção é ótimo também! Como cheguei à noite foram bem flexíveis e cordiais!”": [
       "“😀 The best choice for my stay in Itacaré — 10 out of 10. I loved the comfortable room, the inn's breakfast and the excellent tapioca. Reception was great too. I arrived at night and they were very flexible and friendly.”",
-      "״😀 הבחירה הטובה ביותר לחופשה שלי באיטקרה — 10 מתוך 10. אהבתי את החדר הנוח, את ארוחת הבוקר ואת הטפיוקה הנהדרת. גם השירות בקבלה מצוין. הגעתי בלילה והם היו גמישים ואדיבים מאוד.״"
+      "״😀 הבחירה הטובה ביותר לחופשה שלי באיטקרה — 10 מתוך 10. אהבתי את החדר הנוח, את ארוחת הבוקר ואת הטפיוקה הנהדרת. גם השירות בקבלה מצוין. הגעתי בלילה והם היו גמישים ואדיבים מאוד.״",
+      "«😀 ¡La mejor decisión para pasar mi estancia en Itacaré! Un 10 sobre 10. Me encantaron la comodidad de la habitación y el desayuno de la posada. ¡La tapioca es estupenda! La atención de recepción también es excelente. Como llegué de noche, fueron muy flexibles y cordiales»."
     ],
     "“😀 Atendimento excelente; quarto confortável e muito bem higienizado, roupa de cama impecável, limpeza nota 10; café da manhã incrível, muito variado, delicioso e feito por profissionais muito gentis; localização ótima, perto da praia da Concha e do Centro.”": [
       "“😀 Excellent service; a comfortable, very clean room, immaculate bed linen and top-notch cleaning. The breakfast was amazing, varied and delicious, made by very kind staff. Great location, near Concha Beach and the centre.”",
-      "״😀 שירות מצוין; חדר נוח ונקי מאוד, מצעים ללא רבב וניקיון ברמה גבוהה. ארוחת הבוקר מדהימה, מגוונת וטעימה, ומוכנה על ידי צוות אדיב מאוד. מיקום נהדר ליד חוף קונשה והמרכז.״"
+      "״😀 שירות מצוין; חדר נוח ונקי מאוד, מצעים ללא רבב וניקיון ברמה גבוהה. ארוחת הבוקר מדהימה, מגוונת וטעימה, ומוכנה על ידי צוות אדיב מאוד. מיקום נהדר ליד חוף קונשה והמרכז.״",
+      "«😀 Atención excelente; habitación cómoda y muy limpia, ropa de cama impecable, limpieza de 10; desayuno increíble, muy variado, delicioso y preparado por profesionales muy amables; ubicación estupenda, cerca de Praia da Concha y del centro»."
     ],
     "“😀 Café da manhã bom, quarto espaçoso, local silencioso. ☹️ A área da piscina estava um pouco sem manutenção.”": [
       "“😀 Good breakfast, spacious room and a quiet location. ☹️ The pool area needed a little maintenance.”",
-      "״😀 ארוחת בוקר טובה, חדר מרווח ומקום שקט. ☹️ אזור הבריכה היה זקוק לקצת תחזוקה.״"
+      "״😀 ארוחת בוקר טובה, חדר מרווח ומקום שקט. ☹️ אזור הבריכה היה זקוק לקצת תחזוקה.״",
+      "«😀 Buen desayuno, habitación amplia y lugar silencioso. ☹️ A la zona de la piscina le faltaba algo de mantenimiento»."
     ],
     "“😀 Estadia muito boa, local com ótima localização e perto de tudo. Café da manhã bom, piscina ótima e os funcionários são maravilhosos Acomodação boa, cama confortável, ambiente limpo e organizado. ☹️ Chuveiro, acho que seria essencial a troca do Ap 08, pq o chuveiro não cai água direito.”": [
       "“😀 A very good stay, in a great location close to everything. Good breakfast, great pool and wonderful staff. Good accommodation, a comfortable bed and a clean, tidy setting. ☹️ The shower in room 08 needs replacing because the water doesn't flow properly.”",
-      "״😀 שהייה טובה מאוד במיקום מצוין וקרוב לכול. ארוחת בוקר טובה, בריכה נהדרת ועובדים נפלאים. חדר טוב, מיטה נוחה וסביבה נקייה ומסודרת. ☹️ צריך להחליף את המקלחת בחדר 08, כי המים לא זורמים כמו שצריך.״"
+      "״😀 שהייה טובה מאוד במיקום מצוין וקרוב לכול. ארוחת בוקר טובה, בריכה נהדרת ועובדים נפלאים. חדר טוב, מיטה נוחה וסביבה נקייה ומסודרת. ☹️ צריך להחליף את המקלחת בחדר 08, כי המים לא זורמים כמו שצריך.״",
+      "«😀 Muy buena estancia, excelente ubicación y cerca de todo. Buen desayuno, piscina estupenda y personal maravilloso. Alojamiento bueno, cama cómoda y ambiente limpio y organizado. ☹️ Creo que es imprescindible cambiar la ducha de la habitación 08, porque el agua no sale bien»."
     ],
     "“😀 Estadia muito boa, local com ótima localização e perto de tudo. Café da manhã bom, piscina ótima e os funcionários são maravilhosos Acomodação boa, cama confortável, ambiente limpo e organizado. ☹️ Chuveiro, acho que seria essencial a troca do Ap 08, pq o…": [
       "“😀 A very good stay, in a great location close to everything. Good breakfast, great pool and wonderful staff. Good accommodation, a comfortable bed and a clean, tidy setting. ☹️ The shower in room 08 needs replacing because the…",
-      "״😀 שהייה טובה מאוד במיקום מצוין וקרוב לכול. ארוחת בוקר טובה, בריכה נהדרת ועובדים נפלאים. חדר טוב, מיטה נוחה וסביבה נקייה ומסודרת. ☹️ צריך להחליף את המקלחת בחדר 08, כי המים לא…"
+      "״😀 שהייה טובה מאוד במיקום מצוין וקרוב לכול. ארוחת בוקר טובה, בריכה נהדרת ועובדים נפלאים. חדר טוב, מיטה נוחה וסביבה נקייה ומסודרת. ☹️ צריך להחליף את המקלחת בחדר 08, כי המים לא…",
+      "«😀 Muy buena estancia, excelente ubicación y cerca de todo. Buen desayuno, piscina estupenda y personal maravilloso. Alojamiento bueno, cama cómoda y ambiente limpio y organizado. ☹️ Creo que es imprescindible cambiar la ducha de la habitación 08, porque…"
     ],
     "“😀 Excelente custo benefício! Localização excelente, funcionários atenciosos e prestativos, café da manhã muito bom, limpeza do quarto e cama confortável. ☹️ Box do banheiro não fechava totalmente.”": [
       "“😀 Excellent value for money! Great location, attentive and helpful staff, very good breakfast, a clean room and a comfortable bed. ☹️ The shower enclosure didn't close fully.”",
-      "״😀 תמורה מצוינת למחיר! מיקום נהדר, צוות קשוב ועוזר, ארוחת בוקר טובה מאוד, חדר נקי ומיטה נוחה. ☹️ דלת המקלחון לא נסגרה לגמרי.״"
+      "״😀 תמורה מצוינת למחיר! מיקום נהדר, צוות קשוב ועוזר, ארוחת בוקר טובה מאוד, חדר נקי ומיטה נוחה. ☹️ דלת המקלחון לא נסגרה לגמרי.״",
+      "«😀 ¡Excelente relación calidad-precio! Ubicación excelente, personal atento y servicial, desayuno muy bueno, habitación limpia y cama cómoda. ☹️ La mampara de la ducha no cerraba del todo»."
     ],
     "“😀 Hospedagem muito boa e bem localizada Equipe gentil, localização fantástica, ar-condicionado, café da manhã Banheiro precisa de uma leve renovação, senti falta de luzes indiretas para relaxamento a noite, ventilador de apoio seria bom também”": [
       "“😀 Very good accommodation in a great location. Kind staff, fantastic location, air conditioning and breakfast. The bathroom could use a light renovation. I missed softer lighting for relaxing at night; a fan would also help.”",
-      "״😀 אירוח טוב מאוד במיקום נהדר. צוות אדיב, מיקום מעולה, מיזוג וארוחת בוקר. חדר הרחצה זקוק לרענון קל. חסרה לי תאורה רכה להירגע בערב, וגם מאוורר נוסף יכול לעזור.״"
+      "״😀 אירוח טוב מאוד במיקום נהדר. צוות אדיב, מיקום מעולה, מיזוג וארוחת בוקר. חדר הרחצה זקוק לרענון קל. חסרה לי תאורה רכה להירגע בערב, וגם מאוורר נוסף יכול לעזור.״",
+      "«😀 Alojamiento muy bueno y bien situado. Equipo amable, ubicación fantástica, aire acondicionado y desayuno. El baño necesita una pequeña renovación; eché de menos iluminación indirecta para relajarme por la noche. Un ventilador de apoyo también estaría bien»."
     ],
     "“😀 Localização, atendimento dos funcionários. Café da manhã farto - com ovos, tapioca, iogurte, frutas, pães, bolos, salgados à vontade. ☹️ Manutenção / embelezamento. Colchão muito mole para o meu gosto.”": [
       "“😀 Location and service from the staff. A generous breakfast with eggs, tapioca, yoghurt, fruit, bread, cakes and savoury snacks. ☹️ Maintenance and appearance could improve. The mattress was too soft for my taste.”",
-      "״😀 המיקום והשירות של העובדים. ארוחת בוקר עשירה עם ביצים, טפיוקה, יוגורט, פירות, לחמים, עוגות ומאפים מלוחים. ☹️ התחזוקה והמראה יכולים להשתפר. המזרן רך מדי לטעמי.״"
+      "״😀 המיקום והשירות של העובדים. ארוחת בוקר עשירה עם ביצים, טפיוקה, יוגורט, פירות, לחמים, עוגות ומאפים מלוחים. ☹️ התחזוקה והמראה יכולים להשתפר. המזרן רך מדי לטעמי.״",
+      "«😀 Ubicación y atención del personal. Desayuno abundante, con huevos, tapioca, yogur, frutas, panes, pasteles y aperitivos a voluntad. ☹️ Mantenimiento y aspecto general. El colchón era demasiado blando para mi gusto»."
     ],
     "“😀 Lugar agradável e fora da Muvuca, fomos bem recebidos pelos proprietários e tivemos boas conversas, o café da manhã maravilhoso sem dúvida...Love Itacaré quero voltar logo e quem sabe pra morar por ai..me apaixonei por esse lugar.Namasthe”": [
       "“😀 A pleasant place away from the bustle. The owners welcomed us and we had good conversations. Wonderful breakfast. I love Itacaré and want to return soon — perhaps even live there. I fell in love with the place. Namaste.”",
-      "״😀 מקום נעים הרחק מההמולה. בעלי המקום קיבלו אותנו יפה וניהלנו שיחות טובות. ארוחת בוקר נהדרת. אני אוהב את איטקרה ורוצה לחזור בקרוב — ואולי אפילו לגור שם. התאהבתי במקום. נמסטה.״"
+      "״😀 מקום נעים הרחק מההמולה. בעלי המקום קיבלו אותנו יפה וניהלנו שיחות טובות. ארוחת בוקר נהדרת. אני אוהב את איטקרה ורוצה לחזור בקרוב — ואולי אפילו לגור שם. התאהבתי במקום. נמסטה.״",
+      "«😀 Un lugar agradable y alejado del bullicio. Los propietarios nos recibieron muy bien y tuvimos buenas conversaciones. El desayuno es maravilloso, sin duda. Amo Itacaré, quiero volver pronto y quizá para vivir allí. Me enamoré del lugar. Namasté»."
     ],
     "“😀 Proprietários simpáticos, ótimo atendimento, ótima localização, ambiente em geral simples mas limpo e acolhedor. Ótimo custo benefício!”": [
       "“😀 Friendly owners, great service and location. A simple but clean and welcoming setting. Excellent value for money.”",
-      "״😀 בעלי מקום נחמדים, שירות ומיקום מצוינים. מקום פשוט אך נקי ומזמין. תמורה מצוינת למחיר.״"
+      "״😀 בעלי מקום נחמדים, שירות ומיקום מצוינים. מקום פשוט אך נקי ומזמין. תמורה מצוינת למחיר.״",
+      "«😀 Propietarios simpáticos, muy buena atención, ubicación excelente y ambiente en general sencillo, pero limpio y acogedor. ¡Excelente relación calidad-precio!»."
     ],
     "“😀 Quarto grande, internet rápida, hospitalidade e a localização perfeita, bem próxima da praia, sem a necessidade de transporte.”": [
       "“😀 A large room, fast internet, warm hospitality and a perfect location very close to the beach, with no need for transport.”",
-      "״😀 חדר גדול, אינטרנט מהיר, אירוח חם ומיקום מושלם קרוב מאוד לחוף, בלי צורך בתחבורה.״"
+      "״😀 חדר גדול, אינטרנט מהיר, אירוח חם ומיקום מושלם קרוב מאוד לחוף, בלי צורך בתחבורה.״",
+      "«😀 Habitación grande, internet rápido, hospitalidad y ubicación perfecta, muy cerca de la playa, sin necesidad de transporte»."
     ],
     "“😀 Um lugar aconchegante, familiar, um café da manhã de alto nível e uma recepção bem agradável.”": [
       "“😀 A cosy, family-friendly place with an excellent breakfast and a very pleasant welcome.”",
-      "״😀 מקום נעים ומשפחתי עם ארוחת בוקר ברמה גבוהה וקבלת פנים נעימה מאוד.״"
+      "״😀 מקום נעים ומשפחתי עם ארוחת בוקר ברמה גבוהה וקבלת פנים נעימה מאוד.״",
+      "«😀 Un lugar acogedor y familiar, un desayuno de gran calidad y una recepción muy agradable»."
     ],
     "“😀 localização e comodidades dentro da expectativa. atendimento superior em todos os níveis do staff. só por eles já vale a pena ficar nessa pousada. ☹️ Da pousada nada a reclamar. da cidade a parte turística está muito bem cuidada, mas a parte não turística poderia ter maiores cuidados com a limpeza.”": [
       "“😀 The location and amenities met expectations. Service exceeded expectations at every staff level — they alone make the stay worthwhile. ☹️ No complaints about the inn. The city's tourist area is well maintained, but the other areas could be cleaner.”",
-      "״😀 המיקום והמתקנים תאמו לציפיות. השירות של כל אנשי הצוות עלה על הציפיות — רק בזכותם כדאי להתארח כאן. ☹️ אין תלונות על בית ההארחה. האזור התיירותי בעיר מטופח, אך באזורים האחרים אפשר לשפר את הניקיון.״"
+      "״😀 המיקום והמתקנים תאמו לציפיות. השירות של כל אנשי הצוות עלה על הציפיות — רק בזכותם כדאי להתארח כאן. ☹️ אין תלונות על בית ההארחה. האזור התיירותי בעיר מטופח, אך באזורים האחרים אפשר לשפר את הניקיון.״",
+      "«😀 La ubicación y los servicios cumplieron las expectativas. Atención excepcional de todo el personal. Solo por ellos ya merece la pena alojarse aquí. ☹️ De la posada, nada que reclamar. La zona turística de la ciudad está muy bien cuidada, pero la zona no turística podría tener más atención a la limpieza»."
     ],
     "“😀 localização e comodidades dentro da expectativa. atendimento superior em todos os níveis do staff. só por eles já vale a pena ficar nessa pousada. ☹️ Da pousada nada a reclamar. da cidade a parte turística está muito bem cuidada, mas a parte não turística…": [
       "“😀 The location and amenities met expectations. Service exceeded expectations at every staff level — they alone make the stay worthwhile. ☹️ No complaints about the inn. The city's tourist area is well maintained, but the other…",
-      "״😀 המיקום והמתקנים תאמו לציפיות. השירות של כל אנשי הצוות עלה על הציפיות — רק בזכותם כדאי להתארח כאן. ☹️ אין תלונות על בית ההארחה. האזור התיירותי בעיר מטופח, אך באזורים האחרים אפשר…"
+      "״😀 המיקום והמתקנים תאמו לציפיות. השירות של כל אנשי הצוות עלה על הציפיות — רק בזכותם כדאי להתארח כאן. ☹️ אין תלונות על בית ההארחה. האזור התיירותי בעיר מטופח, אך באזורים האחרים אפשר…",
+      "«😀 La ubicación y los servicios cumplieron las expectativas. Atención excepcional de todo el personal. Solo por ellos ya merece la pena alojarse aquí. ☹️ De la posada, nada que reclamar. La zona turística de la ciudad está muy bien cuidada, pero la zona no turística…"
     ],
     "😀 As camareiras são muito gentis e educadas. A limpeza é exatamente. ☹️ Poderia ter um varal pra colocar as roupas de banho molhadas . A Tv não tinha um canal que funcionasse bem . O café da manhã precisa melhorar a questão do horário e tbm os bolos, são todos solados .": [
       "😀 The housekeepers are very kind and polite, and the cleaning is excellent. ☹️ A line for wet swimwear would help. None of the TV channels worked well. Breakfast hours need improving, and the cakes were all too dense.",
-      "😀 החדרניות אדיבות ומנומסות מאוד והניקיון מצוין. ☹️ חבל כביסה לבגדי ים רטובים היה עוזר. אף ערוץ טלוויזיה לא פעל היטב. צריך לשפר את שעות ארוחת הבוקר, והעוגות היו כולן דחוסות מדי."
+      "😀 החדרניות אדיבות ומנומסות מאוד והניקיון מצוין. ☹️ חבל כביסה לבגדי ים רטובים היה עוזר. אף ערוץ טלוויזיה לא פעל היטב. צריך לשפר את שעות ארוחת הבוקר, והעוגות היו כולן דחוסות מדי.",
+      "😀 Las camareras de piso son muy amables y educadas. La limpieza es excelente. ☹️ Podría haber un tendedero para la ropa de baño mojada. Ningún canal de televisión funcionaba bien. El desayuno necesita mejorar el horario y también los bizcochos, que no suben bien."
     ],
     "Ler avaliação completa": [
       "Read full review",
-      "קריאת חוות הדעת המלאה"
+      "קריאת חוות הדעת המלאה",
+      "Leer opinión completa"
     ],
     "Mostrar menos": [
       "Show less",
-      "הצגת פחות"
+      "הצגת פחות",
+      "Mostrar menos"
     ],
     "Mostrar mais avaliações": [
       "Show more reviews",
-      "הצגת חוות דעת נוספות"
+      "הצגת חוות דעת נוספות",
+      "Mostrar más opiniones"
     ],
     "Estacionamento": [
       "Parking",
-      "חניה"
+      "חניה",
+      "Aparcamiento"
     ],
     "Formas de pagamento": [
       "Payment methods",
-      "אמצעי תשלום"
+      "אמצעי תשלום",
+      "Formas de pago"
     ],
     "Cancelamento": [
       "Cancellation",
-      "ביטול"
+      "ביטול",
+      "Cancelación"
     ],
     "avaliações publicadas": [
       "published reviews",
-      "חוות דעת שפורסמו"
+      "חוות דעת שפורסמו",
+      "opiniones publicadas"
     ],
     "avaliação publicada": [
       "published review",
-      "חוות דעת שפורסמה"
+      "חוות דעת שפורסמה",
+      "opinión publicada"
     ],
     "Buscar": [
       "Search",
-      "חיפוש"
+      "חיפוש",
+      "Buscar"
     ],
     "Opções para": [
       "Options for",
-      "אפשרויות עבור"
+      "אפשרויות עבור",
+      "Opciones para"
     ],
     "Disponível para": [
       "Available for",
-      "זמין עבור"
+      "זמין עבור",
+      "Disponible para"
     ],
     "no total": [
       "in total",
-      "בסך הכול"
+      "בסך הכול",
+      "en total"
     ],
     "de": [
       "of",
-      "מתוך"
+      "מתוך",
+      "de"
     ],
     "a": [
       "to",
-      "עד"
+      "עד",
+      "a"
     ],
     "Nota": [
       "Rating",
-      "דירוג"
+      "דירוג",
+      "Puntuación"
     ],
     "Período": [
       "Period",
-      "תקופה"
+      "תקופה",
+      "Periodo"
     ],
     "no quarto": [
       "in room",
-      "בחדר"
+      "בחדר",
+      "en la habitación"
     ],
     "Foto anterior de": [
       "Previous photo of",
-      "התמונה הקודמת של"
+      "התמונה הקודמת של",
+      "Foto anterior de"
     ],
     "Próxima foto de": [
       "Next photo of",
-      "התמונה הבאה של"
+      "התמונה הבאה של",
+      "Siguiente foto de"
     ],
     "Ver fotos de": [
       "View photos of",
-      "הצגת תמונות של"
+      "הצגת תמונות של",
+      "Ver fotos de"
     ],
     "Ampliar fotos de": [
       "Enlarge photos of",
-      "הגדלת תמונות של"
+      "הגדלת תמונות של",
+      "Ampliar fotos de"
     ],
     "Destacar": [
       "Select",
-      "בחירה"
+      "בחירה",
+      "Destacar"
     ],
     "foto": [
       "photo",
-      "תמונה"
+      "תמונה",
+      "foto"
     ],
     "ano": [
       "year",
-      "שנה"
+      "שנה",
+      "año"
     ],
     "anos": [
       "years",
-      "שנים"
+      "שנים",
+      "años"
     ],
     "domingo": [
       "Sunday",
-      "יום ראשון"
+      "יום ראשון",
+      "domingo"
     ],
     "segunda-feira": [
       "Monday",
-      "יום שני"
+      "יום שני",
+      "lunes"
     ],
     "terça-feira": [
       "Tuesday",
-      "יום שלישי"
+      "יום שלישי",
+      "martes"
     ],
     "quarta-feira": [
       "Wednesday",
-      "יום רביעי"
+      "יום רביעי",
+      "miércoles"
     ],
     "quinta-feira": [
       "Thursday",
-      "יום חמישי"
+      "יום חמישי",
+      "jueves"
     ],
     "sexta-feira": [
       "Friday",
-      "יום שישי"
+      "יום שישי",
+      "viernes"
     ],
     "sábado": [
       "Saturday",
-      "שבת"
+      "שבת",
+      "sábado"
     ],
     "Pacote reveillon": [
       "New Year's Eve package",
-      "חבילת ערב השנה החדשה"
+      "חבילת ערב השנה החדשה",
+      "Paquete de Nochevieja"
     ],
     "Pacote réveillon": [
       "New Year's Eve package",
-      "חבילת ערב השנה החדשה"
+      "חבילת ערב השנה החדשה",
+      "Paquete de Nochevieja"
     ],
     "Quarto": [
       "Room",
-      "חדר"
+      "חדר",
+      "Habitación"
     ],
     "Aceitamos animais de estimação de pequeno porte.": [
       "We welcome small pets.",
-      "אנו מקבלים חיות מחמד קטנות."
+      "אנו מקבלים חיות מחמד קטנות.",
+      "Aceptamos mascotas pequeñas."
     ],
     "A partir das 14h.": [
       "From 2 pm.",
-      "החל מהשעה 14:00."
+      "החל מהשעה 14:00.",
+      "A partir de las 14:00."
     ],
     "Até as 12h.": [
       "Until noon.",
-      "עד השעה 12:00."
+      "עד השעה 12:00.",
+      "Hasta las 12:00."
     ],
     "Estacionamento rotativo gratuito.": [
       "Free parking, subject to availability.",
-      "חניה ללא תשלום, על בסיס מקום פנוי."
+      "חניה ללא תשלום, על בסיס מקום פנוי.",
+      "Aparcamiento gratuito sujeto a disponibilidad."
     ],
     "Wi-Fi disponível gratuitamente para os hóspedes.": [
       "Free Wi-Fi is available for guests.",
-      "אינטרנט אלחוטי זמין לאורחים ללא תשלום."
+      "אינטרנט אלחוטי זמין לאורחים ללא תשלום.",
+      "Wifi disponible gratuitamente para los huéspedes."
     ],
     "Aceitamos cartão, dinheiro e Pix.": [
       "We accept card, cash and Pix.",
-      "אנו מקבלים כרטיס, מזומן ו־Pix."
+      "אנו מקבלים כרטיס, מזומן ו־Pix.",
+      "Aceptamos tarjeta, efectivo y Pix."
     ],
     "As solicitações de reserva ficam pendentes até a confirmação pela equipe da pousada.": [
       "Booking requests remain pending until confirmed by the inn’s team.",
-      "בקשות ההזמנה ממתינות לאישור צוות בית ההארחה."
+      "בקשות ההזמנה ממתינות לאישור צוות בית ההארחה.",
+      "Las solicitudes de reserva quedan pendientes hasta la confirmación del equipo de la posada."
     ],
     "Consulte a equipe da pousada para saber mais sobre as condições da sua estadia.": [
       "Ask the inn’s team about the conditions for your stay.",
-      "פנו לצוות בית ההארחה לקבלת מידע על תנאי האירוח."
+      "פנו לצוות בית ההארחה לקבלת מידע על תנאי האירוח.",
+      "Consulta con el equipo de la posada para conocer las condiciones de tu estancia."
     ],
     "Não foi possível carregar as políticas agora.": [
       "The policies could not be loaded right now.",
-      "לא ניתן לטעון את המדיניות כעת."
+      "לא ניתן לטעון את המדיניות כעת.",
+      "No se pudieron cargar las políticas en este momento."
     ],
     "Fale com a pousada": [
       "Contact the inn",
-      "צרו קשר עם בית ההארחה"
+      "צרו קשר עם בית ההארחה",
+      "Habla con la posada"
     ],
     "Armazenamento no navegador": [
       "Browser storage",
-      "אחסון בדפדפן"
+      "אחסון בדפדפן",
+      "Almacenamiento en el navegador"
     ],
     "Comunicações": [
       "Communications",
-      "תקשורת"
+      "תקשורת",
+      "Comunicaciones"
     ],
     "Ao entrar com Google, recebemos as informações de identificação disponibilizadas para este site, como nome, e-mail e foto de perfil. Na solicitação de reserva, utilizamos também nome, telefone, datas, número de hóspedes e a acomodação escolhida. O site não recebe a senha da sua conta Google.": [
       "When you sign in with Google, we receive the identification information shared with this website, such as your name, email and profile photo. Booking requests also use your name, phone number, dates, number of guests and chosen accommodation. The website does not receive your Google account password.",
-      "בכניסה עם Google אנו מקבלים את פרטי הזיהוי שנמסרים לאתר, כגון שם, כתובת דוא״ל ותמונת פרופיל. בבקשת הזמנה אנו משתמשים גם בשם, בטלפון, בתאריכים, במספר האורחים ובחדר שנבחר. האתר אינו מקבל את סיסמת חשבון Google שלכם."
+      "בכניסה עם Google אנו מקבלים את פרטי הזיהוי שנמסרים לאתר, כגון שם, כתובת דוא״ל ותמונת פרופיל. בבקשת הזמנה אנו משתמשים גם בשם, בטלפון, בתאריכים, במספר האורחים ובחדר שנבחר. האתר אינו מקבל את סיסמת חשבון Google שלכם.",
+      "Al iniciar sesión con Google, recibimos la información de identificación facilitada para este sitio, como nombre, correo electrónico y foto de perfil. En la solicitud de reserva también utilizamos el nombre, teléfono, fechas, número de huéspedes y alojamiento elegido. El sitio no recibe la contraseña de tu cuenta de Google."
     ],
     "Para identificar sua conta, receber e acompanhar solicitações, administrar a disponibilidade, atender você e apresentar suas reservas e histórico. O site não coleta dados de cartão nem cobra pagamentos nesta página.": [
       "To identify your account, receive and track requests, manage availability, assist you and display your bookings and history. The website does not collect card details or take payments on this page.",
-      "כדי לזהות את החשבון שלכם, לקבל בקשות ולעקוב אחריהן, לנהל את הזמינות, לתת שירות ולהציג את ההזמנות וההיסטוריה שלכם. האתר אינו אוסף פרטי כרטיס ואינו גובה תשלומים בעמוד זה."
+      "כדי לזהות את החשבון שלכם, לקבל בקשות ולעקוב אחריהן, לנהל את הזמינות, לתת שירות ולהציג את ההזמנות וההיסטוריה שלכם. האתר אינו אוסף פרטי כרטיס ואינו גובה תשלומים בעמוד זה.",
+      "Para identificar tu cuenta, recibir y dar seguimiento a solicitudes, gestionar la disponibilidad, atenderte y mostrar tus reservas e historial. El sitio no recopila datos de tarjetas ni cobra pagos en esta página."
     ],
     "O site utiliza Vercel para hospedagem e Supabase para autenticação, armazenamento e banco de dados. O acesso com Google segue também as condições do Google. Mapas incorporados, fontes externas e links para WhatsApp e redes sociais podem conectar seu dispositivo aos respectivos serviços, sujeitos às políticas deles. Esses prestadores podem processar dados fora do Brasil.": [
       "The website uses Vercel for hosting and Supabase for authentication, storage and the database. Google sign-in is also subject to Google's terms. Embedded maps, external fonts and links to WhatsApp and social networks may connect your device to those services, which have their own policies. These providers may process data outside Brazil.",
-      "האתר משתמש ב־Vercel לאירוח וב־Supabase לאימות, לאחסון ולמסד הנתונים. כניסה עם Google כפופה גם לתנאי Google. מפות מוטמעות, גופנים חיצוניים וקישורים ל־WhatsApp ולרשתות חברתיות עשויים לחבר את המכשיר לשירותים אלה, הכפופים למדיניות שלהם. ספקים אלה עשויים לעבד נתונים מחוץ לברזיל."
+      "האתר משתמש ב־Vercel לאירוח וב־Supabase לאימות, לאחסון ולמסד הנתונים. כניסה עם Google כפופה גם לתנאי Google. מפות מוטמעות, גופנים חיצוניים וקישורים ל־WhatsApp ולרשתות חברתיות עשויים לחבר את המכשיר לשירותים אלה, הכפופים למדיניות שלהם. ספקים אלה עשויים לעבד נתונים מחוץ לברזיל.",
+      "El sitio utiliza Vercel para el alojamiento y Supabase para la autenticación, el almacenamiento y la base de datos. El acceso con Google también está sujeto a sus condiciones. Los mapas integrados, las fuentes externas y los enlaces a WhatsApp y redes sociales pueden conectar tu dispositivo con los servicios correspondientes, sujetos a sus políticas. Estos proveedores pueden procesar datos fuera de Brasil."
     ],
     "Cookies de sessão mantêm o acesso à conta e ao painel. A sessão do navegador pode guardar preferências de navegação, como a exibição da abertura. Durante a edição administrativa, rascunhos editoriais são guardados automaticamente neste navegador para recuperação. Eles só aparecem no site após a publicação. Esses recursos não constituem uma reserva nem substituem o banco da pousada.": [
       "Session cookies maintain access to the account and administration panel. The browser session may store browsing preferences, such as whether the introduction is shown. During administrative editing, content drafts are automatically saved in this browser for recovery. They only appear on the website after publication. These features do not create a booking or replace the inn's database.",
-      "קובצי Cookie של ההפעלה שומרים על הגישה לחשבון וללוח הניהול. הדפדפן עשוי לשמור העדפות ניווט, למשל הצגת מסך הפתיחה. בעת עריכה ניהולית, טיוטות תוכן נשמרות בדפדפן באופן אוטומטי לצורך שחזור. הן מופיעות באתר רק לאחר הפרסום. אפשרויות אלה אינן יוצרות הזמנה ואינן מחליפות את מסד הנתונים של בית ההארחה."
+      "קובצי Cookie של ההפעלה שומרים על הגישה לחשבון וללוח הניהול. הדפדפן עשוי לשמור העדפות ניווט, למשל הצגת מסך הפתיחה. בעת עריכה ניהולית, טיוטות תוכן נשמרות בדפדפן באופן אוטומטי לצורך שחזור. הן מופיעות באתר רק לאחר הפרסום. אפשרויות אלה אינן יוצרות הזמנה ואינן מחליפות את מסד הנתונים של בית ההארחה.",
+      "Las cookies de sesión mantienen el acceso a la cuenta y al panel. La sesión del navegador puede guardar preferencias de navegación, como la visualización de la animación inicial. Durante la edición administrativa, los borradores se guardan automáticamente en este navegador para recuperarlos. Solo aparecen en el sitio tras su publicación. Estos recursos no constituyen una reserva ni sustituyen la base de datos de la posada."
     ],
     "A pousada pode usar os contatos informados para atender sua solicitação e prestar informações sobre sua estadia. Lembretes externos dependem da ativação dos serviços de envio. Solicitações de contato não representam consentimento para publicidade.": [
       "The inn may use the contact details you provide to respond to your request and share information about your stay. External reminders depend on messaging services being enabled. Contact requests do not constitute consent to advertising.",
-      "בית ההארחה רשאי להשתמש בפרטי הקשר שמסרתם כדי להשיב לבקשתכם ולמסור מידע על השהייה. תזכורות חיצוניות תלויות בהפעלת שירותי השליחה. בקשות ליצירת קשר אינן מהוות הסכמה לפרסום."
+      "בית ההארחה רשאי להשתמש בפרטי הקשר שמסרתם כדי להשיב לבקשתכם ולמסור מידע על השהייה. תזכורות חיצוניות תלויות בהפעלת שירותי השליחה. בקשות ליצירת קשר אינן מהוות הסכמה לפרסום.",
+      "La posada puede utilizar los contactos facilitados para atender tu solicitud y darte información sobre tu estancia. Los recordatorios externos dependen de la activación de los servicios de envío. Las solicitudes de contacto no suponen consentimiento para publicidad."
     ],
     "Para solicitar acesso, correção ou exclusão de dados, ou esclarecer seu uso, fale com a pousada por": [
       "To request access to, correction or deletion of data, or to ask about its use, contact the inn via",
-      "כדי לבקש גישה לנתונים, תיקון או מחיקה שלהם, או לברר על השימוש בהם, פנו לבית ההארחה דרך"
+      "כדי לבקש גישה לנתונים, תיקון או מחיקה שלהם, או לברר על השימוש בהם, פנו לבית ההארחה דרך",
+      "Para solicitar acceso, corrección o eliminación de datos, o aclarar su uso, contacta con la posada a través de"
     ],
     ". Podemos precisar confirmar sua identidade. Dados necessários ao cumprimento de obrigações legais ou ao exercício de direitos podem precisar ser mantidos mesmo após uma solicitação de exclusão.": [
       ". We may need to verify your identity. Data needed to meet legal obligations or exercise rights may need to be retained even after a deletion request.",
-      ". ייתכן שנצטרך לאמת את זהותכם. ייתכן שיהיה צורך לשמור נתונים הנדרשים לעמידה בחובות חוקיות או למימוש זכויות, גם לאחר בקשת מחיקה."
+      ". ייתכן שנצטרך לאמת את זהותכם. ייתכן שיהיה צורך לשמור נתונים הנדרשים לעמידה בחובות חוקיות או למימוש זכויות, גם לאחר בקשת מחיקה.",
+      ". Es posible que necesitemos confirmar tu identidad. Los datos necesarios para cumplir obligaciones legales o ejercer derechos pueden conservarse incluso después de una solicitud de eliminación."
     ],
     "Esta página explica o uso de dados no site da Pousada Flor de Lótus, em Rua Hibisco, 33\nPraia da Concha · Itacaré, Bahia.": [
       "This page explains the use of data on the website of Pousada Flor de Lótus, at Rua Hibisco, 33\nPraia da Concha · Itacaré, Bahia.",
-      "עמוד זה מסביר את השימוש בנתונים באתר של Pousada Flor de Lótus, בכתובת Rua Hibisco, 33\nPraia da Concha · Itacaré, Bahia."
+      "עמוד זה מסביר את השימוש בנתונים באתר של Pousada Flor de Lótus, בכתובת Rua Hibisco, 33\nPraia da Concha · Itacaré, Bahia.",
+      "Esta página explica el uso de datos en el sitio de la Pousada Flor de Lótus, en Rua Hibisco, 33\nPraia da Concha · Itacaré, Bahía."
     ],
     "VIAGENS QUE APROXIMAM": [
       "TRIPS THAT BRING PEOPLE TOGETHER",
-      "טיולים שמקרבים בין אנשים"
+      "טיולים שמקרבים בין אנשים",
+      "VIAJES QUE ACERCAN"
     ],
     "Seu grupo tem lugar em Itacaré.": [
       "Your group has a place in Itacaré.",
-      "יש מקום לקבוצה שלכם באיטקרה."
+      "יש מקום לקבוצה שלכם באיטקרה.",
+      "Tu grupo tiene un lugar en Itacaré."
     ],
     "Recebemos grupos e excursões. Organize os hóspedes por quarto e combine sua estadia com a nossa equipe.": [
       "We welcome groups and tours. Arrange guests by room and plan your stay with our team.",
-      "אנו מארחים קבוצות וטיולים מאורגנים. חלקו את האורחים לחדרים ותאמו את השהייה עם הצוות שלנו."
+      "אנו מארחים קבוצות וטיולים מאורגנים. חלקו את האורחים לחדרים ותאמו את השהייה עם הצוות שלנו.",
+      "Recibimos grupos y excursiones. Organiza a los huéspedes por habitación y acuerda tu estancia con nuestro equipo."
     ],
     "Planejar uma excursão →": [
       "Plan a group trip →",
-      "לתכנון טיול קבוצתי ←"
+      "לתכנון טיול קבוצתי ←",
+      "Planificar una excursión →"
     ],
     "Quartos nos dois andares": [
       "Rooms on both floors",
-      "חדרים בשתי הקומות"
+      "חדרים בשתי הקומות",
+      "Habitaciones en ambas plantas"
     ],
     "Lista de hóspedes por quarto": [
       "Guest list by room",
-      "רשימת אורחים לפי חדר"
+      "רשימת אורחים לפי חדר",
+      "Lista de huéspedes por habitación"
     ],
     "Grupos e excursões": [
       "Groups and tours",
-      "קבוצות וטיולים מאורגנים"
+      "קבוצות וטיולים מאורגנים",
+      "Grupos y excursiones"
     ],
     "VIAJAR JUNTO, CHEGAR COM TUDO ORGANIZADO": [
       "TRAVEL TOGETHER, ARRIVE WITH EVERYTHING ARRANGED",
-      "נוסעים יחד, מגיעים כשהכול מאורגן"
+      "נוסעים יחד, מגיעים כשהכול מאורגן",
+      "VIAJAR JUNTOS, LLEGAR CON TODO ORGANIZADO"
     ],
     "Escolha as datas, distribua os hóspedes pelos quartos e envie a solicitação para a pousada conferir.": [
       "Choose your dates, assign guests to rooms and send your request for the inn to review.",
-      "בחרו תאריכים, חלקו את האורחים לחדרים ושלחו בקשה לבדיקה על ידי צוות האכסניה."
+      "בחרו תאריכים, חלקו את האורחים לחדרים ושלחו בקשה לבדיקה על ידי צוות האכסניה.",
+      "Elige las fechas, distribuye a los huéspedes por habitaciones y envía la solicitud para que la posada la revise."
     ],
     "Conta do organizador": [
       "Organizer account",
-      "חשבון מארגן הקבוצה"
+      "חשבון מארגן הקבוצה",
+      "Cuenta del organizador"
     ],
     "Já entrei, atualizar acesso": [
       "Already signed in, refresh access",
@@ -2485,203 +3443,253 @@
     ],
     "1. Datas e responsável": [
       "1. Dates and organizer",
-      "1. תאריכים ואיש קשר"
+      "1. תאריכים ואיש קשר",
+      "1. Fechas y responsable"
     ],
     "Nome do grupo ou excursão": [
       "Group or tour name",
-      "שם הקבוצה או הטיול"
+      "שם הקבוצה או הטיול",
+      "Nombre del grupo o excursión"
     ],
     "Nome do responsável": [
       "Organizer name",
-      "שם איש הקשר"
+      "שם איש הקשר",
+      "Nombre del responsable"
     ],
     "Ex.: Excursão de amigos": [
       "E.g. Friends group trip",
-      "לדוגמה: טיול חברים"
+      "לדוגמה: טיול חברים",
+      "Ej.: Excursión de amigos"
     ],
     "Ver disponibilidade dos quartos": [
       "Check room availability",
-      "בדיקת זמינות חדרים"
+      "בדיקת זמינות חדרים",
+      "Ver disponibilidad de las habitaciones"
     ],
     "2. Distribuição dos hóspedes": [
       "2. Guest room assignments",
-      "2. חלוקת האורחים לחדרים"
+      "2. חלוקת האורחים לחדרים",
+      "2. Distribución de los huéspedes"
     ],
     "Selecione os quartos e informe o nome de cada pessoa.": [
       "Select rooms and enter each guest’s name.",
-      "בחרו חדרים והזינו את השם של כל אורח."
+      "בחרו חדרים והזינו את השם של כל אורח.",
+      "Selecciona las habitaciones e indica el nombre de cada persona."
     ],
     "Crianças de até 5 anos não pagam, mas contam na lotação. Informe a idade na entrada. Cada quarto deve ter pelo menos um adulto.": [
       "Children aged 5 and under stay free but count toward room capacity. Enter their age at check-in. Each room must have at least one adult.",
-      "ילדים עד גיל 5 מתארחים ללא תשלום, אך נספרים בתפוסת החדר. ציינו את הגיל בעת הצ׳ק-אין. בכל חדר נדרש לפחות מבוגר אחד."
+      "ילדים עד גיל 5 מתארחים ללא תשלום, אך נספרים בתפוסת החדר. ציינו את הגיל בעת הצ׳ק-אין. בכל חדר נדרש לפחות מבוגר אחד.",
+      "Los niños de hasta 5 años no pagan, pero cuentan para la capacidad. Indica su edad en la fecha de entrada. Cada habitación debe tener al menos un adulto."
     ],
     "Consulte as datas para carregar os quartos.": [
       "Check your dates to load the rooms.",
-      "בדקו תאריכים להצגת החדרים."
+      "בדקו תאריכים להצגת החדרים.",
+      "Consulta las fechas para cargar las habitaciones."
     ],
     "3. Conferir e solicitar": [
       "3. Review and request",
-      "3. בדיקה ושליחת בקשה"
+      "3. בדיקה ושליחת בקשה",
+      "3. Revisar y solicitar"
     ],
     "A solicitação fica pendente até a confirmação da pousada. Os quartos selecionados ficam bloqueados após o envio.": [
       "Your request remains pending until the inn confirms it. Selected rooms are held after submission.",
-      "הבקשה ממתינה לאישור האכסניה. החדרים שנבחרו נשמרים לאחר השליחה."
+      "הבקשה ממתינה לאישור האכסניה. החדרים שנבחרו נשמרים לאחר השליחה.",
+      "La solicitud queda pendiente hasta la confirmación de la posada. Las habitaciones seleccionadas quedan bloqueadas tras el envío."
     ],
     "Conferir orçamento do grupo": [
       "Review group quote",
-      "בדיקת הצעת המחיר לקבוצה"
+      "בדיקת הצעת המחיר לקבוצה",
+      "Revisar presupuesto del grupo"
     ],
     "Enviar solicitação do grupo": [
       "Submit group request",
-      "שליחת בקשה לקבוצה"
+      "שליחת בקשה לקבוצה",
+      "Enviar solicitud del grupo"
     ],
     "Meus grupos e excursões": [
       "My groups and tours",
-      "הקבוצות והטיולים שלי"
+      "הקבוצות והטיולים שלי",
+      "Mis grupos y excursiones"
     ],
     "Conta conectada. Você pode enviar a solicitação.": [
       "Account connected. You can submit your request.",
-      "החשבון מחובר. ניתן לשלוח את הבקשה."
+      "החשבון מחובר. ניתן לשלוח את הבקשה.",
+      "Cuenta conectada. Puedes enviar la solicitud."
     ],
     "Entre com Google para enviar e acompanhar seu grupo. O acesso abre em outra aba.": [
       "Sign in with Google to submit and track your group. Sign-in opens in another tab.",
-      "התחברו באמצעות Google לשליחת בקשה ולמעקב אחר הקבוצה. ההתחברות נפתחת בכרטיסייה אחרת."
+      "התחברו באמצעות Google לשליחת בקשה ולמעקב אחר הקבוצה. ההתחברות נפתחת בכרטיסייה אחרת.",
+      "Inicia sesión con Google para enviar la solicitud y seguir el estado de tu grupo. El acceso se abre en otra pestaña."
     ],
     "Disponibilidade atualizada. Selecione os quartos do grupo.": [
       "Availability updated. Select your group’s rooms.",
-      "הזמינות עודכנה. בחרו חדרים לקבוצה."
+      "הזמינות עודכנה. בחרו חדרים לקבוצה.",
+      "Disponibilidad actualizada. Selecciona las habitaciones del grupo."
     ],
     "Disponível": [
       "Available",
-      "זמין"
+      "זמין",
+      "Disponible"
     ],
     "Indisponível no período": [
       "Unavailable for these dates",
-      "לא זמין בתאריכים אלה"
+      "לא זמין בתאריכים אלה",
+      "No disponible en el periodo"
     ],
     "Pessoas neste quarto": [
       "People in this room",
-      "מספר אנשים בחדר"
+      "מספר אנשים בחדר",
+      "Personas en esta habitación"
     ],
     "Tipo": [
       "Type",
-      "סוג"
+      "סוג",
+      "Tipo"
     ],
     "Adulto": [
       "Adult",
-      "מבוגר"
+      "מבוגר",
+      "Adulto"
     ],
     "Criança": [
       "Child",
-      "ילד"
+      "ילד",
+      "Niño"
     ],
     "Quarto / andar": [
       "Room / floor",
-      "חדר / קומה"
+      "חדר / קומה",
+      "Habitación / planta"
     ],
     "Status": [
       "Status",
-      "מצב"
+      "מצב",
+      "Estado"
     ],
     "Total da solicitação": [
       "Request total",
-      "סכום הבקשה"
+      "סכום הבקשה",
+      "Total de la solicitud"
     ],
     "Confira os nomes e a distribuição antes de enviar.": [
       "Check the names and room assignments before submitting.",
-      "בדקו את השמות ואת חלוקת החדרים לפני השליחה."
+      "בדקו את השמות ואת חלוקת החדרים לפני השליחה.",
+      "Revisa los nombres y la distribución antes de enviar."
     ],
     "Orçamento conferido. Envie para a pousada analisar.": [
       "Quote reviewed. Submit it for the inn to review.",
-      "הצעת המחיר נבדקה. שלחו אותה לבדיקת האכסניה."
+      "הצעת המחיר נבדקה. שלחו אותה לבדיקת האכסניה.",
+      "Presupuesto revisado. Envía la solicitud para que la posada la evalúe."
     ],
     "Solicitação do grupo recebida": [
       "Group request received",
-      "הבקשה לקבוצה התקבלה"
+      "הבקשה לקבוצה התקבלה",
+      "Solicitud del grupo recibida"
     ],
     "Aguarde a confirmação da pousada. Consulte a distribuição e o andamento em Meus grupos e excursões.": [
       "Please wait for the inn’s confirmation. View assignments and progress under My groups and tours.",
-      "המתינו לאישור האכסניה. ניתן לצפות בחלוקה ובמצב הבקשה באזור הקבוצות והטיולים שלי."
+      "המתינו לאישור האכסניה. ניתן לצפות בחלוקה ובמצב הבקשה באזור הקבוצות והטיולים שלי.",
+      "Espera la confirmación de la posada. Consulta la distribución y el estado en Mis grupos y excursiones."
     ],
     "Organizar outro grupo": [
       "Organize another group",
-      "ארגון קבוצה נוספת"
+      "ארגון קבוצה נוספת",
+      "Organizar otro grupo"
     ],
     "Gerar lista de check-in": [
       "Generate check-in list",
-      "יצירת רשימת צ׳ק-אין"
+      "יצירת רשימת צ׳ק-אין",
+      "Generar lista de entrada"
     ],
     "A lista para check-in será liberada após a confirmação do grupo.": [
       "The check-in list will be available once the group is confirmed.",
-      "רשימת הצ׳ק-אין תהיה זמינה לאחר אישור הקבוצה."
+      "רשימת הצ׳ק-אין תהיה זמינה לאחר אישור הקבוצה.",
+      "La lista para la entrada estará disponible tras la confirmación del grupo."
     ],
     "Você ainda não enviou uma solicitação de grupo.": [
       "You have not submitted a group request yet.",
-      "עדיין לא שלחתם בקשה לקבוצה."
+      "עדיין לא שלחתם בקשה לקבוצה.",
+      "Aún no has enviado ninguna solicitud de grupo."
     ],
     "Pendente": [
       "Pending",
-      "ממתין"
+      "ממתין",
+      "Pendiente"
     ],
     "Confirmada": [
       "Confirmed",
-      "מאושר"
+      "מאושר",
+      "Confirmada"
     ],
     "Cancelada": [
       "Cancelled",
-      "מבוטל"
+      "מבוטל",
+      "Cancelada"
     ],
     "Confirmação parcial": [
       "Partially confirmed",
-      "אישור חלקי"
+      "אישור חלקי",
+      "Confirmación parcial"
     ],
     "Pular para organizar o grupo": [
       "Skip to group planning",
-      "דילוג לתכנון הקבוצה"
+      "דילוג לתכנון הקבוצה",
+      "Saltar a la organización del grupo"
     ],
     "Para acomodar mais pessoas do que a capacidade do quarto, consulte a possibilidade diretamente com a pousada pelo WhatsApp.": [
       "To accommodate more guests than the room capacity, please check directly with the inn on WhatsApp.",
-      "כדי לארח יותר אנשים מתפוסת החדר, יש לבדוק את האפשרות ישירות מול האכסניה ב-WhatsApp."
+      "כדי לארח יותר אנשים מתפוסת החדר, יש לבדוק את האפשרות ישירות מול האכסניה ב-WhatsApp.",
+      "Para alojar a más personas de las que admite la habitación, consulta la posibilidad directamente con la posada por WhatsApp."
     ],
     "Consultar pelo WhatsApp ↗": [
       "Ask on WhatsApp ↗",
-      "בירור ב-WhatsApp ↗"
+      "בירור ב-WhatsApp ↗",
+      "Consultar por WhatsApp ↗"
     ],
     "Quarto Standard Superior": [
       "Superior Standard Room",
-      "חדר סטנדרט בקומה העליונה"
+      "חדר סטנדרט בקומה העליונה",
+      "Habitación Estándar Superior"
     ],
     "Quarto Triplo Superior": [
       "Superior Triple Room",
-      "חדר לשלושה בקומה העליונה"
+      "חדר לשלושה בקומה העליונה",
+      "Habitación Triple Superior"
     ],
     "Quarto Família Superior": [
       "Superior Family Room",
-      "חדר משפחתי בקומה העליונה"
+      "חדר משפחתי בקומה העליונה",
+      "Habitación Familiar Superior"
     ],
     "Uma opção para quem viaja em três e prefere o piso superior. Aproveite os dias em Itacaré com conforto e tranquilidade.": [
       "An option for three guests who prefer the upper floor. Enjoy your days in Itacaré in comfort and tranquility.",
-      "אפשרות לשלושה אורחים שמעדיפים את הקומה העליונה. תיהנו מהימים באיטקרה בנוחות ובשלווה."
+      "אפשרות לשלושה אורחים שמעדיפים את הקומה העליונה. תיהנו מהימים באיטקרה בנוחות ובשלווה.",
+      "Una opción para quienes viajan de tres y prefieren la planta superior. Disfruta de tus días en Itacaré con comodidad y tranquilidad."
     ],
     "Para viajar em família e se hospedar no piso superior. Organize sua estadia e aproveite Itacaré com tranquilidade.": [
       "For families who prefer to stay on the upper floor. Plan your stay and enjoy Itacaré at your own pace.",
-      "למשפחות שמעדיפות להתארח בקומה העליונה. תכננו את השהייה ותיהנו מאיטקרה בנחת."
+      "למשפחות שמעדיפות להתארח בקומה העליונה. תכננו את השהייה ותיהנו מאיטקרה בנחת.",
+      "Para viajar en familia y alojarse en la planta superior. Organiza tu estancia y disfruta de Itacaré con tranquilidad."
     ],
     "Momentos especiais a dois": [
       "Special moments together",
-      "רגעים מיוחדים לשניים"
+      "רגעים מיוחדים לשניים",
+      "Momentos especiales en pareja"
     ],
     "Surpreenda quem você ama": [
       "Surprise someone you love",
-      "הפתיעו את מי שאתם אוהבים"
+      "הפתיעו את מי שאתם אוהבים",
+      "Sorprende a quien amas"
     ],
     "Transforme sua estadia em uma lembrança especial. Consulte as possibilidades de decoração romântica para celebrar a dois.": [
       "Turn your stay into a special memory. Ask about our romantic room decoration options for a celebration together.",
-      "הפכו את השהות שלכם לזיכרון מיוחד. בררו על אפשרויות העיצוב הרומנטי בחדר לחגיגה זוגית."
+      "הפכו את השהות שלכם לזיכרון מיוחד. בררו על אפשרויות העיצוב הרומנטי בחדר לחגיגה זוגית.",
+      "Convierte tu estancia en un recuerdo especial. Consulta las opciones de decoración romántica para celebrar en pareja."
     ],
     "Conheça a decoração romântica": [
       "Discover romantic room decoration",
-      "גלו את העיצוב הרומנטי לחדר"
+      "גלו את העיצוב הרומנטי לחדר",
+      "Conoce la decoración romántica"
     ],
     "Decoração romântica": [
       "Romantic room decoration",
@@ -2690,91 +3698,113 @@
     ],
     "Um cuidado especial para celebrar a dois. Converse com a pousada para conhecer as possibilidades de decoração para sua estadia.": [
       "A special touch for a celebration together. Contact the pousada to discover the decoration options for your stay.",
-      "נגיעה מיוחדת לחגיגה זוגית. פנו לפוסאדה כדי להכיר את אפשרויות העיצוב לשהות שלכם."
+      "נגיעה מיוחדת לחגיגה זוגית. פנו לפוסאדה כדי להכיר את אפשרויות העיצוב לשהות שלכם.",
+      "Un detalle especial para celebrar en pareja. Habla con la posada para conocer las opciones de decoración para tu estancia."
     ],
     "Opções, valores e disponibilidade da decoração devem ser consultados diretamente com a pousada.": [
       "Please contact the pousada directly for decoration options, prices and availability.",
-      "לבירור אפשרויות העיצוב, המחירים והזמינות, פנו ישירות לפוסאדה."
+      "לבירור אפשרויות העיצוב, המחירים והזמינות, פנו ישירות לפוסאדה.",
+      "Las opciones, los precios y la disponibilidad de la decoración deben consultarse directamente con la posada."
     ],
     "Fotos da decoração romântica": [
       "Romantic room decoration photos",
-      "תמונות של העיצוב הרומנטי לחדר"
+      "תמונות של העיצוב הרומנטי לחדר",
+      "Fotos de la decoración romántica"
     ],
     "Ampliar foto": [
       "Enlarge photo",
-      "הגדלת תמונה"
+      "הגדלת תמונה",
+      "Ampliar foto"
     ],
     "Fechar galeria": [
       "Close gallery",
-      "סגירת הגלריה"
+      "סגירת הגלריה",
+      "Cerrar galería"
     ],
     "Consultar pelo WhatsApp": [
       "Ask us on WhatsApp",
-      "פנו אלינו בוואטסאפ"
+      "פנו אלינו בוואטסאפ",
+      "Consultar por WhatsApp"
     ],
     "(abre em nova aba)": [
       "(opens in a new tab)",
-      "(נפתח בכרטיסייה חדשה)"
+      "(נפתח בכרטיסייה חדשה)",
+      "(se abre en una nueva pestaña)"
     ],
     "Sua viagem de pesca começa com uma boa estadia": [
       "Your fishing trip starts with a great stay",
-      "טיול הדיג שלכם מתחיל באירוח נעים"
+      "טיול הדיג שלכם מתחיל באירוח נעים",
+      "Tu viaje de pesca empieza con una buena estancia"
     ],
     "Um lugar para receber você e seu grupo de pesca": [
       "A welcoming place for you and your fishing group",
-      "מקום שמקבל אתכם ואת קבוצת הדיג שלכם"
+      "מקום שמקבל אתכם ואת קבוצת הדיג שלכם",
+      "Un lugar para recibirte a ti y a tu grupo de pesca"
     ],
     "Na Pousada Flor de Lótus, seu grupo encontra acolhimento para aproveitar os dias em Itacaré. Disponibilizamos freezer para guardar os peixes durante a estadia, trazendo mais praticidade à sua viagem.": [
       "At Pousada Flor de Lótus, your group will find a welcoming base to enjoy Itacaré. A freezer is available to store your fish during your stay, making your trip more convenient.",
-      "בפוסאדה פלור דה לוטוס הקבוצה שלכם תיהנה מאירוח חם במהלך הביקור באיטקרה. לרשות האורחים מקפיא לאחסון הדגים במהלך השהות, לנוחות רבה יותר בטיול."
+      "בפוסאדה פלור דה לוטוס הקבוצה שלכם תיהנה מאירוח חם במהלך הביקור באיטקרה. לרשות האורחים מקפיא לאחסון הדגים במהלך השהות, לנוחות רבה יותר בטיול.",
+      "En la Pousada Flor de Lótus, tu grupo encontrará una cálida acogida para disfrutar de sus días en Itacaré. Disponemos de congelador para guardar el pescado durante la estancia y hacer más práctico tu viaje."
     ],
     "Freezer disponível para guardar os peixes": [
       "Freezer available for storing fish",
-      "מקפיא זמין לאחסון דגים"
+      "מקפיא זמין לאחסון דגים",
+      "Congelador disponible para guardar el pescado"
     ],
     "Consulte a pousada sobre a disponibilidade do freezer e as condições de uso para o seu grupo.": [
       "Contact the pousada to check freezer availability and the conditions of use for your group.",
-      "פנו לפוסאדה לבירור זמינות המקפיא ותנאי השימוש עבור הקבוצה שלכם."
+      "פנו לפוסאדה לבירור זמינות המקפיא ותנאי השימוש עבור הקבוצה שלכם.",
+      "Consulta con la posada la disponibilidad del congelador y las condiciones de uso para tu grupo."
     ],
     "Consultar hospedagem para pescadores": [
       "Ask about accommodation for anglers",
-      "בירור על אירוח לקבוצות דיג"
+      "בירור על אירוח לקבוצות דיג",
+      "Consultar alojamiento para pescadores"
     ],
     "Organizar meu grupo": [
       "Organize my group",
-      "ארגון הקבוצה שלי"
+      "ארגון הקבוצה שלי",
+      "Organizar mi grupo"
     ],
     "Fotos dos pescadores e do freezer da pousada": [
       "Photos of anglers and the pousada’s freezer",
-      "תמונות של הדייגים ושל המקפיא בפוסאדה"
+      "תמונות של הדייגים ושל המקפיא בפוסאדה",
+      "Fotos de los pescadores y del congelador de la posada"
     ],
     "FLOR DE LÓTUS · EXPERIÊNCIAS EXCLUSIVAS": [
       "FLOR DE LÓTUS · EXCLUSIVE EXPERIENCES",
-      "פלור דה לוטוס · חוויות בלעדיות"
+      "פלור דה לוטוס · חוויות בלעדיות",
+      "FLOR DE LÓTUS · EXPERIENCIAS EXCLUSIVAS"
     ],
     "Momentos que merecem ser vividos": [
       "Moments worth experiencing",
-      "רגעים שכדאי לחוות"
+      "רגעים שכדאי לחוות",
+      "Momentos que merecen ser vividos"
     ],
     "Descubra maneiras especiais de aproveitar sua estadia em Itacaré.": [
       "Discover special ways to enjoy your stay in Itacaré.",
-      "גלו דרכים מיוחדות ליהנות מהשהות שלכם באיטקרה."
+      "גלו דרכים מיוחדות ליהנות מהשהות שלכם באיטקרה.",
+      "Descubre formas especiales de disfrutar de tu estancia en Itacaré."
     ],
     "PACOTES ESPECIAIS": [
       "SPECIAL PACKAGES",
-      "חבילות מיוחדות"
+      "חבילות מיוחדות",
+      "PAQUETES ESPECIALES"
     ],
     "MOMENTOS A DOIS": [
       "MOMENTS TOGETHER",
-      "רגעים לשניים"
+      "רגעים לשניים",
+      "MOMENTOS EN PAREJA"
     ],
     "Surpreenda quem você ama com uma experiência especial, preparada para tornar sua estadia ainda mais inesquecível.": [
       "Surprise someone you love with a special experience designed to make your stay even more memorable.",
-      "הפתיעו את מי שאתם אוהבים בחוויה מיוחדת שתהפוך את השהות שלכם לבלתי נשכחת."
+      "הפתיעו את מי שאתם אוהבים בחוויה מיוחדת שתהפוך את השהות שלכם לבלתי נשכחת.",
+      "Sorprende a quien amas con una experiencia especial, preparada para que tu estancia sea aún más inolvidable."
     ],
     "Opções personalizadas sob consulta": [
       "Personalized options on request",
-      "אפשרויות מותאמות אישית בתיאום"
+      "אפשרויות מותאמות אישית בתיאום",
+      "Opciones personalizadas a consultar"
     ],
     "Conhecer opções": [
       "Explore options",
@@ -2783,75 +3813,93 @@
     ],
     "EXPERIÊNCIAS EM GRUPO": [
       "GROUP EXPERIENCES",
-      "חוויות בקבוצה"
+      "חוויות בקבוצה",
+      "EXPERIENCIAS EN GRUPO"
     ],
     "As melhores histórias são vividas em boa companhia.": [
       "The best stories are lived in good company.",
-      "הסיפורים הטובים ביותר נוצרים בחברה טובה."
+      "הסיפורים הטובים ביותר נוצרים בחברה טובה.",
+      "Las mejores historias se viven en buena compañía."
     ],
     "Reúna pessoas especiais e descubra uma nova forma de aproveitar Itacaré.": [
       "Gather your favorite people and discover a new way to enjoy Itacaré.",
-      "אספו את האנשים הקרובים אליכם וגלו דרך חדשה ליהנות מאיטקרה."
+      "אספו את האנשים הקרובים אליכם וגלו דרך חדשה ליהנות מאיטקרה.",
+      "Reúne a personas especiales y descubre una nueva forma de disfrutar de Itacaré."
     ],
     "01 / EXCURSÕES": [
       "01 / GROUP TRIPS",
-      "01 / טיולים קבוצתיים"
+      "01 / טיולים קבוצתיים",
+      "01 / EXCURSIONES"
     ],
     "Cada viagem fica melhor quando compartilhada.": [
       "Every trip is better when shared.",
-      "כל טיול טוב יותר כשחולקים אותו."
+      "כל טיול טוב יותר כשחולקים אותו.",
+      "Cada viaje es mejor cuando se comparte."
     ],
     "Um lugar acolhedor para reunir seu grupo, descansar e aproveitar o melhor de Itacaré.": [
       "A welcoming place to gather your group, relax and enjoy the best of Itacaré.",
-      "מקום חם ומזמין לקבוצה שלכם, למנוחה ולהנאה ממיטב איטקרה."
+      "מקום חם ומזמין לקבוצה שלכם, למנוחה ולהנאה ממיטב איטקרה.",
+      "Un lugar acogedor para reunir a tu grupo, descansar y disfrutar de lo mejor de Itacaré."
     ],
     "Hospedagem organizada por quartos.": [
       "Accommodation organized by room.",
-      "אירוח מאורגן לפי חדרים."
+      "אירוח מאורגן לפי חדרים.",
+      "Alojamiento organizado por habitaciones."
     ],
     "Planejar minha excursão": [
       "Plan my group trip",
-      "תכנון הטיול הקבוצתי שלי"
+      "תכנון הטיול הקבוצתי שלי",
+      "Planificar mi excursión"
     ],
     "EXCURSÕES": [
       "GROUP TRIPS",
-      "טיולים קבוצתיים"
+      "טיולים קבוצתיים",
+      "EXCURSIONES"
     ],
     "Momentos compartilhados": [
       "Shared moments",
-      "רגעים משותפים"
+      "רגעים משותפים",
+      "Momentos compartidos"
     ],
     "02 / GRUPOS DE PESCA": [
       "02 / FISHING GROUPS",
-      "02 / קבוצות דיג"
+      "02 / קבוצות דיג",
+      "02 / GRUPOS DE PESCA"
     ],
     "A pescaria termina. As boas histórias continuam.": [
       "The fishing ends. The good stories continue.",
-      "הדיג מסתיים. הסיפורים הטובים ממשיכים."
+      "הדיג מסתיים. הסיפורים הטובים ממשיכים.",
+      "La jornada de pesca termina. Las buenas historias continúan."
     ],
     "Depois de um dia de pesca, encontre conforto e praticidade para descansar com sua equipe.": [
       "After a day of fishing, find comfort and convenience to rest with your group.",
-      "אחרי יום של דיג, תיהנו מנוחות וממנוחה יחד עם הקבוצה שלכם."
+      "אחרי יום של דיג, תיהנו מנוחות וממנוחה יחד עם הקבוצה שלכם.",
+      "Después de un día de pesca, encuentra comodidad y servicios prácticos para descansar con tu equipo."
     ],
     "Freezer disponível para armazenamento dos peixes, mediante consulta.": [
       "Freezer available for storing fish, subject to enquiry.",
-      "מקפיא לאחסון דגים, בתיאום מראש."
+      "מקפיא לאחסון דגים, בתיאום מראש.",
+      "Congelador disponible para guardar el pescado, previa consulta."
     ],
     "Consulte previamente a disponibilidade e as condições de utilização do freezer durante sua estadia.": [
       "Please check freezer availability and conditions of use before your stay.",
-      "בררו מראש את זמינות המקפיא ואת תנאי השימוש בו במהלך השהות."
+      "בררו מראש את זמינות המקפיא ואת תנאי השימוש בו במהלך השהות.",
+      "Consulta con antelación la disponibilidad y las condiciones de uso del congelador durante tu estancia."
     ],
     "PESCA ESPORTIVA": [
       "SPORT FISHING",
-      "דיג ספורטיבי"
+      "דיג ספורטיבי",
+      "PESCA DEPORTIVA"
     ],
     "Conforto após a aventura": [
       "Comfort after the adventure",
-      "נוחות אחרי ההרפתקה"
+      "נוחות אחרי ההרפתקה",
+      "Comodidad después de la aventura"
     ],
     "Fachada da Pousada Flor de Lótus em Itacaré": [
       "Pousada Flor de Lótus facade in Itacaré",
-      "חזית פוסאדה פלור דה לוטוס באיטקרה"
+      "חזית פוסאדה פלור דה לוטוס באיטקרה",
+      "Fachada de la Pousada Flor de Lótus en Itacaré"
     ],
     "FLOR DE LÓTUS · MOMENTOS ESPECIAIS": [
       "FLOR DE LÓTUS · SPECIAL MOMENTS",

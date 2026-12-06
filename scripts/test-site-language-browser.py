@@ -1,9 +1,11 @@
 """Real local translation dictionary and browser interactions. No external translator."""
-import subprocess
+import subprocess,json
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
+dictionary=json.loads((ROOT/'site-translations.json').read_text())
+assert all(len(targets)==3 and all(isinstance(text,str) and text.strip() for text in targets) for targets in dictionary['phrases'].values()), 'Every public phrase needs English, Hebrew and Spanish translations'
 fishing_html=subprocess.check_output(['node','--input-type=module','-e',r'''
 import fs from 'node:fs';import vm from 'node:vm';import {stripTypeScriptTypes} from 'node:module';
 const source=fs.readFileSync('src/lib/fishing-page.ts','utf8').replace(/^import .*;$/gm,'').replace(/^export /gm,'');const context={};vm.createContext(context);vm.runInContext(stripTypeScriptTypes(source),context);
@@ -94,6 +96,20 @@ with sync_playwright() as p:
  page.evaluate("const p=document.createElement('p');p.id='dynamic-localization';p.textContent='Café da manhã incluso';document.body.append(p)")
  page.wait_for_function("document.querySelector('#dynamic-localization').textContent==='ארוחת בוקר כלולה'")
  page.screenshot(path=str(ROOT/'work/language-native-hebrew.png'))
+ # Spanish must translate the content, not just update the selected flag and lang.
+ summary.click();page.locator('.home-language [data-language="es"]').click()
+ page.wait_for_function("document.documentElement.lang==='es'")
+ assert page.locator('.home-hero-tagline').inner_text()=='Tu refugio entre el mar y la naturaleza.'
+ assert page.locator('#about-title').inner_text()=='Acerca de la posada'
+ assert page.locator('.about-description p').first.inner_text().startswith('Entre el verde del jardín')
+ assert page.locator('.home-nav-links a').first.text_content()=='La posada'
+ assert page.locator('#dynamic-localization').inner_text()=='Desayuno incluido'
+ assert page.locator('html').get_attribute('dir')=='ltr'
+ assert page.locator('#checkin').input_value()==entry_before
+ assert page.evaluate('window.stayParty.get()')==[{'adults':2,'children_ages':[5]}]
+ page.evaluate("const p=document.createElement('p');p.id='spanish-count';p.textContent='3 hóspedes';document.body.append(p)")
+ page.wait_for_function("document.querySelector('#spanish-count').textContent==='3 huéspedes'")
+ page.screenshot(path=str(ROOT/'work/language-native-spanish.png'))
  summary.click();page.locator('.home-language [data-language="pt"]').click()
  page.wait_for_function("document.documentElement.lang==='pt-BR'")
  assert page.locator('.home-hero-tagline').inner_text()==original
@@ -108,6 +124,7 @@ with sync_playwright() as p:
  assert page.locator('#floor option[value="terreo"]').inner_text()=='Ground floor'
  assert page.locator('.site-language,[data-language]').count()==0
  # All public subpages inherit the homepage choice, without creating any selector.
+ spanish_titles={'/quartos':('.catalog-title h2','Elige tu habitación'),'/grupos':('.group-intro h1','Los buenos viajes empiezan con buena compañía.'),'/pescadores':('.fp-hero h1','La jornada de pesca termina. Las buenas historias continúan.'),'/itacare':('#explore-title','Descubre lo mejor de Itacaré.'),'/avaliacoes':('h1','Una estancia para recordar.')}
  for language in ['en','he','es']:
   page.goto('http://qa.test/');page.locator('.home-language summary').click();page.locator(f'.home-language [data-language="{language}"]').click()
   page.wait_for_function('(lang)=>document.documentElement.lang===lang',arg=language)
@@ -116,6 +133,9 @@ with sync_playwright() as p:
    assert page.locator('.site-language,[data-language]').count()==0,(language,path)
    assert page.evaluate("localStorage.getItem('lotus-language')")==language
    assert page.locator('html').get_attribute('dir')==('rtl' if language=='he' else 'ltr')
+   if language=='es' and path in spanish_titles:
+    selector,expected=spanish_titles[path]
+    assert page.locator(selector).inner_text()==expected,(path,page.locator(selector).inner_text())
  # Leave English selected for the existing mobile-home checks.
  page.goto('http://qa.test/');page.locator('.home-language summary').click();page.locator('.home-language [data-language="en"]').click()
  page.wait_for_function("document.documentElement.lang==='en'")
@@ -127,7 +147,11 @@ with sync_playwright() as p:
  page.wait_for_function("document.documentElement.lang==='he'")
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
  page.locator('#home-menu').screenshot(path=str(ROOT/'work/language-native-mobile.png'))
+ mobile.click();page.locator('.mobile-language [data-language="es"]').click()
+ page.wait_for_function("document.documentElement.lang==='es'")
+ assert page.locator('.home-hero-tagline').inner_text()=='Tu refugio entre el mar y la naturaleza.'
+ assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
  assert external==[],external
  assert errors==[],errors
  browser.close()
- print('PASS: actual local English/Hebrew translations, original Portuguese restoration without reload, dynamic controls and text, preserved form values, RTL, mobile, keyboard, EN/HE/ES cross-page preference and selectors only on home. No translation service mocked or requested.')
+ print('PASS: complete local English/Hebrew/Spanish translations, original Portuguese restoration without reload, dynamic controls and text, preserved form values, RTL, mobile, keyboard, EN/HE/ES cross-page preference and selectors only on home. No translation service mocked or requested.')
