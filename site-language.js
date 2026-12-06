@@ -81,7 +81,9 @@
   }, true);
   const textRecords = new WeakMap(), attributeRecords = new WeakMap();
   const normalize = value => value.replace(/\s+/g, ' ').trim().toLocaleLowerCase('pt-BR');
-  const ignored = 'script,style,textarea,svg,code,pre,.site-language,.language-status,[translate="no"],.notranslate,.rv-review-author h3,.rv-initials,[data-account-name],[data-account-email]';
+  const ignored = 'script,style,svg,code,pre,.site-language,.language-status,[translate="no"],.notranslate,.rv-review-author h3,.rv-initials,[data-account-name],[data-account-email]';
+  // Translate textarea interface attributes, never the guest's message content.
+  const ignoredText = `textarea,${ignored}`;
   const attributes = ['aria-label','alt','placeholder','title'];
   let phrases = new Map(), reverse = new Map(), longPhrases = [], frame = 0;
   const observer = new MutationObserver(() => {
@@ -89,7 +91,7 @@
   });
   const observe = () => observer.observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
   function loadDictionary() {
-    if (!dictionaryPromise) dictionaryPromise = fetch('/site-translations.json?v=12', {signal:AbortSignal.timeout(15000)})
+    if (!dictionaryPromise) dictionaryPromise = fetch('/site-translations.json?v=13', {signal:AbortSignal.timeout(15000)})
       .then(async response => {
         if (!response.ok) throw Error('Dictionary unavailable');
         const data = await response.json();
@@ -110,7 +112,7 @@
     'dia': ['day','days','יום אחד','ימים'], 'ano': ['year','years','שנה אחת','שנים'],
     'foto': ['photo','photos','תמונה אחת','תמונות'], 'avaliação': ['review','reviews','חוות דעת אחת','חוות דעת'],
   };
-  const templatePhrases = ['Quantidade:','Opções para','Disponível para','Buscar','Selecionar','Entrada','Saída','Hóspedes','Andar','Quarto','Total','no total','de','a','Nota','Período','Idade da criança','no quarto','Foto anterior de','Próxima foto de','Ver fotos de','Ampliar fotos de','Destacar','foto','ano','anos','avaliações publicadas','avaliação publicada', 'Quarto Standard','Quarto Superior','Quarto Triplo Standard','Quarto Família','Piso superior','Térreo', 'jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.','janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro','domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  const templatePhrases = ['Quantidade:','Opções para','Disponível para','Buscar','Selecionar','Entrada','Saída','Hóspedes','Andar','Quarto','Total','no total','de','a','Nota','Período','Idade da criança','no quarto','Foto anterior de','Próxima foto de','Ver fotos de','Ampliar fotos de','Destacar','foto','ano','anos','avaliações publicadas','avaliação publicada', 'Quarto Standard','Quarto Superior','Quarto Triplo Standard','Quarto Família','Praia da Concha','Praia da Resende','Praia da Tiririca','Praia da Ribeira','Praia de Jeribucaçu','Praia de Itacarezinho','Cachoeira do Tijuípe','Cachoeira do Cleandro','Piso superior','Térreo', 'jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.','janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro','domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
   const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const templates = new RegExp('(?<![\\p{L}\\p{N}])(?:'+templatePhrases.sort((a,b)=>b.length-a.length).map(escapeRegex).join('|')+')(?![\\p{L}\\p{N}])','giu');
   function translated(source) {
@@ -152,7 +154,7 @@
     return source.slice(0,source.indexOf(trimmed)) + output + source.slice(source.indexOf(trimmed)+trimmed.length);
   }
   function translateText(node) {
-    if (!node.data.trim() || node.parentElement?.closest(ignored)) return;
+    if (!node.data.trim() || node.parentElement?.closest(ignoredText)) return;
     let record = textRecords.get(node);
     if (!record || node.data !== record.last) record = {source:node.data,last:node.data};
     const value = translated(record.source); record.last=value; textRecords.set(node,record);

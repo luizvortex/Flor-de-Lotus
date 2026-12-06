@@ -104,6 +104,8 @@ with sync_playwright() as p:
  assert page.locator('.about-description p').first.inner_text().startswith('Entre el verde del jardín')
  assert page.locator('.home-nav-links a').first.text_content()=='La posada'
  assert page.locator('#dynamic-localization').inner_text()=='Desayuno incluido'
+ assert page.locator('#mensagem').get_attribute('placeholder')=='Una duda, una petición especial o simplemente un hola...'
+ page.locator('#mensagem').fill('Uma dúvida, um pedido especial ou só um oi...')
  assert page.locator('html').get_attribute('dir')=='ltr'
  assert page.locator('#checkin').input_value()==entry_before
  assert page.evaluate('window.stayParty.get()')==[{'adults':2,'children_ages':[5]}]
@@ -115,6 +117,8 @@ with sync_playwright() as p:
  assert page.locator('.home-hero-tagline').inner_text()==original
  assert page.locator('.about-description p').first.inner_text()==original_about
  assert page.locator('#dynamic-localization').inner_text()=='Café da manhã incluso'
+ assert page.locator('#mensagem').get_attribute('placeholder')=='Uma dúvida, um pedido especial ou só um oi...'
+ assert page.locator('#mensagem').input_value()=='Uma dúvida, um pedido especial ou só um oi...'
  assert page.locator('#checkin').input_value()==entry_before
  assert page.evaluate('window.stayParty.get()')==[{'adults':2,'children_ages':[5]}]
  # Preference is applied on other public pages using the real local dictionary.

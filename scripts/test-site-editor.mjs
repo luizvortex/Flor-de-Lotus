@@ -9,7 +9,14 @@ const defaults=JSON.parse(await readFile('src/lib/site-content-defaults.json','u
 let document={content:structuredClone(defaults),revision:1};const history=[];const stored=new Map();
 if(process.argv.includes('--romance-only')){delete document.content.romance;document.content.layout.order=document.content.layout.order.replace('romance\n','');}
 if(process.argv.includes('--fishing-only')){delete document.content.fishing;document.content.layout.order=document.content.layout.order.replace('fishing\n','');}
-if(process.argv.includes('--public-shell-only'))document.content.operations.contactEmail='contato@example.invalid';
+if(process.argv.includes('--public-shell-only')){
+ document.content.operations.contactEmail='contato@example.invalid';
+ // Public editorial wording reported in production; differs from the starter copy.
+ document.content.fishing.visible=true;
+ document.content.fishing.photos=[{url:'/img Pousada/frentepousada.jpg',alt:'Fachada da Pousada Flor de Lótus em Itacaré'}];
+ document.content.fishing.title='A pescaria termina. As boas mentiras começam.';
+ document.content.fishing.highlight='Freezer disponível para armazenamento dos peixes.';
+}
 const inventoryMode=process.argv.includes('--inventory-only');
 const fixtureId='00000000-0000-4000-8000-000000000019';
 const fixtureToken=Buffer.from('{"alg":"HS256","typ":"JWT"}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:fixtureId,exp:Math.floor(Date.now()/1000)+3600,iat:Math.floor(Date.now()/1000),role:'authenticated'})).toString('base64url')+'.test';
