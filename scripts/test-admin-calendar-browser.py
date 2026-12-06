@@ -14,6 +14,7 @@ rooms.append(dict(id=120,name='20',floor='terreo',capacity=2,active=0,type='casa
 def booking(id,number,start,end,status='confirmada',guest=None,assigned=True):
  return dict(id=id,room_id=100+number,room_name=str(number),room_floor='superior' if 8<=number<=15 else 'terreo',room_assigned=assigned,status=status,guest=guest or 'Hóspede '+str(id),phone='73912345678',guests=2,total=20000,start=day(start),end=day(end))
 bookings=[booking(1,1,0,3,guest='João & Maria'),booking(2,1,3,6,guest='Próxima entrada'),booking(3,2,1,4,'pendente','Pedido pendente',False),booking(4,3,-4,-1,guest='Estadia antiga'),booking(5,4,-3,35,guest='Estadia longa'),booking(6,5,0,3,'cancelada','Não deve aparecer'),booking(7,6,0,2,'bloqueio','Manutenção'),booking(8,20,-4,-2,guest='Histórico inativo'),booking(9,7,2,3,guest='<img src=x onerror=alert(1)>')]
+bookings[0].update(party_adults=1,children_ages=[5],paying_guests=1,total_guests=2,requested_category='duplo',created='2026-12-01T10:00:00Z')
 # Five months ahead, with a booking on the fifth of that month.
 future_month=(today.month-1+5)%12+1;future_year=today.year+(today.month-1+5)//12
 future=date(future_year,future_month,5);future_key=future.strftime('%Y-%m')
@@ -74,7 +75,22 @@ with ns['sync_playwright']() as p:
  assert 'ended' in page.locator('[data-calendar-booking="4"]').get_attribute('class')
  assert page.locator('[data-calendar-booking="8"]').count()==1,'Include inactive units with bookings in selected period'
  page.locator('[data-calendar-booking="1"]').click();page.locator('#calendar-booking-dialog').wait_for(state='visible')
- assert page.locator('#calendar-booking-dialog h3').inner_text()=='João & Maria';page.locator('[data-calendar-close]').click()
+ assert page.locator('#calendar-booking-dialog h3').inner_text()=='João & Maria'
+ for width in [1440,375]:
+  page.set_viewport_size({'width':width,'height':900})
+  if not page.locator('#calendar-booking-dialog').is_visible():page.locator('[data-calendar-booking="1"]').click()
+  before=form.locator('[name="start"]').input_value()
+  page.locator('[data-calendar-details]').click()
+  detail=page.locator('#booking-details-dialog');expect(detail).to_be_visible()
+  assert not page.locator('#calendar-booking-dialog').is_visible()
+  text=detail.inner_text()
+  for value in ['João & Maria','Adultos','Crianças','Idades das crianças','5 ano(s)','Pagantes','Noites','Total da reserva','200,00','73912345678']:assert value in text,value
+  assert detail.locator('a[href="tel:73912345678"]').count()==1
+  box=detail.bounding_box();assert box['x']>=0 and box['x']+box['width']<=width
+  page.keyboard.press('Escape');expect(detail).not_to_be_visible()
+  assert form.locator('[name="start"]').input_value()==before
+  expect(page.locator('[data-calendar-booking="1"]')).to_be_focused()
+ page.set_viewport_size({'width':1440,'height':1000})
  page.locator('#calendar-month').fill(future_key);page.locator('#calendar-month').dispatch_event('change')
  assert form.locator('[name="start"]').input_value()==future.strftime('%Y-%m-01')
  assert page.locator('[data-calendar-booking="10"]').is_visible()
