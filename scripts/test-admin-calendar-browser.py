@@ -47,6 +47,28 @@ with ns['sync_playwright']() as p:
  page.locator('#message').filter(has_text='Quarto definido').wait_for()
  assert 'provisional' not in page.locator('[data-calendar-booking="3"]').get_attribute('class')
  assert page.locator('[data-calendar-booking="3"]').locator('xpath=../..').locator('[role="rowheader"] strong').inner_text()=='16'
+ # Pending approvals remain yellow even for past dates, including rooms still to assign.
+ old_pending=booking(13,9,-40,-38,'pendente','Aprovação antiga pendente',False);bookings.append(old_pending)
+ page.evaluate("document.dispatchEvent(new Event('lotus:admin-refresh'))")
+ page.locator('[data-calendar-pending-jump]').wait_for(state='visible')
+ page.locator('[data-calendar-pending-jump]').click()
+ assert form.locator('[name="start"]').input_value()==old_pending['start'][:7]+'-01'
+ pending=page.locator('[data-calendar-booking="13"]')
+ expect(pending).to_have_class(re.compile('.*pending.*'))
+ assert 'ended' not in pending.get_attribute('class') and 'provisional' in pending.get_attribute('class')
+ assert pending.evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(255, 240, 179)'
+ pending.click();assert 'período terminou' in page.locator('#calendar-booking-dialog').inner_text()
+ page.locator('[data-calendar-close]').click()
+ # A date range without bookings offers a direct jump rather than placing them on wrong dates.
+ empty_month=future.replace(year=future.year+1).strftime('%Y-%m')
+ page.locator('#calendar-month').fill(empty_month);page.locator('#calendar-month').dispatch_event('change')
+ assert page.locator('.calendar-booking').count()==0
+ assert '0 no período' in page.locator('[data-calendar-pending-count]').inner_text()
+ page.locator('#calendar-floor').select_option('terreo');page.locator('#calendar-room').select_option('101')
+ expect(page.locator('[data-calendar-pending-jump]')).to_have_text('Ver todas as pendentes')
+ page.locator('[data-calendar-pending-jump]').click()
+ assert page.locator('#calendar-floor').input_value()=='' and page.locator('#calendar-room').input_value()==''
+ expect(page.locator('[data-calendar-booking="13"]')).to_have_class(re.compile('.*pending.*'))
  # Historical reservations are red, while an ongoing stay remains green.
  form.locator('[name="start"]').fill(day(-5));form.locator('[name="end"]').fill(day(10));form.locator('[type="submit"]').click()
  assert 'ended' in page.locator('[data-calendar-booking="4"]').get_attribute('class')
@@ -60,7 +82,7 @@ with ns['sync_playwright']() as p:
  viewport=page.locator('[data-calendar-viewport]');viewport.evaluate('(el)=>{el.scrollLeft=500;el.scrollTop=200}')
  scroll=viewport.evaluate('(el)=>[el.scrollLeft,el.scrollTop]')
  form.locator('[name="end"]').fill((future+timedelta(days=5)).isoformat())
- new=dict(bookings[-1],id=11,room_id=116,room_name='16',guest='Nova reserva automática',status='pendente');bookings.append(new)
+ new=dict(next(x for x in bookings if x['id']==10),id=11,room_id=116,room_name='16',guest='Nova reserva automática',status='pendente');bookings.append(new)
  page.evaluate("document.dispatchEvent(new Event('lotus:admin-refresh'))")
  page.locator('[data-calendar-booking="11"]').wait_for(state='attached')
  assert form.locator('[name="end"]').input_value()==(future+timedelta(days=5)).isoformat()
@@ -89,4 +111,4 @@ with ns['sync_playwright']() as p:
  page.screenshot(path=str(ns['ROOT']/'work/admin-calendar.png'),full_page=True)
  page.locator('#logout').click();page.locator('#login').wait_for(state='visible');assert page.locator('[data-calendar-root]').count()==0
  assert errors==[],errors
- browser.close();print('PASS: current day; 19 numeric rooms; month/date ranges five months ahead; guest names and colors; ended/ongoing/adjacent stays; cancelled exclusion; provisional stock; clipped spans; sticky labels; filters; automatic updates preserving edits and scroll; mobile.')
+ browser.close();print('PASS: current day; 19 numeric rooms; month/date ranges five months ahead; guest names and colors; yellow pending approvals including past/unassigned stays; outside-period navigation; ended/ongoing/adjacent stays; cancelled exclusion; provisional stock; clipped spans; sticky labels; filters; automatic updates preserving edits and scroll; mobile.')
