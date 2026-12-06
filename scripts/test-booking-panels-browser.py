@@ -8,16 +8,29 @@ rooms=[dict(id=i,name=str(i),floor='terreo',capacity=4,price=10000,active=1,type
 def booking(id,status,name,room_id,start='2027-01-10',assigned=True):
  return dict(id=id,status=status,guest=f'Guest {id}',phone='00000000000',guests=2,room_name=name,room_id=room_id,room_floor='terreo',room_assigned=assigned,total=20000,start=start,end=start[:-2]+str(int(start[-2:])+1).zfill(2))
 bookings=[booking(201,'pendente','A definir',1,'2027-01-01',False),booking(202,'pendente','3',3,'2027-01-03'),booking(401,'confirmada','10',10),booking(402,'confirmada','2',2),booking(403,'confirmada','Quarto 1',1),booking(404,'confirmada','18',18),booking(405,'confirmada','02',2,'2027-02-01'),booking(301,'cancelada','4',4),booking(501,'bloqueio','7',7,'2027-01-05')]
+bookings[0].update(guest='Hóspede sintético com nome completo para conferir a reserva',romance_id='00000000-0000-4000-8000-000000000099',romance_stay_total=15000,romance_decoration_total=5000,romance_operational='aguardando_confirmacao',party_adults=1,children_ages=[5],paying_guests=1,total_guests=2,requested_category='duplo')
 ns['rooms']=rooms;ns['state'].update(rooms=rooms,bookings=bookings)
 original=ns['route']
+read_alert=False
+reject_status=False
+status_writes=[]
+admin_reads=0
 def route(r):
+ global read_alert,admin_reads
  path=urlparse(r.request.url).path
+ if path=='/api/admin':admin_reads+=1
+ if path=='/api/admin-alerts':
+  if r.request.method=='POST':read_alert=True
+  return r.fulfill(json={'viewer':'synthetic-admin','unread_count':0 if read_alert else 1,'alerts':[dict(booking_id=201,room_name='A definir',room_floor='terreo',start='2027-01-01',end='2027-01-02',guests=2,is_read=read_alert)]})
  match=re.fullmatch('/api/bookings/(\\d+)(/assignment)?',path)
  if match and r.request.method=='PUT':
   row=next(b for b in bookings if b['id']==int(match[1]));data=r.request.post_data_json
   if match[2]:
    room=next(x for x in rooms if x['id']==data['room_id']);row.update(room_id=room['id'],room_name=room['name'],room_assigned=True)
-  else:row['status']=data['status']
+  else:
+   status_writes.append(data)
+   if reject_status:return r.fulfill(status=409,json={'error':'A reserva foi alterada. Atualize antes de confirmar.'})
+   row['status']=data['status']
   return r.fulfill(json={'ok':True})
  return original(r)
 with ns['sync_playwright']() as p:
@@ -45,20 +58,59 @@ with ns['sync_playwright']() as p:
  page.locator('[data-booking-clear]').click()
  assert page.locator('[data-link-guest]').count()==0
  page.screenshot(path=str(ns['ROOT']/'work/booking-status-panels.png'))
+ # The exact alert opens the complete booking, with usable actions and no implicit status change.
+ page.locator('[data-admin-alert-open]').click();page.locator('[data-alert-booking="201"]').click()
+ details=page.locator('#booking-details-dialog');details.wait_for(state='visible')
+ assert details.locator('h2').inner_text()=='Reserva #201'
+ assert 'Hóspede sintético com nome completo' in details.inner_text()
+ assert '5 ano(s)' in details.inner_text() and 'Pagantes' in details.inner_text()
+ assert details.locator('[data-confirm]').count()==0 and status_writes==[]
+ assert 'Defina o quarto para confirmar.' in details.inner_text()
+ reads_before=admin_reads;page.evaluate("document.dispatchEvent(new Event('lotus:admin-refresh'))");page.wait_for_timeout(100);assert admin_reads==reads_before
+ # Assignment returns to the same booking and unlocks confirmation only after saving.
+ details.locator('[data-assign]').click();page.locator('#assignment-dialog [data-close]').click()
+ details.wait_for(state='visible');assert details.locator('[data-confirm]').count()==0
+ details.locator('[data-assign]').click();page.locator('#assignment-dialog select').select_option('1')
+ page.locator('#assignment-dialog [type="submit"]').click();details.locator('[data-confirm="201"]').wait_for()
+ assert bookings[0]['room_assigned'] and bookings[0]['status']=='pendente'
+ page.keyboard.press('Escape');assert not details.evaluate('(d)=>d.open')
+ page.wait_for_function("document.querySelector('[data-booking-details=\"201\"]')===document.activeElement")
+ # Actions stay inside the viewport, without scrolling a wide reservation table sideways.
+ for width in [320,390,1024,1440,1600]:
+  page.set_viewport_size({'width':width,'height':1100})
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  for button in group('pendente').locator('[data-booking-details],[data-assign],[data-confirm],[data-cancel]').all():
+   box=button.bounding_box();assert box['x']>=0 and box['x']+box['width']<=width+1,(width,box)
+  page.locator('[data-booking-details="201"]').click();details.wait_for(state='visible')
+  box=details.bounding_box();assert box['x']>=0 and box['x']+box['width']<=width+1
+  for button in details.locator('button').all():
+   box=button.bounding_box();assert box['x']>=0 and box['x']+box['width']<=width+1 and box['y']>=0 and box['y']+box['height']<=1101
+  if width in [390,1440]:details.screenshot(path=str(ns['ROOT']/f'work/booking-details-{width}.png'))
+  details.locator('[data-booking-close]').click()
+  if width==1440:group('pendente').screenshot(path=str(ns['ROOT']/'work/bookings-accessible-actions-desktop.png'))
+  if width==390:group('pendente').screenshot(path=str(ns['ROOT']/'work/bookings-accessible-actions-mobile.png'))
+ page.set_viewport_size({'width':1440,'height':1100})
  # Reassigning a confirmed reservation immediately moves it to the correct numeric position.
  page.locator('[data-assign="404"]').click();page.locator('#assignment-dialog select').select_option('4');page.locator('#assignment-dialog [type="submit"]').click()
- page.wait_for_function("document.querySelector('#message').textContent.includes('Quarto definido')")
+ page.wait_for_function("document.querySelector('[data-booking-row=\"404\"] [data-label=Quarto]').textContent.startsWith('4')")
  assert row_ids('confirmada')==[403,402,405,404,401]
  assert group('confirmada').locator('[data-booking-row="404"] td').nth(2).inner_text().startswith('4')
  # Confirmation and cancellation move the same reservation to the right panel after refresh.
- page.locator('[data-booking-select][value="202"]').check();page.locator('[data-confirm="202"]').click()
+ page.locator('[data-booking-select][value="202"]').check();page.locator('[data-booking-details="202"]').click()
+ reject_status=True;details.locator('[data-confirm="202"]').click()
+ page.wait_for_function("document.querySelector('#booking-details-dialog [role=alert]').textContent.includes('A reserva foi alterada')")
+ assert bookings[1]['status']=='pendente' and not details.locator('[data-confirm]').is_disabled()
+ reject_status=False;details.locator('[data-confirm="202"]').click()
  page.wait_for_function("document.querySelector('[data-booking-status=confirmada] [data-booking-row=\"202\"]')!==null")
  assert row_ids('pendente')==[201]
  assert row_ids('confirmada')==[403,402,405,202,404,401]
  assert group('confirmada').locator('[data-booking-select][value="202"]').is_checked()
- page.once('dialog',lambda dialog:dialog.accept());page.locator('[data-cancel="202"]').click()
+ assert details.locator('.badge').inner_text()=='confirmada'
+ page.once('dialog',lambda dialog:dialog.dismiss());details.locator('[data-cancel="202"]').click();assert bookings[1]['status']=='confirmada'
+ page.once('dialog',lambda dialog:dialog.accept());details.locator('[data-cancel="202"]').click()
  page.wait_for_function("document.querySelector('[data-booking-status=cancelada] [data-booking-row=\"202\"]')!==null")
  assert 202 not in row_ids('confirmada') and 202 in row_ids('cancelada')
+ details.locator('[data-booking-close]').click()
  # Stock blocks remain separately labelled and cancellable, without being listed as confirmed reservations.
  assert 501 not in row_ids('confirmada')
  page.locator('.booking-blocks summary').click();page.once('dialog',lambda dialog:dialog.accept());page.locator('[data-cancel="501"]').click()
@@ -71,4 +123,4 @@ with ns['sync_playwright']() as p:
  assert panels.count()==3 and panels.locator('.empty').count()==3
  assert page.locator('.booking-bulk [data-booking-select-all]').is_disabled()
  assert errors==[],errors
- browser.close();print('PASS: three status panels, numeric rooms 1/2/10/18, same-room date order, per-panel/global selection, reassignment, status transitions, stock blocks, empty and mobile states.')
+ browser.close();print('PASS: three status panels, numeric rooms 1/2/10/18, same-room date order, per-panel/global selection, reassignment, status transitions, stock blocks, alert-to-details navigation, popup assignment/confirmation/cancellation/conflict, accessible actions without horizontal scroll, empty and mobile states.')

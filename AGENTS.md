@@ -244,3 +244,8 @@ A cobertura também inclui a cópia editorial publicada em pescadores ("As boas 
 ## Hospedagem romântica sem seletor de categoria
 
 O usuário removeu o campo “Categoria do quarto / Todas as categorias” da experiência romântica. Não reintroduzir `#rx-category`: a consulta lista as acomodações compatíveis com as datas, hóspedes e preferência de andar. Preservar `categoryFits`, capacidade, cotação e seleção da hospedagem; categorias do catálogo e dos adicionais continuam intactas. Verificação integrada de busca/seleção sem esse campo em `--public-shell-only`, com disponibilidade sintética e sem reservas reais.
+
+
+## Reservas acessíveis e detalhes pelo aviso
+
+`admin.js` usa tabela compacta no desktop e cartões até 1100 px; manter as ações dentro da tela, sem exigir rolagem horizontal. **Ver reserva** abre `#booking-details-dialog` com os dados administrativos já autorizados e ações compartilhadas com a lista. Avisos disparam `lotus:admin-booking-open` com o ID exato e carregam esse diálogo. Atribuição retorna aos detalhes; pendentes sem unidade mostram a orientação para Definir quarto antes de confirmar. Preservar as APIs e regras de status/estoque/cotação existentes, confirmação de cancelamento, pausas de atualização durante interação e limpeza do diálogo no logout. Nenhum dado pessoal é gravado em storage. Testes sintéticos: `python scripts/test-booking-panels-browser.py` e `python scripts/test-bulk-bookings-browser.py`; cobrem aviso, atribuição, confirmação/cancelamento, erro de concorrência, foco e ações visíveis em 320–1600 px.

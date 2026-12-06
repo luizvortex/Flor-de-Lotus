@@ -75,7 +75,7 @@
  toggle.onclick=open;dialog.querySelector('[data-alert-close]').onclick=()=>dialog.close();
  dialog.querySelector('[data-alert-refresh]').onclick=refresh;
  dialog.querySelector('[data-alert-read-all]').onclick=()=>mutate({operation:'read_all',through:Math.max(0,...(current?.alerts||[]).map(item=>Number(item.booking_id)))});
- list.onclick=async event=>{const button=event.target.closest('[data-alert-booking]');if(!button)return;await mutate({operation:'mark_read',id:Number(button.dataset.alertBooking)});dialog.close();document.querySelector('[data-tab="bookings"]').click();document.dispatchEvent(new Event('lotus:admin-refresh'));};
+ list.onclick=async event=>{const button=event.target.closest('[data-alert-booking]');if(!button)return;await mutate({operation:'mark_read',id:Number(button.dataset.alertBooking)});dialog.close();document.dispatchEvent(new CustomEvent('lotus:admin-booking-open',{detail:{id:Number(button.dataset.alertBooking)}}));};
  phone.oninput=()=>{recipientDirty=true;phone.setCustomValidity('');};
  dialog.querySelector('[data-alert-phone-form]').onsubmit=event=>{event.preventDefault();const raw=phone.value.trim(),digits=raw.replace(/\D/g,'');phone.setCustomValidity(raw&&(!/^[+0-9\s().-]+$/.test(raw)||!/^\d{10,15}$/.test(digits))?'Informe país e DDD, com 10 a 15 dígitos.':'');if(!event.target.reportValidity())return;mutate({operation:'configure',whatsapp_recipient:digits});};
  toast.querySelector('[data-alert-toast-open]').onclick=()=>{toast.hidden=true;open();};toast.querySelector('[data-alert-toast-close]').onclick=()=>{toast.hidden=true;};
