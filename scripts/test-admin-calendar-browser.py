@@ -19,10 +19,14 @@ bookings[0].update(party_adults=1,children_ages=[5],paying_guests=1,total_guests
 future_month=(today.month-1+5)%12+1;future_year=today.year+(today.month-1+5)//12
 future=date(future_year,future_month,5);future_key=future.strftime('%Y-%m')
 bookings.append(dict(booking(10,15,0,2,guest='Reserva daqui a cinco meses'),start=future.isoformat(),end=(future+timedelta(days=3)).isoformat()))
-ns['state'].update(rooms=rooms,bookings=bookings);original=ns['route'];reads=[]
+ns['state'].update(rooms=rooms,bookings=bookings);original=ns['route'];reads=[];writes=[]
 def route(r):
  if urlparse(r.request.url).path=='/api/bookings/3/assignment':
   b=next(x for x in bookings if x['id']==3);new_room=next(x for x in rooms if x['id']==r.request.post_data_json['room_id']);b.update(room_id=new_room['id'],room_name=new_room['name'],room_assigned=True)
+  return r.fulfill(json={'ok':True})
+ match=re.fullmatch(r'/api/bookings/(\d+)',urlparse(r.request.url).path)
+ if match and r.request.method=='PUT':
+  bid=int(match[1]);status=r.request.post_data_json['status'];writes.append((bid,status));next(b for b in bookings if b['id']==bid)['status']=status
   return r.fulfill(json={'ok':True})
  if urlparse(r.request.url).path=='/api/admin':reads.append(True)
  return original(r)
@@ -43,9 +47,10 @@ with ns['sync_playwright']() as p:
  assert page.locator('[data-calendar-viewport] img').count()==0
  assert page.locator('[data-calendar-booking="5"]').get_attribute('style')=='grid-column:1 / span 14','Range clipping'
  # The provisional booking opens details and uses the existing owner assignment flow.
- page.locator('[data-calendar-booking="3"]').click();page.locator('[data-calendar-assign]').click()
+ page.locator('[data-calendar-booking="3"]').click();page.locator('#booking-details-dialog [data-assign="3"]').click()
  page.locator('#assignment-dialog select').select_option('116');page.locator('#assignment-dialog [type="submit"]').click()
  page.locator('#message').filter(has_text='Quarto definido').wait_for()
+ page.locator('#booking-details-dialog [data-booking-close]').click()
  assert 'provisional' not in page.locator('[data-calendar-booking="3"]').get_attribute('class')
  assert page.locator('[data-calendar-booking="3"]').locator('xpath=../..').locator('[role="rowheader"] strong').inner_text()=='16'
  # Pending approvals remain yellow even for past dates, including rooms still to assign.
@@ -58,8 +63,11 @@ with ns['sync_playwright']() as p:
  expect(pending).to_have_class(re.compile('.*pending.*'))
  assert 'ended' not in pending.get_attribute('class') and 'provisional' in pending.get_attribute('class')
  assert pending.evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(255, 240, 179)'
- pending.click();assert 'período terminou' in page.locator('#calendar-booking-dialog').inner_text()
- page.locator('[data-calendar-close]').click()
+ pending.click();assert page.locator('#booking-details-dialog [data-confirm]').count()==0
+ assert page.locator('#booking-details-dialog [data-assign="13"]').is_visible()
+ assert page.locator('#booking-details-dialog [data-cancel="13"]').is_visible()
+ assert 'período terminou' in page.locator('#booking-details-dialog').inner_text()
+ page.locator('#booking-details-dialog [data-booking-close]').click()
  # A date range without bookings offers a direct jump rather than placing them on wrong dates.
  empty_month=future.replace(year=future.year+1).strftime('%Y-%m')
  page.locator('#calendar-month').fill(empty_month);page.locator('#calendar-month').dispatch_event('change')
@@ -74,15 +82,13 @@ with ns['sync_playwright']() as p:
  form.locator('[name="start"]').fill(day(-5));form.locator('[name="end"]').fill(day(10));form.locator('[type="submit"]').click()
  assert 'ended' in page.locator('[data-calendar-booking="4"]').get_attribute('class')
  assert page.locator('[data-calendar-booking="8"]').count()==1,'Include inactive units with bookings in selected period'
- page.locator('[data-calendar-booking="1"]').click();page.locator('#calendar-booking-dialog').wait_for(state='visible')
- assert page.locator('#calendar-booking-dialog h3').inner_text()=='João & Maria'
  for width in [1440,375]:
   page.set_viewport_size({'width':width,'height':900})
-  if not page.locator('#calendar-booking-dialog').is_visible():page.locator('[data-calendar-booking="1"]').click()
+  page.locator('[data-calendar-booking="1"]').click()
   before=form.locator('[name="start"]').input_value()
-  page.locator('[data-calendar-details]').click()
   detail=page.locator('#booking-details-dialog');expect(detail).to_be_visible()
-  assert not page.locator('#calendar-booking-dialog').is_visible()
+  assert page.locator('dialog[open]').count()==1
+  assert detail.locator('h2').inner_text()=='Reserva #1'
   text=detail.inner_text()
   for value in ['João & Maria','Adultos','Crianças','Idades das crianças','5 ano(s)','Pagantes','Noites','Total da reserva','200,00','73912345678']:assert value in text,value
   assert detail.locator('a[href="tel:73912345678"]').count()==1
@@ -124,7 +130,21 @@ with ns['sync_playwright']() as p:
   page.set_viewport_size({'width':width,'height':1000});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),str(width)
   viewport.evaluate('(el)=>el.scrollLeft=300')
   box=page.locator('.calendar-room-label[role="rowheader"]').first.bounding_box();outer=viewport.bounding_box();assert abs(box['x']-outer['x'])<3,'Sticky left apartment labels'
+ # Selecting a pending booking confirms/cancels only that exact ID, staying in the calendar.
+ page.locator('[data-calendar-booking="12"]').click()
+ detail=page.locator('#booking-details-dialog')
+ assert detail.locator('h2').inner_text()=='Reserva #12'
+ detail.locator('[data-confirm="12"]').click()
+ expect(page.locator('[data-calendar-booking="12"]')).to_have_class(re.compile('.*confirmed.*'))
+ expect(detail.locator('[data-confirm]')).to_have_count(0)
+ page.once('dialog',lambda d:d.accept())
+ detail.locator('[data-cancel="12"]').click()
+ expect(page.locator('[data-calendar-booking="12"]')).to_have_count(0)
+ assert writes==[(12,'confirmada'),(12,'cancelada')]
+ assert next(b for b in bookings if b['id']==3)['status']=='pendente'
+ assert form.locator('[name="start"]').input_value()==day(0)
+ detail.locator('[data-booking-close]').click()
  page.screenshot(path=str(ns['ROOT']/'work/admin-calendar.png'),full_page=True)
  page.locator('#logout').click();page.locator('#login').wait_for(state='visible');assert page.locator('[data-calendar-root]').count()==0
  assert errors==[],errors
- browser.close();print('PASS: current day; 19 numeric rooms; month/date ranges five months ahead; guest names and colors; yellow pending approvals including past/unassigned stays; outside-period navigation; ended/ongoing/adjacent stays; cancelled exclusion; provisional stock; clipped spans; sticky labels; filters; automatic updates preserving edits and scroll; mobile.')
+ browser.close();print('PASS: direct exact-ID details and confirm/cancel from calendar; current day; 19 numeric rooms; month/date ranges five months ahead; guest names and colors; yellow pending approvals including past/unassigned stays; outside-period navigation; ended/ongoing/adjacent stays; cancelled exclusion; provisional stock; clipped spans; sticky labels; filters; automatic updates preserving edits and scroll; mobile.')
