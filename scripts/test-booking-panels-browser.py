@@ -67,12 +67,16 @@ with ns['sync_playwright']() as p:
  assert details.locator('[data-confirm]').count()==0 and status_writes==[]
  assert 'Defina o quarto para confirmar.' in details.inner_text()
  reads_before=admin_reads;page.evaluate("document.dispatchEvent(new Event('lotus:admin-refresh'))");page.wait_for_timeout(100);assert admin_reads==reads_before
+ assert details.locator('[data-assign]').inner_text()=='Definir quarto'
  # Assignment returns to the same booking and unlocks confirmation only after saving.
  details.locator('[data-assign]').click();page.locator('#assignment-dialog [data-close]').click()
  details.wait_for(state='visible');assert details.locator('[data-confirm]').count()==0
  details.locator('[data-assign]').click();page.locator('#assignment-dialog select').select_option('1')
  page.locator('#assignment-dialog [type="submit"]').click();details.locator('[data-confirm="201"]').wait_for()
  assert bookings[0]['room_assigned'] and bookings[0]['status']=='pendente'
+ assert details.locator('[data-assign]').inner_text()=='Alterar quarto'
+ details.locator('[data-assign]').click();assert page.locator('#assignment-dialog h2').inner_text()=='Alterar quarto · reserva #201'
+ page.locator('#assignment-dialog [data-close]').click();details.wait_for(state='visible')
  page.keyboard.press('Escape');assert not details.evaluate('(d)=>d.open')
  page.wait_for_function("document.querySelector('[data-booking-details=\"201\"]')===document.activeElement")
  # Actions stay inside the viewport, without scrolling a wide reservation table sideways.

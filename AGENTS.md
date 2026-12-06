@@ -269,3 +269,5 @@ A seleção explícita do proprietário permite ambos os andares e atualiza `roo
 ## Detalhes e ações diretas no calendário
 
 Clicar no bloco da reserva chama `details:openBookingDetails` com o ID exato, abrindo diretamente a ficha compartilhada. Não mostrar o resumo intermediário nem encaminhar à listagem geral. A ficha oferece Confirmar para pendentes com unidade, Cancelar e Definir quarto quando necessário; manter a atribuição obrigatória antes de confirmar. Pendentes antigas conservam a orientação de período encerrado. Preservar período/filtros/rolagem, retornar foco ao bloco ao fechar e pausar polling durante o diálogo. `scripts/test-admin-calendar-browser.py` cobre desktop/mobile, ID exato, atribuição, confirmação/cancelamento isolados, crianças, valores e contato. Sem nova API ou migração.
+
+Nos botões compartilhados da reserva e no título do diálogo de atribuição, usar **Definir quarto** somente quando `room_assigned===false`; após atribuir, usar **Alterar quarto**, inclusive em pendentes ainda não confirmadas. A troca de rótulo não muda a lógica de atribuição/confirmação.
