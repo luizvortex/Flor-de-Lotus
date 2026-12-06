@@ -73,5 +73,23 @@ with sync_playwright() as p:
  expect(page.locator('.calendar-weekdays').first.locator('span')).to_have_text(['dom.','lun.','mar.','mié.','jue.','vie.','sáb.'])
  page.keyboard.press('Escape')
  reduced=browser.new_context(reduced_motion='reduce');reduced.route('https://**',lambda r:r.abort());rpage=reduced.new_page();rpage.goto(base+'/quartos',wait_until='domcontentloaded');assert 'intro-enabled' not in (rpage.locator('html').get_attribute('class') or '')
+ # Removing the optional category selector must keep availability and room choice working.
+ rpage.route(base+'/api/romance/catalog',lambda route:route.fulfill(json={'products':[]}))
+ rpage.route(base+'/api/catalog',lambda route:route.fulfill(json={'rooms':[],'showcases':[{'slug':'duplo','title':'Quarto Standard','description':'Teste','photos':[],'features':[]},{'slug':'triplo','title':'Quarto Superior','description':'Teste','photos':[],'features':[]}]}))
+ def availability(route):
+  floor=parse_qs(urlparse(route.request.url).query)['floor'][0]
+  route.fulfill(json={'rooms':[{'slug':'duplo' if floor=='terreo' else 'triplo','name':'Quarto de teste','total':40000,'capacity':3},{'slug':'familia','name':'Família','total':50000,'capacity':5}]})
+ rpage.route(base+'/api/availability?*',availability)
+ for width in [1440,390]:
+  rpage.set_viewport_size(dict(width=width,height=1100));rpage.goto(base+'/experiencias/decoracao-romantica',wait_until='networkidle')
+  expect(rpage.locator('#rx-category')).to_have_count(0)
+  rpage.locator('#checkin').evaluate("el=>{el.value='2030-12-20';el.dispatchEvent(new Event('change',{bubbles:true}))}")
+  rpage.locator('#checkout').evaluate("el=>{el.value='2030-12-22';el.dispatchEvent(new Event('change',{bubbles:true}))}")
+  rpage.locator('#rx-search-button').click();expect(rpage.locator('[data-rx-room-card]')).to_have_count(2)
+  rpage.locator('[data-rx-choose]').first.click();expect(rpage.locator('[data-rx-room-card].is-selected')).to_have_count(1)
+  rpage.locator('#rx-preference').select_option('superior');rpage.locator('#rx-search-button').click()
+  expect(rpage.locator('[data-rx-room-card]')).to_have_count(1)
+  expect(rpage.locator('[data-rx-room-card] h3')).to_have_text('Quarto Superior')
+  assert rpage.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
  assert not errors,errors
  browser.close();print('PASS: shared footer, responsive columns/map attributes, fallback/contact links, translations, direct/hash/external entry, internal links and new tabs, reduced motion.')

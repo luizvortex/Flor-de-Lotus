@@ -239,3 +239,8 @@ Em `/pescadores`: etapas → acomodações → avaliações. Os cards surgem uma
 O seletor já aceitava `es`, mas 752 frases do dicionário ainda tinham somente inglês/hebraico. `site-translations.json` agora exige três traduções por frase, na ordem EN/HE/ES; `site-language.js` valida essa estrutura e usa a versão 13 da URL do dicionário para renovar o cache. Não adicionar frases com espanhol ausente. O teste `python scripts/test-site-language-browser.py` verifica textos reais (não apenas lang/bandeira), preferência entre rotas, conteúdo dinâmico, menu mobile, restauração do português e preservação dos dados dos formulários. Novos textos editoriais desconhecidos continuam em português até receber tradução local; não enviar conteúdo nem dados de hóspedes a tradutores externos.
 
 A cobertura também inclui a cópia editorial publicada em pescadores ("As boas mentiras começam" e freezer), Instagram e títulos de praias/cachoeiras. Os atributos de interface de textarea são traduzidos, mas seu texto/valor digitado continuam excluídos. `--public-shell-only` reproduz a cópia publicada e verifica essas seções em desktop/mobile, restauração do português e mensagem intacta.
+
+
+## Hospedagem romântica sem seletor de categoria
+
+O usuário removeu o campo “Categoria do quarto / Todas as categorias” da experiência romântica. Não reintroduzir `#rx-category`: a consulta lista as acomodações compatíveis com as datas, hóspedes e preferência de andar. Preservar `categoryFits`, capacidade, cotação e seleção da hospedagem; categorias do catálogo e dos adicionais continuam intactas. Verificação integrada de busca/seleção sem esse campo em `--public-shell-only`, com disponibilidade sintética e sem reservas reais.
