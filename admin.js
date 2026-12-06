@@ -54,14 +54,14 @@ async function bookingAction(button){
  if(!button.dataset.confirm&&!button.dataset.cancel)return;
  const id=Number(button.dataset.confirm||button.dataset.cancel),status=button.dataset.confirm?'confirmada':'cancelada',details=$('#booking-details-dialog');
  if(status==='cancelada'&&!confirm('Cancelar esta reserva ou bloqueio e liberar as datas?'))return;
- bookingBusy=true;button.disabled=true;
+ bookingBusy=true;window.adminBookingBulk.sync?.();button.disabled=true;
  if(details?.open)details.querySelectorAll('button').forEach(item=>item.disabled=true);
  try{
   await api('bookings/'+id,{status},'PUT');await load();
   if(details?.open)openBookingDetails(id);
   notify('Reserva atualizada.');
  }catch(error){notify(error.message,true);if(details?.open)details.querySelector('[role="alert"]').textContent=error.message;}
- finally{bookingBusy=false;button.disabled=false;if(details?.open)details.querySelectorAll('button').forEach(item=>item.disabled=false);}
+ finally{bookingBusy=false;button.disabled=false;if(details?.open)details.querySelectorAll('button').forEach(item=>item.disabled=false);window.adminBookingBulk.sync?.();}
 }
 const bookingRoomOrder=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
 function compareBookingRooms(a,b){
@@ -94,7 +94,7 @@ if(tab==='overview'){const arrivals=state.bookings.filter(b=>b.status==='confirm
 if(tab==='rooms')html=state.rooms.length?`<div class="cards">${state.rooms.map(r=>`<article class="card"><div class="card-image" style="background-image:url('img%20Pousada/${r.type==='casal_mais_um'?'quartotriplo.jpg':'quartocasal.jpg'}')"><span>${esc(types[r.type])}</span></div><div class="card-body"><h3>${esc(r.name)}</h3><p class="sub">Até ${r.capacity} hóspede(s) · ${esc(types[r.type])} · ${esc(floors[r.floor]||floors.nao_informado)}</p>${r.family_enabled?'<p>Apto para configuração família</p>':''}<p>No site: ${esc((state.showcases||[]).find(s=>s.slug===(r.presentation_slug||r.showcase_slug))?.title||'Apresentação padrão do tipo')}</p><p><button type="button" class="btn secondary" data-go="rates">Definir diárias e temporadas</button></p><div class="card-footer">${badge(r.active?'ativo':'inativo')}<button class="btn secondary" data-edit-room="${r.id}">Editar quarto</button></div></div></article>`).join('')}</div>`:empty('Sua pousada começa aqui. Cadastre um quarto para definir tipo, capacidade e diária.');
 if(tab==='packages')html=`<div class="notice">O valor é o total do pacote por quarto. Defina a quantidade de <strong>noites</strong>: 5 dias com saída no quinto dia equivalem a 4 noites. O hóspede precisa selecionar exatamente as noites do pacote dentro do período.</div>`+(state.packages.length?`<div class="cards">${state.packages.map(p=>`<article class="card"><div class="card-body"><div class="package-mark">Uma estadia especial</div><h2 style="margin-top:15px">${esc(p.name)}</h2><p class="sub">${dateLabel(p.start)} a ${dateLabel(p.end)}<br>${p.nights} noites · ${p.nights+1} dias · ${esc(types[p.type])}</p><div class="price">${money(p.price)} <small>/ pacote por quarto</small></div><div class="card-footer">${badge(p.active?'ativo':'inativo')}<button class="btn secondary" data-edit-package="${p.id}">Editar pacote</button></div></div></article>`).join('')}</div>`:empty('Ainda não há pacotes. Crie o primeiro para uma data especial.'));
 if(tab==='bookings')html=bookingHistory();
-if(tab==='calendar'){window.adminCalendar.render($('#content'),state,{today:today(),refresh:load,assign:openAssignment});return;}$('#content').innerHTML=html;if(tab==='bookings')window.adminBookingBulk.mount(state.bookings.filter(b=>b.status!=='bloqueio'),{refresh:load,notify});
+if(tab==='calendar'){window.adminCalendar.render($('#content'),state,{today:today(),refresh:load,assign:openAssignment});return;}$('#content').innerHTML=html;if(tab==='bookings')window.adminBookingBulk.mount(state.bookings.filter(b=>b.status!=='bloqueio'&&(!romanceOnly||b.romance_id)),{refresh:load,notify,isBusy:()=>bookingBusy});
 }
 const field=(name,label,type='text',value='',extra='')=>`<div><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="${type}" value="${esc(value)}" ${extra} required></div>`;
 const select=(name,label,options)=>`<div><label for="f-${name}">${label}</label><select id="f-${name}" name="${name}">${options}</select></div>`;

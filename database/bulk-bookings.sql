@@ -13,7 +13,7 @@ begin
  select array_agg(distinct (x::text)::bigint order by (x::text)::bigint) into ids from jsonb_array_elements(d->'ids') x;
  if cardinality(ids)<>jsonb_array_length(d->'ids') then raise sqlstate 'PT400' using message='Há reservas repetidas na seleção.';end if;
  action:=d->>'action';
- if action is null or action not in ('confirm','delete') then raise sqlstate 'PT400' using message='Ação inválida.';end if;
+ if action is null or action not in ('confirm','cancel','delete') then raise sqlstate 'PT400' using message='Ação inválida.';end if;
  -- A stable lock order prevents two batches from locking the same rows in reverse.
  perform 1 from lotus_private.bookings where id=any(ids) order by id for update;
  get diagnostics affected=row_count;
@@ -23,6 +23,12 @@ begin
    raise sqlstate 'PT409' using message='Confirme somente reservas pendentes com quarto definido. Atualize a lista.';end if;
   foreach bid in array ids loop
    perform lotus_private.dispatch('booking_status',jsonb_build_object('id',bid,'status','confirmada'));
+  end loop;
+ elsif action='cancel' then
+  if exists(select 1 from lotus_private.bookings where id=any(ids) and status not in ('pendente','confirmada')) then
+   raise sqlstate 'PT409' using message='Cancele somente reservas pendentes ou confirmadas. Atualize a lista.';end if;
+  foreach bid in array ids loop
+   perform lotus_private.dispatch('booking_status',jsonb_build_object('id',bid,'status','cancelada'));
   end loop;
  else
   if exists(select 1 from lotus_private.bookings where id=any(ids) and status<>'cancelada') then

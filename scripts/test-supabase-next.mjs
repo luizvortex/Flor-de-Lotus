@@ -157,8 +157,10 @@ try {
   r = await request('bookings/bulk',{action:'confirm',ids:[101,102]},{headers:{Cookie:cookies}});assert.equal(r.status,200);
   assert.deepEqual(await r.json(),{ok:true,count:2,action:'confirm'});
   assert.deepEqual(received.findLast(x=>x.path==='/rest/v1/rpc/lotus_bulk_booking_api').data,{p_data:{action:'confirm',ids:[101,102]}});
+  r = await request('bookings/bulk',{action:'cancel',ids:[101,102]},{headers:{Cookie:cookies}});assert.equal(r.status,200);
+  assert.deepEqual(received.findLast(x=>x.path==='/rest/v1/rpc/lotus_bulk_booking_api').data,{p_data:{action:'cancel',ids:[101,102]}});
   r = await request('bookings/bulk',{action:'delete',ids:[103,104]},{headers:{Cookie:cookies}});assert.equal(r.status,200);
-  for(const payload of [{action:'delete',ids:[]},{action:'delete',ids:[1,1]},{action:'delete',ids:['1']},{action:'cancel',ids:[1]},{action:'delete',ids:Array.from({length:101},(_,i)=>i+1)}]){
+  for(const payload of [{action:'delete',ids:[]},{action:'delete',ids:[1,1]},{action:'delete',ids:['1']},{action:'unsupported',ids:[1]},{action:'delete',ids:Array.from({length:101},(_,i)=>i+1)}]){
     const beforeBulk=received.filter(x=>x.path==='/rest/v1/rpc/lotus_bulk_booking_api').length;
     r=await request('bookings/bulk',payload,{headers:{Cookie:cookies}});assert.equal(r.status,400);
     assert.equal(received.filter(x=>x.path==='/rest/v1/rpc/lotus_bulk_booking_api').length,beforeBulk);

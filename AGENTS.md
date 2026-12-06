@@ -58,7 +58,7 @@ As galerias da home e do catálogo usam `room-modal.css` e o catálogo local de 
 
 ## Reservas em lote
 
-A aba Reservas tem seleção múltipla em `admin-bulk-bookings.js`, carregado antes de `admin.js`. A seleção persiste nas atualizações; o refresh automático pausa enquanto há uma ação em andamento. `POST /api/bookings/bulk` / `database/bulk-bookings.sql` permitem confirmar somente pendentes com unidade atribuída e excluir definitivamente somente canceladas, até 100 IDs. A exclusão é iniciada pelo proprietário no painel, com confirmação; não executar sobre dados reais como teste. Toda a operação é atômica e exige `lotus_private.is_admin()` com sessão válida. Testes de banco sempre em rollback e fixtures sintéticas.
+A aba Reservas tem seleção múltipla em `admin-bulk-bookings.js`, carregado antes de `admin.js`. A seleção persiste nas atualizações; o refresh automático pausa enquanto há uma ação em andamento. `POST /api/bookings/bulk` / `database/bulk-bookings.sql` permitem confirmar somente pendentes com unidade atribuída, cancelar pendentes/confirmadas (mesmo sem unidade) e excluir definitivamente somente canceladas, até 100 IDs. A exclusão é iniciada pelo proprietário no painel, com confirmação; não executar sobre dados reais como teste. Toda a operação é atômica e exige `lotus_private.is_admin()` com sessão válida. Testes de banco sempre em rollback e fixtures sintéticas.
 
 ## Filtro do catálogo público
 
@@ -249,3 +249,8 @@ O usuário removeu o campo “Categoria do quarto / Todas as categorias” da ex
 ## Reservas acessíveis e detalhes pelo aviso
 
 `admin.js` usa tabela compacta no desktop e cartões até 1100 px; manter as ações dentro da tela, sem exigir rolagem horizontal. **Ver reserva** abre `#booking-details-dialog` com os dados administrativos já autorizados e ações compartilhadas com a lista. Avisos disparam `lotus:admin-booking-open` com o ID exato e carregam esse diálogo. Atribuição retorna aos detalhes; pendentes sem unidade mostram a orientação para Definir quarto antes de confirmar. Preservar as APIs e regras de status/estoque/cotação existentes, confirmação de cancelamento, pausas de atualização durante interação e limpeza do diálogo no logout. Nenhum dado pessoal é gravado em storage. Testes sintéticos: `python scripts/test-booking-panels-browser.py` e `python scripts/test-bulk-bookings-browser.py`; cobrem aviso, atribuição, confirmação/cancelamento, erro de concorrência, foco e ações visíveis em 320–1600 px.
+
+
+## Seleção e cancelamento em lote
+
+A barra de reservas inclui Confirmar, Cancelar, Excluir e Limpar seleção. Cancelar é atômico no RPC existente, passa pelo fluxo normal de status e preserva o histórico e os valores, inclusive cancelamento da decoração/liberação de estoque por triggers. Não confundir cancelamento com exclusão. Selecionar todas considera somente as reservas exibidas; filtros editoriais não devem selecionar reservas ocultas. A seleção explica quantas aguardam quarto e oferece Definir quartos pendentes, abrindo o primeiro detalhe sem atribuição automática. Limpar seleção atualiza checkboxes/contagem imediatamente. Ações individuais e em lote se bloqueiam enquanto a outra operação está em andamento. Testes: navegador de bulk, adaptador `scripts/test-supabase-next.mjs`, PostgreSQL local `scripts/test-bulk-bookings-database.py` (container `lotus-bulk-qa`, fixtures com rollback). A migração `bulk_booking_cancellation` apenas estende a função; não altera reservas existentes.
