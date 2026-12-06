@@ -133,3 +133,5 @@
 .romance-page .rx-room-grid .rx-card-copy>[data-rx-choose]{margin-top:auto;width:100%;min-height:50px}
 
 .romance-page .rx-search .rx-floor-preference{grid-column:1/-1}
+
+.romance-page .rx-message-title{display:block;font-size:16px;line-height:1.5;font-weight:500}
