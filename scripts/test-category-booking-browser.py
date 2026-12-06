@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 rooms=[dict(id=1,name='1',type='casal',price=10000,active=1,capacity=4,floor='terreo',presentation_slug='duplo'),dict(id=15,name='15',type='casal',price=12000,active=1,capacity=6,floor='superior',presentation_slug='duplo')]
 photo={'url':'/img casal/casal.jpg','alt':'Quarto'}
 showcases=[dict(slug=s,title=t,description='Quarto da pousada',photos=[photo]*3,features=[{'icon':'breakfast','label':'Café da manhã incluso'},{'icon':'wifi','label':'Wi-Fi grátis'}],eyebrow='17 m²',revision=1,details={'beds':'1 cama de casal','description':'Descrição da acomodação','bathroom':['Banheiro privativo'],'amenities':['Toalhas']},amenities=[{'icon':'bath','label':'Banheiro privativo'},{'icon':'shower','label':'Chuveiro'}]) for s,t in [('duplo','Quarto Standard'),('triplo','Quarto Standard Superior'),('triplo-standard','Quarto Triplo Standard'),('triplo-superior','Quarto Triplo Superior'),('familia','Quarto Família'),('familia-superior','Quarto Família Superior')]]
-state=dict(rooms=rooms,packages=[],bookings=[dict(id=101,room_id=15,room_name='15',room_floor='superior',room_assigned=False,requested_category='familia-superior',status='pendente',guest='Teste',phone='55000000000',guests=6,start='2026-11-10',end='2026-11-11',total=12000,created='2026-10-26T10:00:00Z')],showcases=showcases)
+state=dict(rooms=rooms,packages=[],bookings=[dict(id=101,room_id=15,room_name='15',room_floor='superior',room_assigned=False,requested_category='familia-superior',status='pendente',guest='Teste',phone='55000000000',guests=5,start='2026-11-10',end='2026-11-11',total=12000,created='2026-10-26T10:00:00Z')],showcases=showcases)
 payloads=[]
 sold_out=False
 fail_availability=False

@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 import re
 source=Path(__file__).with_name('test-category-booking-browser.py').read_text().split('with sync_playwright() as p:')[0]
 ns={'__file__':str(Path(__file__).with_name('test-category-booking-browser.py'))};exec(source,ns)
-rooms=[dict(id=i,name=str(i),floor='terreo',capacity=4,price=10000,active=1,type='casal') for i in range(1,19)]
+rooms=[dict(id=i,name=str(i),floor='terreo',capacity=3,price=10000,active=1,type='casal') for i in range(1,19)]
 def booking(id,status,name,room_id,start='2027-01-10',assigned=True):
  return dict(id=id,status=status,guest=f'Guest {id}',phone='00000000000',guests=2,room_name=name,room_id=room_id,room_floor='terreo',room_assigned=assigned,total=20000,start=start,end=start[:-2]+str(int(start[-2:])+1).zfill(2))
 bookings=[booking(201,'pendente','A definir',1,'2027-01-01',False),booking(202,'pendente','3',3,'2027-01-03'),booking(401,'confirmada','10',10),booking(402,'confirmada','2',2),booking(403,'confirmada','Quarto 1',1),booking(404,'confirmada','18',18),booking(405,'confirmada','02',2,'2027-02-01'),booking(301,'cancelada','4',4),booking(501,'bloqueio','7',7,'2027-01-05')]
