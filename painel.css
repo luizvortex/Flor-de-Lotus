@@ -151,3 +151,5 @@
 @media(max-width:500px){.booking-details-dialog{padding:20px}.booking-details-dialog h2{font-size:25px}.booking-detail-grid{grid-template-columns:minmax(0,1fr);gap:0}.booking-status-panel{padding:14px}}
 
 .booking-details-dialog{overflow:hidden}.booking-details-dialog[open]{display:flex;flex-direction:column}.booking-detail-heading,.booking-detail-actions,.booking-detail-error{flex-shrink:0}.booking-detail-scroll{min-height:0;overflow:auto;flex:1 1 auto;overscroll-behavior:contain;padding-inline-end:6px}.booking-detail-error:empty{display:none}
+
+.sidebar>.brand{color:var(--ink);text-decoration:none}
