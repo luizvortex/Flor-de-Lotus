@@ -31,6 +31,14 @@
   dialog.innerHTML=`<form><div class="panel-head"><div><h2 id="rate-editor-title">${season?group?'Editar período':'Cadastrar período':'Editar diárias padrão'}</h2><p class="hint">Preencha somente as acomodações que deseja ${season?'incluir neste período':'atualizar'}. Valores em branco não são alterados.</p></div><button type="button" class="close" data-close aria-label="Fechar editor de valores">×</button></div>${season?`<div class="rate-period-fields"><label>Primeira noite<input type="date" name="start" required value="${esc(group?.start||'')}"></label><label>Última noite (incluída)<input type="date" name="last" required value="${esc(group?shift(group.end,-1):'')}"></label></div><p class="hint">Exemplo: de 6 a 10 inclui as noites dos dias 6, 7, 8, 9 e 10. A saída é no dia 11.</p>`:''}<div class="rate-input-grid">${Object.entries(floors).map(([floor,label])=>`<fieldset><legend>${label}</legend>${Object.entries(names).map(([g,name])=>{const row=existing.find(r=>r.floor===floor&&r.guests===Number(g));return `<div class="rate-price-row"><label for="rate-${floor}-${g}">${name}<span class="rate-price-input"><span aria-hidden="true">R$</span><input id="rate-${floor}-${g}" data-rate-input="${floor}:${g}" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" ${row?'required':''} value="${row?row.amount/100:''}" placeholder="Não alterar" aria-label="${label} ${name}, valor por quarto por noite"></span></label><label class="rate-example" ${row?.example?'':'hidden'}><input type="checkbox" data-rate-example="${floor}:${g}" ${row?.example?'checked':''}> Apenas exemplo (não permite reserva)</label></div>`;}).join('')}</fieldset>`).join('')}</div><p class="rate-editor-error" role="alert"></p><div class="rate-editor-actions"><button type="button" class="btn secondary" data-close>Voltar</button><button type="submit" class="btn">${season?'Salvar período':'Salvar diárias padrão'}</button></div></form>`;
   dialog.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>{if(!busy)dialog.close();});
   dialog.oncancel=event=>{if(busy)event.preventDefault();};
+  if(season){
+   const first=dialog.querySelector('[name="start"]'),last=dialog.querySelector('[name="last"]');
+   const syncDates=()=>{
+    last.min=first.value;
+    if(first.value&&last.value&&last.value<first.value){last.value='';dialog.querySelector('[role="alert"]').textContent='Escolha uma última noite igual ou posterior à primeira.';}
+   };
+   first.addEventListener('input',syncDates);first.addEventListener('change',syncDates);syncDates();
+  }
   dialog.querySelector('form').onsubmit=async event=>{
    event.preventDefault();if(busy)return;const form=event.target,error=dialog.querySelector('[role="alert"]');error.textContent='';
    const start=season?form.elements.start.value:null,last=season?form.elements.last.value:null;

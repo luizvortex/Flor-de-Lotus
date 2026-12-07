@@ -35,7 +35,14 @@ with ns['sync_playwright']() as p:
  assert calls[-1]['entries'][0]['amount']==15550
  assert next(x for x in rates if x['floor']=='terreo' and x['guests']==6)['amount']==60000
  page.locator('[data-new-season]').first.click();dialog.locator('[type="submit"]').click();assert len(calls)==1
- dialog.locator('[name="start"]').fill('2095-12-28');dialog.locator('[name="last"]').fill('2096-01-05')
+ # Calendar and typed values enforce the lower bound, including a year change.
+ first=dialog.locator('[name="start"]');last=dialog.locator('[name="last"]')
+ first.fill('2027-01-01');expect(last).to_have_attribute('min','2027-01-01')
+ last.fill('2026-12-01');assert last.evaluate('(el)=>el.validity.rangeUnderflow')
+ dialog.locator('[type="submit"]').click();assert len(calls)==1
+ last.fill('2027-01-01');assert last.evaluate('(el)=>el.validity.valid'),'Same-day period is one night'
+ first.fill('2027-01-05');expect(last).to_have_value('');expect(last).to_have_attribute('min','2027-01-05')
+ first.fill('2095-12-28');last.fill('2096-01-05')
  dialog.locator('[type="submit"]').click();expect(dialog.locator('[role="alert"]')).to_contain_text('pelo menos um valor')
  for key,value in [('terreo:4','650'),('terreo:5','750'),('superior:4','850'),('superior:5','950')]:dialog.locator(f'[data-rate-input="{key}"]').fill(value)
  dialog.locator('[type="submit"]').click();expect(dialog).not_to_be_visible()
@@ -43,6 +50,7 @@ with ns['sync_playwright']() as p:
  season=page.locator('.rate-season');expect(season.locator('h3')).to_have_text('28/12/2095 a 05/01/2096')
  assert '650,00' in season.inner_text() and '950,00' in season.inner_text() and 'Usa a diária padrão' in season.inner_text()
  page.locator('[data-edit-period="0"]').click();assert dialog.locator('[name="last"]').input_value()=='2096-01-05'
+ expect(dialog.locator('[name="last"]')).to_have_attribute('min','2095-12-28')
  assert dialog.locator('[data-rate-input="superior:5"]').input_value()=='950'
  fail=True;dialog.locator('[type="submit"]').click();expect(dialog.locator('[role="alert"]')).to_contain_text('Revise as datas')
  assert dialog.is_visible() and dialog.locator('[data-rate-input="superior:5"]').input_value()=='950'
