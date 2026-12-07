@@ -1,5 +1,6 @@
 """Administrative bulk UI, synthetic API fixtures; no real bookings altered."""
 from pathlib import Path
+from playwright.sync_api import expect
 source=Path(__file__).with_name('test-category-booking-browser.py').read_text().split('with sync_playwright() as p:')[0]
 ns={'__file__':str(Path(__file__).with_name('test-category-booking-browser.py'))};exec(source,ns)
 bookings=[dict(id=101+i,guest=f'Synthetic guest {i}',phone='00000000000',guests=2,room_id=1,room_name='1',room_floor='terreo',start='2027-01-01',end='2027-01-02',total=20000,status=status,room_assigned=i!=4) for i,status in enumerate(['pendente','pendente','cancelada','cancelada','pendente'])]
@@ -35,14 +36,19 @@ with ns['sync_playwright']() as p:
  page.wait_for_timeout(200);assert page.locator('[data-booking-select][value="101"]').is_checked()
  page.locator('.booking-bulk [data-booking-select-all]').check()
  assert '5 reservas selecionadas' in page.locator('[data-bulk-count]').inner_text()
- assert '(2)' in confirm.inner_text() and '(2)' in delete.inner_text()
+ assert confirm.inner_text()=='Confirmar selecionadas' and '(2)' in delete.inner_text()
  delete.click();page.locator('#lotus-dialog [data-dialog-cancel]').last.click();assert calls==[]
+ # A mixed selection also explains missing rooms before any partial confirmation.
+ confirm.click();expect(page.locator('#lotus-dialog-message')).to_have_text('Selecione o quarto para confirmação da reserva')
+ page.locator('#lotus-dialog [data-dialog-confirm]').click();assert calls==[]
+ page.locator('[data-booking-select][value="105"]').uncheck()
  confirm.click();page.locator('#lotus-dialog [data-dialog-confirm]').last.click()
  page.wait_for_function("document.querySelector('#message').textContent.includes('2 reserva(s) confirmada(s)')")
  assert calls[-1]=={'action':'confirm','ids':[101,102]}
  assert bookings[-1]['status']=='pendente' and bookings[-1]['room_assigned']==False
  assert confirm.is_disabled()
  # Pending reservations can be cancelled in bulk even before room assignment.
+ page.locator('[data-booking-select][value="105"]').check()
  cancel.click();page.locator('#lotus-dialog [data-dialog-cancel]').last.click();assert bookings[-1]['status']=='pendente'
  cancel.click();page.locator('#lotus-dialog [data-dialog-confirm]').last.click()
  page.wait_for_function("document.querySelector('#message').textContent.includes('1 reserva(s) cancelada(s)')")
@@ -70,7 +76,14 @@ with ns['sync_playwright']() as p:
  page.evaluate("document.dispatchEvent(new Event('lotus:admin-refresh'))");page.wait_for_function("document.querySelector('[data-booking-select][value=\"201\"]')!==null")
  page.locator('.booking-bulk [data-booking-select-all]').check()
  assert '6 reservas selecionadas' in page.locator('[data-bulk-count]').inner_text()
- assert confirm.is_disabled() and delete.is_disabled() and not cancel.is_disabled()
+ assert not confirm.is_disabled() and delete.is_disabled() and not cancel.is_disabled()
+ before=len(calls);confirm.click();expect(page.locator('#lotus-dialog-message')).to_have_text('Selecione o quarto para confirmação da reserva')
+ page.locator('#lotus-dialog [data-dialog-confirm]').click();assert len(calls)==before
+ assert page.locator('[data-booking-select]:checked').count()==6
+ page.locator('[data-booking-clear]').click();page.locator('[data-booking-select][value="201"]').check()
+ confirm.focus();page.keyboard.press('Enter');expect(page.locator('#lotus-dialog-message')).to_have_text('Selecione o quarto para confirmação da reserva')
+ page.keyboard.press('Escape');assert len(calls)==before
+ page.locator('.booking-bulk [data-booking-select-all]').check()
  assert '(6)' in cancel.inner_text() and 'precisam de um quarto definido' in page.locator('[data-bulk-hint]').inner_text()
  page.locator('[data-booking-assign-selected]').click();page.locator('#booking-details-dialog').wait_for(state='visible')
  assert page.locator('#booking-details-title').inner_text()=='Reserva #201'

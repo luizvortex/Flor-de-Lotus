@@ -21,9 +21,9 @@
   host.querySelector('[data-bulk-count]').textContent=`${selected.size} reserva${selected.size===1?'':'s'} selecionada${selected.size===1?'':'s'}`;
   host.setAttribute('aria-busy',String(locked));
   host.querySelectorAll('[data-booking-bulk]').forEach(button=>{
-   const action=button.dataset.bookingBulk,count=eligible(action).length;
-   button.disabled=locked||count===0||count>100;
-   button.textContent=busy&&activeAction===action?'Processando…':`${labels[action]} selecionadas${count?' ('+count+')':''}`;
+   const action=button.dataset.bookingBulk,count=eligible(action).length,needsRoom=action==='confirm'&&unassigned().length>0;
+   button.disabled=locked||(!needsRoom&&(count===0||count>100));
+   button.textContent=busy&&activeAction===action?'Processando…':`${labels[action]} selecionadas${count&&!needsRoom?' ('+count+')':''}`;
    button.title=action==='confirm'?'Confirma somente pendentes com quarto definido.':action==='cancel'?'Cancela pendentes ou confirmadas e libera as datas.':'Exclui definitivamente somente reservas já canceladas.';
   });
   const pending=unassigned().length,assign=host.querySelector('[data-booking-assign-selected]');
@@ -54,6 +54,10 @@
   if(button.hasAttribute('data-booking-clear')){clear();callbacks.notify?.('Seleção limpa.');return;}
   if(button.hasAttribute('data-booking-assign-selected')){const booking=unassigned()[0];if(booking)document.dispatchEvent(new CustomEvent('lotus:admin-booking-open',{detail:{id:Number(booking.id)}}));return;}
   const action=button.dataset.bookingBulk;if(!Object.hasOwn(labels,action))return;
+  if(action==='confirm'&&unassigned().length){
+   await window.lotusDialog.alert('Selecione o quarto para confirmação da reserva',{title:'Quarto ainda não definido'});
+   return;
+  }
   const applicable=eligible(action),ids=applicable.map(b=>Number(b.id));
   if(!ids.length||ids.length>100)return;
   const question=action==='delete'?`Excluir definitivamente ${ids.length} reserva(s) cancelada(s)? Elas sairão do histórico e da área do hóspede. Esta ação não pode ser desfeita.`:action==='cancel'?`Cancelar ${ids.length} reserva(s) selecionada(s) e liberar as datas?${applicable.some(b=>b.romance_id)?' As decorações vinculadas também serão canceladas.':''} O histórico será mantido.`:`Confirmar ${ids.length} reserva(s) selecionada(s) com quarto definido?`;
