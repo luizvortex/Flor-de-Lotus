@@ -332,3 +332,9 @@ Teste `scripts/test-catalog-prices-browser.py` usa as tarifas da captura do usu�
 ## Aviso imediato ao confirmar seleção sem quarto
 
 Em `admin-bulk-bookings.js`, Confirmar selecionadas fica clicável para orientar quando houver pendente selecionada com `room_assigned===false`. Clique/Enter abre o diálogo compartilhado com “Selecione o quarto para confirmação da reserva”. Não depender de title/hover, não enviar HTTP nem confirmar parcialmente a seleção nesses casos. Manter checkboxes e oferecer o atalho existente Definir quartos pendentes. Sem seleção, durante ação concorrente ou excedendo o limite quando já há quartos definidos, as proteções continuam. Confirmar normalmente só depois de atribuir as unidades ou retirar pendentes sem quarto da seleção. Teste bulk inclui seleção mista, seis sem unidade e uma por teclado; mantém cancelamento/limpeza/exclusão.
+
+## Avaliações públicas sem pesquisa e com cartões uniformes
+
+Removidos campo/label de busca de `avaliacoes.html`, listener e filtro textual em `reviews.js` e atributo redundante data-review-search dos cartões. Manter filtros por plataforma, contagem, Ver mais avaliações, links de origem e estados vazios; não remover avaliações nem campos do CMS. Na página dedicada, `.rv-grid` usa linhas flexíveis iguais (`grid-auto-rows:1fr`) e stretch; cards em coluna flex com corpo expansível e footer na base. Não cortar comentários nem impor altura fixa em pixels; Ler avaliação completa continua funcionando. Não alterar a prévia da home por esta regra escopada a `.reviews-page`.
+
+Verificação isolada: `node scripts/test-site-editor.mjs --reviews-only`, cobrindo ausência de busca, 17 avaliações/carregamento incremental, filtros/publicação/preservação de texto e mesma altura/espaçamento de rodapé em 1440/900/390/320px, inclusive comentário expandido.

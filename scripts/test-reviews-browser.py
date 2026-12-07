@@ -12,14 +12,19 @@ with sync_playwright() as p:
  page.locator('#rv-more').click();assert page.locator('[data-review-source]:visible').count()==12
  page.locator('#rv-more').click();assert page.locator('[data-review-source]:visible').count()==17
  assert not page.locator('#rv-more').is_visible()
- page.locator('#rv-search').fill('Helio');assert page.locator('[data-review-source]:visible').count()>=1
- page.locator('#rv-search').fill('naoexiste1234');assert page.locator('#rv-empty').is_visible()
- page.locator('#rv-search').fill('')
+ assert page.locator('#rv-search').count()==0
  assert 'Data de atualização não informada' in page.locator('#rv-platforms').inner_text()
  assert page.locator('.rv-platform-count').count()==0
- for width in [1440,390]:
+ long=page.locator('[data-review-source]:visible .rv-long-review').first
+ if long.count():
+  long.locator('summary').click();assert long.locator('blockquote p').is_visible()
+ for width in [1440,900,390,320]:
   page.set_viewport_size({'width':width,'height':900});page.evaluate('window.scrollTo(0,0)')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  heights=page.locator('[data-review-source]:visible').evaluate_all('(cards)=>cards.map(card=>card.getBoundingClientRect().height)')
+  assert max(heights)-min(heights)<1,(width,heights)
+  gaps=page.locator('[data-review-source]:visible').evaluate_all('(cards)=>cards.map(card=>card.getBoundingClientRect().bottom-card.querySelector(".rv-review-footer").getBoundingClientRect().bottom)')
+  assert max(gaps)-min(gaps)<1,(width,gaps)
   page.screenshot(path=f'/tmp/reviews-{width}.png')
  context.add_cookies([{'name':'lotus_access','value':'admin-test','url':base}])
  page.set_viewport_size({'width':1440,'height':1000})
@@ -50,13 +55,13 @@ with sync_playwright() as p:
  assert public.locator('[data-review-source]:visible').count()==1
  assert 'Hóspede de teste' in public.locator('[data-review-source]:visible').inner_text()
  assert '4,8' in public.locator('[data-review-source]:visible .rv-review-score').inner_text()
- public.locator('[data-review-filter="todos"]').click();public.locator('#rv-search').fill('Ramon')
- assert public.locator('[data-review-source]:visible').count()==0
+ public.locator('[data-review-filter="todos"]').click()
+ assert 'Ramon' not in public.locator('[data-review-source]:visible h3').all_text_contents()
  public.goto(base+'/',wait_until='domcontentloaded')
  assert public.locator('.guest-reviews-grid .rv-review-card').count()==3
  assert 'Ramon' not in public.locator('.guest-reviews-grid').inner_text()
  # Phone view of the dedicated administrative section.
  page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
  assert not errors,errors
- print(json.dumps({'reviews':'public, source scales, search, load more, admin, preview, publication, hidden, draft and mobile passed'}),flush=True)
+ print(json.dumps({'reviews':'public, source scales, no search, equal card sizes, load more, admin, preview, publication, hidden, draft and mobile passed'}),flush=True)
  browser.close()
