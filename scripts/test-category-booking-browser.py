@@ -211,14 +211,12 @@ with sync_playwright() as p:
  assert filtered.evaluate('window.stayParty.get()')==[{'adults':1,'children_ages':[6]}]
  assert page.url=='http://qa.test/' and page.locator('#availability-dialog').is_hidden()
  filtered.close()
- page.goto('http://qa.test/admin');page.wait_for_selector('[data-tab="rates"]');page.locator('[data-tab="rates"]').click();page.wait_for_selector('[data-base="superior:6"]')
- assert page.locator('[data-base]').count()==12
- page.locator('[data-base="superior:6"]').click()
- assert page.evaluate('getComputedStyle(document.activeElement).outlineStyle')=='none'
- page.keyboard.press('Tab')
- assert page.evaluate('getComputedStyle(document.activeElement).outlineStyle')=='solid'
- page.locator('#rate-dialog [data-close]').click()
- page.locator('[data-base="terreo:1"]').click();assert page.locator('#rate-dialog input[name="amount"]').input_value()=='100';page.locator('#rate-dialog [data-close]').click()
+ page.goto('http://qa.test/admin');page.wait_for_selector('[data-tab="rates"]');page.locator('[data-tab="rates"]').click();page.wait_for_selector('[data-edit-base]')
+ assert page.locator('.rate-summary tbody tr').count()==5
+ page.locator('[data-edit-base]').click()
+ assert page.locator('#rate-dialog [data-rate-input]').count()==10
+ assert page.locator('#rate-dialog [data-rate-input="terreo:1"]').input_value()=='100'
+ page.locator('#rate-dialog [data-close]').last.click()
  # The owner can add/remove each amenity and choose every reference icon.
  page.locator('[data-tab="showcases"]').click()
  page.locator('[data-edit-showcase="duplo"]').click()
