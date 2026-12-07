@@ -34,8 +34,8 @@ with sync_playwright() as p:
  # Add/remove remain drafts until the explicit publish action.
  count=len(original['content']['beaches']['items'][index]['photos'])
  page.locator(f'[data-list-add="{path}"]').click();expect(page.locator(f'[data-cms-item="{path}.{count}"]')).to_be_attached()
- page.locator(f'[data-cms-item="{path}.{count}"] > summary').click();page.once('dialog',lambda d:d.accept())
- page.locator(f'[data-list-remove="{path}"][data-index="{count}"]').click();expect(page.locator(f'[data-cms-item="{path}.{count}"]')).to_have_count(0)
+ page.locator(f'[data-cms-item="{path}.{count}"] > summary').click()
+ page.locator(f'[data-list-remove="{path}"][data-index="{count}"]').click();page.locator('#lotus-dialog [data-dialog-confirm]').click();expect(page.locator(f'[data-cms-item="{path}.{count}"]')).to_have_count(0)
  assert context.request.get(base+'/api/site-content').json()['revision']==original['revision']
  page.locator('[data-tab="site"]').click();page.locator('[data-cms-section="about"]').click()
  expect(page.locator('[data-open-beach-content]')).to_be_visible();page.locator('[data-open-beach-content]').click()

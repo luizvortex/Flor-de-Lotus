@@ -4985,6 +4985,21 @@
       "Little details that stay in your memory.",
       "פרטים קטנים שנשארים בזיכרון.",
       "Pequeños detalles que quedan en la memoria."
+    ],
+    "Confira as informações": [
+      "Check the information",
+      "בדקו את הפרטים",
+      "Revisa la información"
+    ],
+    "Por favor, selecione check-in e check-out.": [
+      "Please select check-in and check-out dates.",
+      "בחרו תאריכי כניסה ויציאה.",
+      "Selecciona las fechas de entrada y salida."
+    ],
+    "Informe uma entrada, uma saída posterior e pelo menos um hóspede.": [
+      "Enter a check-in date, a later check-out date and at least one guest.",
+      "הזינו תאריך כניסה, תאריך יציאה מאוחר יותר ולפחות אורח אחד.",
+      "Indica una fecha de entrada, una salida posterior y al menos un huésped."
     ]
   }
 }

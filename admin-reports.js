@@ -23,7 +23,7 @@
  });
  document.addEventListener('click',async event=>{const button=event.target.closest('[data-report-period],[data-report-void],[data-report-retry]');if(!button||busy)return;if(button.hasAttribute('data-report-retry'))return render(host);
   if(button.dataset.reportPeriod){end=today();if(button.dataset.reportPeriod==='all')start='';else{const value=new Date(end+'T12:00:00Z');value.setUTCFullYear(value.getUTCFullYear()-Number(button.dataset.reportPeriod));start=value.toISOString().slice(0,10);}return render(host);}
-  if(!confirm('Anular este lançamento? Ele deixará de contar nos recebimentos. A reserva não será alterada.'))return;busy=true;button.disabled=true;try{await api('reports/void',{id:button.dataset.reportVoid});await render(host);window.notify('Lançamento anulado.');}catch(error){window.notify(error.message,true);}finally{busy=false;button.disabled=false;}
+  if(!await window.lotusDialog.confirm('Anular este lançamento? Ele deixará de contar nos recebimentos. A reserva não será alterada.',{title:'Anular lançamento?',confirmLabel:'Sim, anular',danger:true}))return;busy=true;button.disabled=true;try{await api('reports/void',{id:button.dataset.reportVoid});await render(host);window.notify('Lançamento anulado.');}catch(error){window.notify(error.message,true);}finally{busy=false;button.disabled=false;}
  });
  window.adminReports={render,get busy(){return busy;}};
 })();

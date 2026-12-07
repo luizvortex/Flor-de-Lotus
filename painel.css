@@ -153,10 +153,3 @@
 .booking-details-dialog{overflow:hidden}.booking-details-dialog[open]{display:flex;flex-direction:column}.booking-detail-heading,.booking-detail-actions,.booking-detail-error{flex-shrink:0}.booking-detail-scroll{min-height:0;overflow:auto;flex:1 1 auto;overscroll-behavior:contain;padding-inline-end:6px}.booking-detail-error:empty{display:none}
 
 .sidebar>.brand{color:var(--ink);text-decoration:none}
-
-/* Confirmação de cancelamento alinhada ao painel. */
-.booking-cancel-dialog{box-sizing:border-box;margin:auto;width:min(500px,calc(100vw - 32px));max-width:none;padding:28px;background:#fffefa;box-shadow:0 20px 70px #16332b33}
-.booking-cancel-dialog .panel-head{align-items:flex-start;gap:16px;margin-bottom:18px}.booking-cancel-dialog h2{margin:0;font:28px/1.25 'Playfair Display',serif}.booking-cancel-dialog .close{flex-shrink:0}
-.booking-cancel-reference{font-weight:600;overflow-wrap:anywhere}.booking-cancel-dialog p{line-height:1.6}.booking-cancel-dialog #booking-cancel-description{color:var(--muted)}
-.booking-cancel-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:26px}.booking-cancel-actions .btn{min-height:44px}
-@media(max-width:500px){.booking-cancel-dialog{padding:22px}.booking-cancel-dialog h2{font-size:25px}.booking-cancel-actions{flex-direction:column-reverse}.booking-cancel-actions .btn{width:100%}}

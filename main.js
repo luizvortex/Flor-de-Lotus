@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const checkout = reservaBox.querySelector('.data-checkout').value;
 
             if (!checkin || !checkout) {
-                alert('Por favor, selecione check-in e check-out.');
+                window.lotusDialog.alert('Por favor, selecione check-in e check-out.');
                 return;
             }
 
@@ -187,7 +187,7 @@ function enviarReservaFinal() {
     const end = document.getElementById('checkout-final').value;
     const guests = Number(document.getElementById('adultos-final').value) + Number(document.getElementById('criancas-final').value);
     if (!start || !end || end <= start || guests < 1) {
-        alert('Informe uma entrada, uma saída posterior e pelo menos um hóspede.');
+        window.lotusDialog.alert('Informe uma entrada, uma saída posterior e pelo menos um hóspede.');
         return;
     }
     location.href = 'reservas.html?' + new URLSearchParams({start, end, guests});

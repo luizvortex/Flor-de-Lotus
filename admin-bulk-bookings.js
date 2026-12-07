@@ -57,7 +57,7 @@
   const applicable=eligible(action),ids=applicable.map(b=>Number(b.id));
   if(!ids.length||ids.length>100)return;
   const question=action==='delete'?`Excluir definitivamente ${ids.length} reserva(s) cancelada(s)? Elas sairão do histórico e da área do hóspede. Esta ação não pode ser desfeita.`:action==='cancel'?`Cancelar ${ids.length} reserva(s) selecionada(s) e liberar as datas?${applicable.some(b=>b.romance_id)?' As decorações vinculadas também serão canceladas.':''} O histórico será mantido.`:`Confirmar ${ids.length} reserva(s) selecionada(s) com quarto definido?`;
-  if(!window.confirm(question))return;
+  if(!await window.lotusDialog.confirm(question,{title:action==='delete'?'Excluir reservas?':action==='cancel'?'Cancelar reservas?':'Confirmar reservas?',confirmLabel:action==='delete'?'Sim, excluir':action==='cancel'?'Sim, cancelar':'Sim, confirmar',danger:action!=='confirm'}))return;
   busy=true;activeAction=action;sync();let completed=false;
   try{
    const response=await fetch('/api/bookings/bulk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,ids}),signal:AbortSignal.timeout(20000)});

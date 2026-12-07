@@ -36,21 +36,21 @@ with ns['sync_playwright']() as p:
  page.locator('.booking-bulk [data-booking-select-all]').check()
  assert '5 reservas selecionadas' in page.locator('[data-bulk-count]').inner_text()
  assert '(2)' in confirm.inner_text() and '(2)' in delete.inner_text()
- page.once('dialog',lambda dialog:dialog.dismiss());delete.click();assert calls==[]
- page.once('dialog',lambda dialog:dialog.accept());confirm.click()
+ delete.click();page.locator('#lotus-dialog [data-dialog-cancel]').last.click();assert calls==[]
+ confirm.click();page.locator('#lotus-dialog [data-dialog-confirm]').last.click()
  page.wait_for_function("document.querySelector('#message').textContent.includes('2 reserva(s) confirmada(s)')")
  assert calls[-1]=={'action':'confirm','ids':[101,102]}
  assert bookings[-1]['status']=='pendente' and bookings[-1]['room_assigned']==False
  assert confirm.is_disabled()
  # Pending reservations can be cancelled in bulk even before room assignment.
- page.once('dialog',lambda dialog:dialog.dismiss());cancel.click();assert bookings[-1]['status']=='pendente'
- page.once('dialog',lambda dialog:dialog.accept());cancel.click()
+ cancel.click();page.locator('#lotus-dialog [data-dialog-cancel]').last.click();assert bookings[-1]['status']=='pendente'
+ cancel.click();page.locator('#lotus-dialog [data-dialog-confirm]').last.click()
  page.wait_for_function("document.querySelector('#message').textContent.includes('1 reserva(s) cancelada(s)')")
  assert calls[-1]=={'action':'cancel','ids':[105]}
  assert len(bookings)==5 and bookings[-1]['status']=='cancelada'
  # Deletion only submits cancelled reservations, even with active ones selected.
  page.screenshot(path=str(ns['ROOT']/'work/bulk-bookings-desktop.png'))
- page.once('dialog',lambda dialog:dialog.accept());delete.click()
+ delete.click();page.locator('#lotus-dialog [data-dialog-confirm]').last.click()
  page.wait_for_function("document.querySelector('#message').textContent.includes('2 reserva(s) excluída(s)')")
  assert calls[-1]=={'action':'delete','ids':[103,104]}
  assert page.locator('[data-booking-select]').count()==3
@@ -60,7 +60,7 @@ with ns['sync_playwright']() as p:
  # A stale-selection conflict preserves selection and reports the backend failure.
  bookings[0]['status']='pendente';page.evaluate("document.dispatchEvent(new Event('lotus:admin-refresh'))");page.wait_for_timeout(200)
  page.locator('[data-booking-select][value="101"]').check();reject=True
- page.once('dialog',lambda dialog:dialog.accept());confirm.click()
+ confirm.click();page.locator('#lotus-dialog [data-dialog-confirm]').last.click()
  page.wait_for_function("document.querySelector('#message').textContent.includes('A reserva mudou')")
  assert page.locator('[data-booking-select][value="101"]').is_checked()
  assert bookings[0]['status']=='pendente'
@@ -78,7 +78,7 @@ with ns['sync_playwright']() as p:
  assert page.locator('[data-booking-select]:checked').count()==0 and '0 reservas selecionadas' in page.locator('[data-bulk-count]').inner_text()
  assert 'Seleção limpa.' in page.locator('#message').inner_text()
  assert confirm.is_disabled() and cancel.is_disabled() and page.locator('[data-booking-clear]').is_disabled()
- page.locator('.booking-bulk [data-booking-select-all]').check();page.once('dialog',lambda dialog:dialog.accept());cancel.click()
+ page.locator('.booking-bulk [data-booking-select-all]').check();cancel.click();page.locator('#lotus-dialog [data-dialog-confirm]').last.click()
  page.wait_for_function("document.querySelector('#message').textContent.includes('6 reserva(s) cancelada(s)')")
  assert calls[-1]=={'action':'cancel','ids':list(range(201,207))}
  assert len(bookings)==6 and all(b['status']=='cancelada' for b in bookings)

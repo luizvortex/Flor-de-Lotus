@@ -14,7 +14,7 @@
   if(button.hasAttribute('data-excursion-refresh')){render(host);return;}
   const action=button.dataset.excursionAction,id=button.dataset.excursionId;
   if(action==='manifest'){try{await window.excursionRoster.print('/api/admin-excursions/'+id+'/manifest');}catch(error){window.notify(error.message,true);}return;}
-  if(!confirm(action==='confirm'?'Confirmar todas as reservas ativas deste grupo?':'Cancelar todas as reservas ativas deste grupo e liberar as datas?'))return;
+  if(!await window.lotusDialog.confirm(action==='confirm'?'Confirmar todas as reservas ativas deste grupo?':'Cancelar todas as reservas ativas deste grupo e liberar as datas?',{title:action==='confirm'?'Confirmar grupo?':'Cancelar grupo?',confirmLabel:action==='confirm'?'Sim, confirmar grupo':'Sim, cancelar grupo',danger:action!=='confirm'}))return;
   busy=true;button.disabled=true;
   try{await api('admin-excursions/'+id+'/'+action,{});busy=false;document.dispatchEvent(new Event('lotus:admin-refresh'));window.notify(action==='confirm'?'Grupo confirmado. A lista de check-in está disponível.':'Grupo cancelado. As datas foram liberadas.');}
   catch(error){window.notify(error.message,true);}finally{busy=false;button.disabled=false;}

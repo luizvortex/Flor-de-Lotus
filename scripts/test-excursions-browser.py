@@ -106,7 +106,7 @@ with ns['sync_playwright']() as p:
   total+=count
  assert total==60
  assert page.locator('.group-room.is-selected').count()==19
- for card in page.locator('.group-room.is-selected').all():assert card.bounding_box()['height']<300
+ assert all(h<300 for h in page.locator('.group-room.is-selected').evaluate_all('(cards)=>cards.map(c=>c.getBoundingClientRect().height)'))
  page.locator('#group-step-rooms').screenshot(path=str(ns['ROOT']/'work/groups-compact.png'))
  # A five-year-old still occupies one of the 60 places, while the quote excludes that child.
  page.locator('[data-room-edit="1"]').click()
@@ -128,7 +128,7 @@ with ns['sync_playwright']() as p:
  assert page.locator('#group-mine img').count()==0,'Names must be escaped'
  assert page.evaluate("localStorage.length")==0,'Participant names must not be persisted in browser storage'
  # Confirmation makes the private printable list available.
- page.goto('http://qa.test/admin');page.locator('[data-tab="excursions"]').click();page.locator('[data-excursion-action="confirm"]').wait_for();page.once('dialog',lambda d:d.accept());page.locator('[data-excursion-action="confirm"]').click();page.locator('[data-excursion-action="manifest"]').wait_for()
+ page.goto('http://qa.test/admin');page.locator('[data-tab="excursions"]').click();page.locator('[data-excursion-action="confirm"]').wait_for();page.locator('[data-excursion-action="confirm"]').click();page.locator('#lotus-dialog [data-dialog-confirm]').click();page.locator('[data-excursion-action="manifest"]').wait_for()
  with page.expect_popup() as event:page.locator('[data-excursion-action="manifest"]').click()
  popup=event.value;popup.locator('#print-list').wait_for();assert 'Person 15' in popup.locator('body').inner_text();assert popup.locator('img').count()==0;popup.close()
  page.locator('[data-tab="reports"]').click();page.locator('[data-report-receipt]').wait_for();assert 'R$ 100,00' in page.locator('.stats').inner_text().replace('\u00a0',' ');assert 'R$ 200,00' in page.locator('.stats').inner_text().replace('\u00a0',' ')

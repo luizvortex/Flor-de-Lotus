@@ -133,7 +133,7 @@ with sync_playwright() as p:
  details=admin.request.get(base+'/api/romance/admin_orders').json()['orders'][0];assert details['decoration_total']==5000 and details['total']==45000 and details['operational']=='em_preparacao' and details['financial']=='aguardando'
  assert admin.request.post(base+'/api/romance/admin_remove_photos',data={'id':order['id']}).status==409
  owner.locator('[data-ra-view="orders"]').click();owner.locator('[data-ra-detail]').click();owner.locator('[data-ra-status] select').select_option('concluido');owner.locator('[data-ra-status] [type="submit"]').click();expect(owner.locator('[data-ra-message]')).to_contain_text('Alteração salva',timeout=15000)
- owner.locator('[data-ra-detail]').click();owner.once('dialog',lambda dialog:dialog.accept());owner.locator('[data-ra-purge]').click();expect(owner.locator('[data-ra-message]')).to_contain_text('Fotografias pessoais excluídas',timeout=15000)
+ owner.locator('[data-ra-detail]').click();owner.locator('[data-ra-purge]').click();owner.locator('#lotus-dialog [data-dialog-confirm]').click();expect(owner.locator('[data-ra-message]')).to_contain_text('Fotografias pessoais excluídas',timeout=15000)
  assert admin.request.get(base+'/api/romance/admin_file?id='+file_id).status==404
  assert admin.request.get(base+'/api/romance/admin_file?id='+file_id+'&download=1').status==404
  retained=admin.request.get(base+'/api/romance/admin_orders').json()['orders'][0];assert retained['photos']==[] and retained['total']==45000 and retained['items']==details['items']
