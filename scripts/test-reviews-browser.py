@@ -13,7 +13,9 @@ with sync_playwright() as p:
  page.locator('#rv-more').click();assert page.locator('[data-review-source]:visible').count()==17
  assert not page.locator('#rv-more').is_visible()
  assert page.locator('#rv-search').count()==0
- assert 'Data de atualização não informada' in page.locator('#rv-platforms').inner_text()
+ for removed in ['Data de atualização não informada','Resumo cadastrado pela pousada. As notas não são atualizadas automaticamente; cada plataforma utiliza sua própria escala.','Conheça as notas registradas pela pousada e confira cada plataforma para ver as informações mais recentes.']:
+  assert removed not in page.locator('body').inner_text()
+ assert page.locator('.rv-platform-date').count()==0
  assert page.locator('.rv-platform-count').count()==0
  long=page.locator('[data-review-source]:visible .rv-long-review').first
  if long.count():
