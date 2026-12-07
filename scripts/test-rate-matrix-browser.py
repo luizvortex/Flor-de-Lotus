@@ -13,7 +13,9 @@ def route(r):
   if r.request.method!='GET':
    data=r.request.post_data_json;calls.append(data)
    if fail:return r.fulfill(status=409,json={'error':'Já existe um preço nesse período. Revise as datas.'})
-   for entry in data['entries']:
+   if 'active' in data and 'entries' not in data:
+    old=next(x for x in rates if x['id']==data['id']);old.update(active=data['active'],revision=old['revision']+1)
+   for entry in data.get('entries',[]):
     old=next((x for x in rates if x['id']==entry.get('id')),None)
     if r.request.method=='DELETE':rates.remove(old)
     elif old:old.update(entry,revision=old['revision']+1)
@@ -49,6 +51,17 @@ with ns['sync_playwright']() as p:
  assert len(calls[-1]['entries'])==4 and all(x['end']=='2096-01-06' for x in calls[-1]['entries'])
  season=page.locator('.rate-season');expect(season.locator('h3')).to_have_text('28/12/2095 a 05/01/2096')
  assert '650,00' in season.inner_text() and '950,00' in season.inner_text() and 'Usa a diária padrão' in season.inner_text()
+ # Each seasonal price toggles independently and survives editing.
+ target=next(x for x in rates if x.get('start') and x['floor']=='terreo' and x['guests']==4)
+ switch=page.locator(f'[data-toggle-rate="{target["id"]}"]')
+ expect(switch).to_have_attribute('aria-checked','true');switch.click()
+ expect(page.locator(f'[data-toggle-rate="{target["id"]}"]')).to_have_attribute('aria-checked','false')
+ assert 'Aplicando diária padrão: R$ 400,00' in season.locator('[data-rate-cell="terreo:4"]').inner_text().replace('\xa0',' ')
+ assert target['amount']==65000 and next(x for x in rates if x.get('start') and x['floor']=='superior' and x['guests']==4).get('active',True)
+ fail=True;page.locator(f'[data-toggle-rate="{target["id"]}"]').click();page.locator('#lotus-dialog [data-dialog-confirm]').click()
+ assert target['active']==False
+ fail=False;page.locator(f'[data-toggle-rate="{target["id"]}"]').click()
+ expect(page.locator(f'[data-toggle-rate="{target["id"]}"]')).to_have_attribute('aria-checked','true')
  page.locator('[data-edit-period="0"]').click();assert dialog.locator('[name="last"]').input_value()=='2096-01-05'
  expect(dialog.locator('[name="last"]')).to_have_attribute('min','2095-12-28')
  assert dialog.locator('[data-rate-input="superior:5"]').input_value()=='950'
