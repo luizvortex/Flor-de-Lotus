@@ -42,3 +42,14 @@ html[lang="he"] .home-hero-copy h1{font-family:'Playfair Display',Georgia,serif}
 
 /* The compact home header keeps the selected flag and dropdown arrow. */
 .home-header.is-compact .home-language [data-language-label] > span { display: none; }
+
+/* Keep language selection directly accessible without opening the mobile menu. */
+.mobile-header-language { display: none; }
+@media(max-width:767px) {
+ .home-header-top { position: relative; }
+ .home-menu-toggle > span:last-child { display: none; }
+ .mobile-header-language { display: block; position: absolute; left: 30px; top: 50%; transform: translateY(-50%); }
+ .mobile-header-language summary { box-sizing: border-box; width: 44px; min-width: 44px; min-height: 44px; padding: 0 5px; justify-content: center; }
+ .mobile-header-language [data-language-label] > span { display: none; }
+ .mobile-header-language .language-options { left: 0; right: auto; }
+}

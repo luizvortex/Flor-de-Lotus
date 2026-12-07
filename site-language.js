@@ -63,6 +63,8 @@
   const homeNav = document.querySelector('.home-quick-nav');
   if (homeNav) {
     createSelector(homeNav, 'home-language');
+    const mobileHeader = document.querySelector('.home-header-top');
+    if (mobileHeader) createSelector(mobileHeader, 'mobile-header-language');
     const mobileParent = document.querySelector('.home-menu-main');
     if (mobileParent) {
       const mobile = createSelector(mobileParent, 'mobile-language');

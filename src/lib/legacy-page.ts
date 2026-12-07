@@ -25,7 +25,7 @@ export async function legacyPage(name: string, preview?:SiteContent): Promise<Re
   const publicContent=contentPromise?await contentPromise:undefined;
   if(publicContent)html=renderSiteContent(html,publicContent,name);
   if (!['admin','minha-conta'].includes(name) && !html.includes('src="/site-language.js')) {
-    html = html.replace('</head>', '<link rel="stylesheet" href="/site-language.css"><script src="/site-language.js?v=16" defer></script></head>');
+    html = html.replace('</head>', '<link rel="stylesheet" href="/site-language.css?v=17"><script src="/site-language.js?v=17" defer></script></head>');
   }
   if(!['admin','index'].includes(name))html=html.replace('</head>', '<link rel="stylesheet" href="/public-header.css"></head>');
   if(publicContent&&!['admin','minha-conta'].includes(name))html=applyPublicShell(html,publicContent);
