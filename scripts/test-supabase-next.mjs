@@ -48,6 +48,7 @@ const mock = createServer(async (req, res) => {
     if (token !== 'access-admin' || revoked) return json(401,{code:'PT401'});
     return json(200,{ok:true});
   }
+  if(req.url === '/rest/v1/rpc/lotus_package_management_api'){if(token!=='access-admin'||revoked)return json(401,{code:'PT401'});return json(200,{ok:true});}
   if (req.url === '/rest/v1/rpc/lotus_rate_api') {
     if (data.p_operation === 'catalog') return json(200,{rooms:[],packages:[]});
     if (data.p_operation === 'availability') {
@@ -166,6 +167,13 @@ try {
     assert.equal(received.filter(x=>x.path==='/rest/v1/rpc/lotus_bulk_booking_api').length,beforeBulk);
   }
   r=await request('bookings/bulk',{action:'delete',ids:[1]},{headers:{Cookie:cookies,Origin:'https://malicious.invalid'}});assert.equal(r.status,403);
+  r=await request('packages/12/status',{id:999,active:0,expected_active:1});assert.equal(r.status,401);
+  r=await request('packages/12/status',{id:999,active:0,expected_active:1},{headers:{Cookie:cookies}});assert.equal(r.status,200);
+  assert.deepEqual(received.findLast(x=>x.path==='/rest/v1/rpc/lotus_package_management_api').data,{p_operation:'active',p_data:{id:12,active:0,expected_active:1}});
+  r=await request('packages/12',{id:999,expected_active:0},{method:'DELETE',headers:{Cookie:cookies}});assert.equal(r.status,200);
+  assert.equal(received.findLast(x=>x.path==='/rest/v1/rpc/lotus_package_management_api').data.p_operation,'delete');
+  assert.equal(received.findLast(x=>x.path==='/rest/v1/rpc/lotus_package_management_api').data.p_data.id,12);
+  r=await request('packages/12',{expected_active:0},{method:'DELETE',headers:{Cookie:cookies,Origin:'https://malicious.invalid'}});assert.equal(r.status,403);
   r = await request('rates',undefined,{headers:{Cookie:cookies}});assert.equal(r.status,200);
   r = await request('rates',{floor:'superior',guests:3,amount:25000,example:false},{headers:{Cookie:cookies}});assert.equal(r.status,200);
   assert.equal(received.findLast(x=>x.path==='/rest/v1/rpc/lotus_rate_api').data.p_data.amount,25000);

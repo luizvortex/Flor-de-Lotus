@@ -308,6 +308,13 @@ export async function supabaseApi(request: NextRequest): Promise<Response> {
       if (!token) throw new ApiError(401, 'Entre no painel para vincular uma conta.');
       return finish(await call('/rest/v1/rpc/lotus_guest_booking_api', 'POST', { p_operation: 'link', p_data: { booking_id: Number(guestLink[1]), email: requiredText(data, 'email', 254) } }, token));
     }
+    const packageAction = /^packages\/([1-9][0-9]*)(\/status)?$/.exec(path);
+    if(packageAction && ((method==='POST'&&packageAction[2])||(method==='DELETE'&&!packageAction[2]))){
+      if(!token)throw new ApiError(401,'Entre no painel para gerenciar pacotes.');
+      return finish(await call('/rest/v1/rpc/lotus_package_management_api','POST',{
+        p_operation:method==='DELETE'?'delete':'active',p_data:{...data,id:Number(packageAction[1])}
+      },token));
+    }
     const match = /^(rooms|packages|bookings)(?:\/([1-9][0-9]*))?$/.exec(path);
     if (match && ((method === 'POST' && !match[2]) || (method === 'PUT' && match[2]))) {
       // Never accept a client-supplied record id on creation.
