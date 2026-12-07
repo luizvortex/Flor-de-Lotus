@@ -9,6 +9,8 @@ def booking(id,status,name,room_id,start='2027-01-10',assigned=True):
  return dict(id=id,status=status,guest=f'Guest {id}',phone='00000000000',guests=2,room_name=name,room_id=room_id,room_floor='terreo',room_assigned=assigned,total=20000,start=start,end=start[:-2]+str(int(start[-2:])+1).zfill(2))
 bookings=[booking(201,'pendente','A definir',1,'2027-01-01',False),booking(202,'pendente','3',3,'2027-01-03'),booking(401,'confirmada','10',10),booking(402,'confirmada','2',2),booking(403,'confirmada','Quarto 1',1),booking(404,'confirmada','18',18),booking(405,'confirmada','02',2,'2027-02-01'),booking(301,'cancelada','4',4),booking(501,'bloqueio','7',7,'2027-01-05')]
 bookings[0].update(guest='Hóspede sintético com nome completo para conferir a reserva',romance_id='00000000-0000-4000-8000-000000000099',romance_stay_total=15000,romance_decoration_total=5000,romance_operational='aguardando_confirmacao',party_adults=1,children_ages=[5],paying_guests=1,total_guests=2,requested_category='duplo')
+bookings[0]['created']='2026-12-07T18:00:00Z'
+bookings[1]['created']='2026-12-01T18:00:00Z'
 ns['rooms']=rooms;ns['state'].update(rooms=rooms,bookings=bookings)
 original=ns['route']
 read_alert=False
@@ -36,7 +38,12 @@ def route(r):
 with ns['sync_playwright']() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  page=browser.new_page(viewport={'width':1440,'height':1100});page.route('**/*',route);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto('http://qa.test/admin');page.locator('[data-tab="bookings"]').click()
+ page.goto('http://qa.test/admin')
+ overview=page.locator('.panel').filter(has=page.get_by_role('heading',name='Reservas para acompanhar',exact=True))
+ overview.locator('[data-booking-details]').first.wait_for()
+ ids=overview.locator('[data-booking-details]').evaluate_all('(items)=>items.map(item=>Number(item.dataset.bookingDetails))')
+ assert ids==[201,202,501,405,404,403,402,401],ids
+ page.locator('[data-tab="bookings"]').click()
  panels=page.locator('[data-booking-status]')
  assert panels.evaluate_all('(els)=>els.map(el=>el.dataset.bookingStatus)')==['pendente','confirmada','cancelada']
  def group(status):return page.locator('[data-booking-status="'+status+'"]')
