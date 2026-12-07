@@ -110,14 +110,23 @@ with ns['sync_playwright']() as p:
  assert row_ids('confirmada')==[403,402,405,202,404,401]
  assert group('confirmada').locator('[data-booking-select][value="202"]').is_checked()
  assert details.locator('.badge').inner_text()=='confirmada'
- page.once('dialog',lambda dialog:dialog.dismiss());details.locator('[data-cancel="202"]').click();assert bookings[1]['status']=='confirmada'
- page.once('dialog',lambda dialog:dialog.accept());details.locator('[data-cancel="202"]').click()
+ for width in [1440,375]:
+  page.set_viewport_size({'width':width,'height':900})
+  details.locator('[data-cancel="202"]').click();popup=page.locator('#booking-cancel-dialog');expect_box=popup.bounding_box()
+  assert abs(expect_box['x']+expect_box['width']/2-width/2)<2
+  assert abs(expect_box['y']+expect_box['height']/2-450)<2
+  assert 'Reserva #202' in popup.inner_text()
+  assert bookings[1]['status']=='confirmada'
+  page.keyboard.press('Escape');page.wait_for_function("!document.querySelector('#booking-cancel-dialog')")
+ page.set_viewport_size({'width':1440,'height':1100})
+ details.locator('[data-cancel="202"]').click();page.locator('#booking-cancel-dialog [data-keep-booking]').last.click();assert bookings[1]['status']=='confirmada'
+ details.locator('[data-cancel="202"]').click();page.locator('#booking-cancel-dialog [data-confirm-cancellation]').click()
  page.wait_for_function("document.querySelector('[data-booking-status=cancelada] [data-booking-row=\"202\"]')!==null")
  assert 202 not in row_ids('confirmada') and 202 in row_ids('cancelada')
  details.locator('[data-booking-close]').click()
  # Stock blocks remain separately labelled and cancellable, without being listed as confirmed reservations.
  assert 501 not in row_ids('confirmada')
- page.locator('.booking-blocks summary').click();page.once('dialog',lambda dialog:dialog.accept());page.locator('[data-cancel="501"]').click()
+ page.locator('.booking-blocks summary').click();page.locator('[data-cancel="501"]').click();page.locator('#booking-cancel-dialog [data-confirm-cancellation]').click()
  page.wait_for_function("document.querySelector('[data-booking-status=cancelada] [data-booking-row=\"501\"]')!==null")
  assert page.locator('.booking-blocks').count()==0
  for width in [320,390,1024,1440]:

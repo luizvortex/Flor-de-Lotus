@@ -12,7 +12,7 @@ let state={rooms:[],packages:[],bookings:[]}, tab=location.hash==='#avaliacoes'?
 const labels={excursions:["Grupos e excursões","Todos juntos, tudo organizado.","Confira os hóspedes por quarto, confirme o grupo e gere a lista de check-in."],reports:["Relatórios e recebimentos","Acompanhe os resultados da pousada.","Filtre as reservas por entrada e os recebimentos pela data em que o dinheiro entrou."],rates:['Diárias e temporadas','Valores para cada estadia.','Defina preços por andar, hóspedes e período.'],setup:['Configuração e pendências','Seu site pronto para receber.','Complete informações e acompanhe as integrações externas.'],reviews:['Avaliações','A voz de quem já se hospedou.','Gerencie os relatos, os destaques e as notas de cada plataforma.'],experiences:['Praias e passeios','Edite as fotos das praias e passeios.','Escolha uma praia ou cachoeira para trocar as imagens, ou edite a capa do guia e os passeios.'],site:['Editar site','Seu site, do seu jeito.','Atualize fotos, vídeos, textos e seções sem editar código.'],policies:['Políticas da pousada','Informações para receber bem.','Atualize as regras exibidas na página de quartos.'],showcases:['Conteúdo dos quartos','Acomodações, do seu jeito.','Edite fotos, títulos, descrições e comodidades que aparecem no site.'],overview:['Visão geral','Um novo dia no paraíso.','Tudo o que você precisa para receber bem.'],rooms:['Quartos','Cada quarto, uma experiência.','Cada unidade tem disponibilidade independente. Defina andar, configuração, capacidade e diária; indique quais são os dois quartos aptos para família.'],calendar:['Calendário de reservas','Agenda de reservas.','Consulte o período, acompanhe os hóspedes e confira os andares de cada unidade.'],bookings:['Reservas','Seus próximos hóspedes.','Confirme solicitações, registre reservas e gerencie cancelamentos.'],packages:['Pacotes','Motivos para ficar mais.','Crie experiências para o Réveillon, Carnaval, Natal e outras datas.']};
 async function api(path,body,method='POST'){const r=await fetch('/api/'+path,{method:body?method:'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});const data=await r.json();if(!r.ok){if(r.status===401&&path!=='login'){showLogin();}throw Error(data.error||'Não foi possível concluir.');}return data;}
 function notify(text,error=false){$('#message').textContent=text;$('#message').className=error?'error':'success';}
-function showLogin(){document.querySelectorAll('#booking-details-dialog,#assignment-dialog').forEach(dialog=>{dialog.close();dialog.replaceChildren();});window.adminBookingBulk.clear();window.adminCalendar.clear();$('#app').hidden=true;$('#login').hidden=false;document.dispatchEvent(new CustomEvent('lotus:admin-session',{detail:{authenticated:false}}));}
+function showLogin(){document.querySelectorAll('#booking-cancel-dialog,#booking-details-dialog,#assignment-dialog').forEach(dialog=>{dialog.close();dialog.replaceChildren();});window.adminBookingBulk.clear();window.adminCalendar.clear();$('#app').hidden=true;$('#login').hidden=false;document.dispatchEvent(new CustomEvent('lotus:admin-session',{detail:{authenticated:false}}));}
 async function load(){state=await api('admin');$('#app').hidden=false;$('#login').hidden=true;render();document.dispatchEvent(new CustomEvent('lotus:admin-session',{detail:{authenticated:true}}));}
 const badge = status => `<span class="badge ${esc(status)}">${esc(status)}</span>`;
 function empty(text){return `<div class="empty">${text}</div>`;}
@@ -46,6 +46,18 @@ function openBookingDetails(id){
  dialog.innerHTML=`<div class="booking-detail-heading"><div class="panel-head"><h2 id="booking-details-title">Reserva #${id}</h2><button type="button" class="close" data-booking-close aria-label="Fechar detalhes da reserva">×</button></div><h3 class="booking-detail-guest">${esc(b.guest)}</h3></div><div class="booking-detail-scroll"><dl class="booking-detail-grid">${field('Situação',badge(b.status))}${field('Quarto',b.room_assigned===false?'A definir pela pousada':esc(b.room_name))}${field('Andar',esc(floors[b.room_floor]||'Não informado'))}${b.requested_category?field('Categoria solicitada',esc(bookingCategoryNames[b.requested_category]||b.requested_category)):''}${field('Entrada',dateLabel(b.start))}${field('Saída',dateLabel(b.end))}${Number.isFinite(nights)?field('Noites',nights):''}${field('Hóspedes',esc(b.total_guests??b.guests))}${b.party_adults!=null?field('Adultos',esc(b.party_adults))+field('Crianças',children.length)+field('Idades das crianças',children.length?children.map(age=>esc(age)+' ano(s)').join(', '):'Sem crianças'):''}${b.paying_guests!=null?field('Pagantes',esc(b.paying_guests)):''}${field('Telefone / WhatsApp',phone?`<a href="tel:${phone.startsWith('55')&&phone.length>=12?'+':''}${phone}">${esc(b.phone)}</a>`:'Não informado')}${b.created?field('Solicitação recebida',esc(new Date(b.created).toLocaleString('pt-BR',{timeZone:'America/Bahia'}))):''}${b.group_room_count>1?field('Quarto no grupo',`${b.group_room_index} de ${b.group_room_count}`):''}${b.excursion_id?field('Grupo / excursão',esc(b.excursion_id)):''}${b.package_id?field('Pacote',esc(state.packages.find(p=>p.id===b.package_id)?.name||'#'+b.package_id)):''}${b.romance_id?field('Hospedagem',money(b.romance_stay_total))+field('Decoração e adicionais',money(b.romance_decoration_total))+field('Preparação da decoração',esc(romanceStatus(b.romance_operational))):''}${field('Total da reserva',`<strong>${money(b.total)}</strong>`)}</dl></div>${b.status==='pendente'&&b.end<=today()?'<p class="hint">O período terminou, mas esta solicitação permaneceu pendente.</p>':''}<p class="booking-detail-error" role="alert"></p><div class="booking-detail-actions">${bookingActions(b,true)}</div>`;
  if(!dialog.open)dialog.showModal();
 }
+function confirmBookingCancellation(id){
+ const b=state.bookings.find(item=>item.id===id);
+ return new Promise(resolve=>{
+  const dialog=document.createElement('dialog');dialog.id='booking-cancel-dialog';dialog.className='booking-cancel-dialog';
+  dialog.setAttribute('aria-labelledby','booking-cancel-title');dialog.setAttribute('aria-describedby','booking-cancel-description');
+  dialog.innerHTML=`<div class="panel-head"><h2 id="booking-cancel-title">Cancelar ${b?.status==='bloqueio'?'bloqueio':'reserva'}?</h2><button type="button" class="close" data-keep-booking aria-label="Fechar confirmação">×</button></div><p class="booking-cancel-reference">Reserva #${id}${b?' · '+esc(b.guest):''}</p><p id="booking-cancel-description">Ao confirmar, as datas serão liberadas e o registro ficará no histórico como cancelado.</p><div class="booking-cancel-actions"><button type="button" class="btn secondary" data-keep-booking autofocus>Voltar</button><button type="button" class="btn danger" data-confirm-cancellation>Sim, cancelar ${b?.status==='bloqueio'?'bloqueio':'reserva'}</button></div>`;
+  let accepted=false;
+  dialog.addEventListener('click',event=>{if(event.target.closest('[data-confirm-cancellation]')){accepted=true;dialog.close();}else if(event.target.closest('[data-keep-booking]'))dialog.close();});
+  dialog.addEventListener('close',()=>{dialog.remove();resolve(accepted);},{once:true});
+  document.body.append(dialog);dialog.showModal();
+ });
+}
 let bookingBusy=false;
 async function bookingAction(button){
  if(bookingBusy||window.adminBookingBulk.busy)return;
@@ -53,15 +65,15 @@ async function bookingAction(button){
  if(button.dataset.assign){const details=$('#booking-details-dialog'),reopen=Boolean(details?.open);if(reopen)details.close();return openAssignment(Number(button.dataset.assign),reopen);}
  if(!button.dataset.confirm&&!button.dataset.cancel)return;
  const id=Number(button.dataset.confirm||button.dataset.cancel),status=button.dataset.confirm?'confirmada':'cancelada',details=$('#booking-details-dialog');
- if(status==='cancelada'&&!confirm('Cancelar esta reserva ou bloqueio e liberar as datas?'))return;
  bookingBusy=true;window.adminBookingBulk.sync?.();button.disabled=true;
  if(details?.open)details.querySelectorAll('button').forEach(item=>item.disabled=true);
  try{
+  if(status==='cancelada'&&!await confirmBookingCancellation(id))return;
   await api('bookings/'+id,{status},'PUT');await load();
   if(details?.open)openBookingDetails(id);
   notify('Reserva atualizada.');
  }catch(error){notify(error.message,true);if(details?.open)details.querySelector('[role="alert"]').textContent=error.message;}
- finally{bookingBusy=false;button.disabled=false;if(details?.open)details.querySelectorAll('button').forEach(item=>item.disabled=false);window.adminBookingBulk.sync?.();}
+ finally{bookingBusy=false;button.disabled=false;if(details?.open)details.querySelectorAll('button').forEach(item=>item.disabled=false);window.adminBookingBulk.sync?.();if(status==='cancelada'&&button.isConnected)button.focus();}
 }
 const bookingRoomOrder=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
 function compareBookingRooms(a,b){

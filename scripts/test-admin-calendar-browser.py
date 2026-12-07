@@ -137,8 +137,7 @@ with ns['sync_playwright']() as p:
  detail.locator('[data-confirm="12"]').click()
  expect(page.locator('[data-calendar-booking="12"]')).to_have_class(re.compile('.*confirmed.*'))
  expect(detail.locator('[data-confirm]')).to_have_count(0)
- page.once('dialog',lambda d:d.accept())
- detail.locator('[data-cancel="12"]').click()
+ detail.locator('[data-cancel="12"]').click();page.locator('#booking-cancel-dialog [data-confirm-cancellation]').click()
  expect(page.locator('[data-calendar-booking="12"]')).to_have_count(0)
  assert writes==[(12,'confirmada'),(12,'cancelada')]
  assert next(b for b in bookings if b['id']==3)['status']=='pendente'
