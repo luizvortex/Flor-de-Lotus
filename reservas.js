@@ -115,9 +115,18 @@
  },250);
 
  async function api(path,body,signal){
-  const timeout=AbortSignal.timeout(15000);
-  const response=await fetch('/api/'+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:signal?AbortSignal.any([signal,timeout]):timeout,cache:'no-store'}).catch(error=>{if(error.name==='TimeoutError')throw Error('A consulta demorou mais que o esperado. Tente novamente ou converse com a pousada pelo WhatsApp.');throw error;});
-  const data=await response.json();if(!response.ok){const error=new Error(data.error||'Não foi possível concluir a consulta.');error.status=response.status;throw error;}return data;
+  // AbortController works in mobile browsers that lack AbortSignal.timeout/any.
+  const controller=new AbortController();let timedOut=false;
+  const abort=()=>controller.abort();
+  if(signal){if(signal.aborted)abort();else signal.addEventListener('abort',abort,{once:true});}
+  const timer=setTimeout(()=>{timedOut=true;controller.abort();},15000);
+  try{
+   const response=await fetch('/api/'+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:controller.signal,cache:'no-store'});
+   const data=await response.json();if(!response.ok){const error=new Error(data.error||'Não foi possível concluir a consulta.');error.status=response.status;throw error;}return data;
+  }catch(error){
+   if(timedOut)throw Error('A consulta demorou mais que o esperado. Tente novamente ou converse com a pousada pelo WhatsApp.');
+   throw error;
+  }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
  }
  function message(text,error=false){$('#message').textContent=text;$('#message').className=error?'error':'';}
  function query(){return {start:$('#checkin').value,end:$('#checkout').value,guests:Number($('#guests').value),package_id:$('#package').value||'',floor:$('#floor').value||'',party:JSON.stringify(window.stayParty.get())};}
