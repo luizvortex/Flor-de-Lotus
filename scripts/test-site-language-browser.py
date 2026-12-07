@@ -150,9 +150,9 @@ with sync_playwright() as p:
   page.evaluate('window.scrollTo(0,0)')
   page.wait_for_function("!document.querySelector('.home-header').classList.contains('is-scrolled')")
   control=page.locator('.mobile-header-language summary')
-  page.locator('.home-header-top .home-booking').wait_for(state='visible')
+  assert not page.locator('.home-booking').is_visible()
   assert control.is_visible()
-  boxes=[page.locator(selector).bounding_box() for selector in ['.home-menu-toggle','.mobile-header-language summary','.home-brand','.home-booking']]
+  boxes=[page.locator(selector).bounding_box() for selector in ['.home-menu-toggle','.home-brand','.mobile-header-language summary']]
   assert all(boxes),(width,boxes)
   for left,right in zip(boxes,boxes[1:]):
    assert left['x']+left['width']<=right['x']+1,(width,boxes)
@@ -162,7 +162,13 @@ with sync_playwright() as p:
   page.locator('.mobile-header-language [data-language="es"]').click()
   page.wait_for_function("document.documentElement.lang==='es'")
   page.evaluate('window.scrollTo(0,600)')
-  assert control.is_visible()
+  page.wait_for_function("document.querySelector('.home-header').classList.contains('is-scrolled')")
+  assert not control.is_visible()
+  assert page.locator('.home-booking').is_visible()
+  assert not page.locator('.home-contact').is_visible()
+  assert page.locator('.home-booking').get_attribute('href')=='/reservas'
+  page.evaluate('window.scrollTo(0,0)')
+  control.wait_for(state='visible')
   control.click();page.locator('.mobile-header-language [data-language="en"]').click()
   page.wait_for_function("document.documentElement.lang==='en'")
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

@@ -179,13 +179,7 @@ body.home-menu-open { overflow: hidden; }
 
 .home-contact { display: none; }
 @media (max-width: 767px) {
- .home-header.is-scrolled .home-booking { display: none; }
- .home-header.is-scrolled .home-contact {
-  display: inline-flex; grid-column: 3; grid-row: 1; justify-self: end;
-  align-items: center; gap: 7px; min-height: 44px; padding: 10px 0;
-  font-size: 11px; white-space: nowrap;
- }
- .home-contact svg { flex-shrink: 0; }
+ .home-header.is-scrolled .home-booking { display: inline-flex; }
 }
 @media (max-width: 359px) {
  .home-page .home-header.is-scrolled .home-brand img { width: 102px; height: 43px; }
