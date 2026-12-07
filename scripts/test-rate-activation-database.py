@@ -20,7 +20,8 @@ try:
  command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],migration.read_text())
  command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],(root/'database/seasonal-rate-matrix.sql').read_text())
  command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],(root/'database/seasonal-rate-activation.sql').read_text())
- for name in ['database/test-seasonal-rate-activation.sql','database/test-seasonal-rate-matrix.sql','database/test-category-bookings.sql']:
+ command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],(root/'database/public-rate-dispatch-permissions.sql').read_text())
+ for name in ['database/test-public-rate-permissions.sql','database/test-seasonal-rate-activation.sql','database/test-seasonal-rate-matrix.sql','database/test-category-bookings.sql']:
   command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],'begin;\n'+(root/name).read_text()+'\nrollback;')
  print('PASS: rate activation, independent occupancy/floor controls, base fallback, quote boundaries, stale revisions, authorization and matrix regressions.')
 finally:

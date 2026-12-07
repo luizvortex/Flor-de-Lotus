@@ -352,3 +352,7 @@ Minha conta agora carrega o tradutor local e segue a preferência escolhida no s
 A viewport da galeria da home tem direction:ltr, pois os cálculos de translateX usam coordenadas LTR; o restante da página mantém RTL. Telefone e e-mail do rodapé usam bdi LTR para manter o número oficial +55 (73) 9972-8505 em ordem, sem alterar href ou dados cadastrais. CSS de contato aceita span/bdi.
 
 Testes isolados: `node scripts/test-site-editor.mjs --language-regressions-only` (experiência romântica, título editorial NFD, galeria, interface/atualização de conta em três idiomas, dados pessoais intocados, ícones publicados e carrossel/telefone RTL em desktop/mobile); `python scripts/test-site-language-browser.py` verifica a tradução geral/restauração de português e valores de formulários. Fixtures somente, nenhuma reserva real modificada.
+
+## Consulta pública de tarifas
+
+`public.lotus_rate_api` usa PL/pgSQL com `SECURITY INVOKER` e IF/ELSIF. Não trocar por SQL CASE: o PostgreSQL verifica EXECUTE das funções administrativas de todos os ramos, bloqueando anon no catálogo e na disponibilidade. A correção está em `database/public-rate-dispatch-permissions.sql` e na migração `20261207183922_public_rate_dispatch_permissions.sql`, aplicada em produção. Não ampliar grants nem usar SECURITY DEFINER no wrapper. `scripts/test-rate-activation-database.py` agora verifica os papéis reais anon/authenticated, além dos testes de administrador e temporadas.
