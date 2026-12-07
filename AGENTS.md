@@ -340,3 +340,15 @@ Removidos campo/label de busca de `avaliacoes.html`, listener e filtro textual e
 Verificação isolada: `node scripts/test-site-editor.mjs --reviews-only`, cobrindo ausência de busca, 17 avaliações/carregamento incremental, filtros/publicação/preservação de texto e mesma altura/espaçamento de rodapé em 1440/900/390/320px, inclusive comentário expandido.
 
 Na seção de notas de /avaliacoes, o usuário removeu o texto Conheça as notas registradas..., o aviso Resumo cadastrado pela pousada... e o fallback Data de atualização não informada. Não reintroduzir esses textos no HTML/renderizador. Mostrar data da plataforma somente quando houver data real cadastrada; preservar notas, escalas, links e campos administrativos legítimos.
+
+## Idiomas: experiência romântica, conta e layouts RTL
+
+O dicionário/asset de idioma usa versão 16. `site-language.js` normaliza NFC e caracteres invisíveis somente na busca das frases, preservando o texto original para restauração; carregar o dicionário local com no-store. Scripts públicos usam `/site-language.js?v=16`, e a detecção em `legacy-page.ts` aceita querystring para evitar scripts duplicados. Completar cópia romântica/avisos locais sem alterar o conteúdo publicado no CMS.
+
+Traduções EN dos quartos Superior usam Upper Floor (andar superior). Incluir os destaques publicados Para conservar bebidas e alimentos., Espaço para seus pertences. e Entretenimento para seu descanso. Não modificar rótulos/categorias ou fotos no banco para traduzir.
+
+Minha conta agora carrega o tradutor local e segue a preferência escolhida no site em EN/ES/HE. Traduzir somente a interface: preservar nomes, e-mails, telefone e mensagens pessoais (translate=no/bdi), nunca enviar dados a tradutor externo ou armazenar reservas em storage. Valores monetários permanecem em reais e inalterados. Mensagem vazia de decoração pode ser traduzida; instruções reais do hóspede não. Autenticação e cache privado das APIs permanecem intactos.
+
+A viewport da galeria da home tem direction:ltr, pois os cálculos de translateX usam coordenadas LTR; o restante da página mantém RTL. Telefone e e-mail do rodapé usam bdi LTR para manter o número oficial +55 (73) 9972-8505 em ordem, sem alterar href ou dados cadastrais. CSS de contato aceita span/bdi.
+
+Testes isolados: `node scripts/test-site-editor.mjs --language-regressions-only` (experiência romântica, título editorial NFD, galeria, interface/atualização de conta em três idiomas, dados pessoais intocados, ícones publicados e carrossel/telefone RTL em desktop/mobile); `python scripts/test-site-language-browser.py` verifica a tradução geral/restauração de português e valores de formulários. Fixtures somente, nenhuma reserva real modificada.

@@ -14,7 +14,7 @@ footer.lotus-footer{display:block;max-width:none;width:100%;margin:0;padding:0;b
 .lotus-footer-column-content>p{max-width:300px;font-size:13px;color:#dce2dc;margin:18px 0 0}
 .lotus-footer-contact{display:inline-flex;justify-content:center;align-items:center;gap:10px;margin:0 0 14px;max-width:100%;font-size:14px;overflow-wrap:anywhere}
 .lotus-footer-contact:last-child{margin-bottom:0}
-.lotus-footer-contact span{min-width:0}.lotus-footer svg{flex:none}
+.lotus-footer-contact :is(span,bdi){min-width:0}.lotus-footer svg{flex:none}
 .lotus-footer-social{display:flex;align-items:center;justify-content:center;gap:14px}
 .lotus-footer-social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d4bd9160;border-radius:50%}
 .lotus-footer-social a:hover{border-color:#d4bd91;background:#d4bd9114}

@@ -1787,7 +1787,7 @@
       "Habitación Estándar"
     ],
     "Quarto Superior": [
-      "Superior Room",
+      "Upper Floor Room",
       "חדר סופריור",
       "Habitación Superior"
     ],
@@ -3647,17 +3647,17 @@
       "Consultar por WhatsApp ↗"
     ],
     "Quarto Standard Superior": [
-      "Superior Standard Room",
+      "Upper Floor Room",
       "חדר סטנדרט בקומה העליונה",
       "Habitación Estándar Superior"
     ],
     "Quarto Triplo Superior": [
-      "Superior Triple Room",
+      "Upper Floor Triple Room",
       "חדר לשלושה בקומה העליונה",
       "Habitación Triple Superior"
     ],
     "Quarto Família Superior": [
-      "Superior Family Room",
+      "Upper Floor Family Room",
       "חדר משפחתי בקומה העליונה",
       "Habitación Familiar Superior"
     ],
@@ -4673,18 +4673,18 @@
     ],
     "Fotografias enviadas": [
       "Uploaded photographs",
-      "תמונות שהועלו",
+      "תמונות שנשלחו",
       "Fotografías enviadas"
     ],
     "Valores e preparação": [
       "Prices and preparation",
       "מחירים והכנה",
-      "Valores y preparación"
+      "Precios y preparación"
     ],
     "Esta lista registra suas escolhas, não indica que a preparação já foi concluída.": [
-      "This list records your choices; it does not mean preparation is complete.",
-      "רשימה זו מתעדת את הבחירות שלכם ואינה מציינת שההכנה הושלמה.",
-      "Esta lista registra tus elecciones; no indica que la preparación haya terminado."
+      "This list records your choices; it does not indicate that preparation is complete.",
+      "הרשימה מתעדת את הבחירות שלכם ואינה מעידה שההכנה הושלמה.",
+      "Esta lista registra tus elecciones; no indica que la preparación haya finalizado."
     ],
     "Nenhuma mensagem ou instrução adicional.": [
       "No additional message or instructions.",
@@ -4693,27 +4693,27 @@
     ],
     "Nenhuma fotografia enviada.": [
       "No photographs uploaded.",
-      "לא הועלו תמונות.",
+      "לא נשלחו תמונות.",
       "No se enviaron fotografías."
     ],
     "As fotos e instruções são acessíveis somente à sua conta e à equipe responsável pela preparação.": [
-      "Photographs and instructions are accessible only to your account and the team preparing your experience.",
-      "התמונות וההנחיות זמינות רק לחשבון שלכם ולצוות האחראי על ההכנה.",
-      "Las fotos e instrucciones solo son accesibles para tu cuenta y el equipo encargado de la preparación."
+      "Photos and instructions are accessible only to your account and the team responsible for preparation.",
+      "התמונות וההנחיות נגישות רק לחשבון שלכם ולצוות האחראי להכנה.",
+      "Las fotos e instrucciones solo son accesibles desde tu cuenta y por el equipo responsable de la preparación."
     ],
     "Status da decoração": [
       "Decoration status",
-      "מצב הקישוט",
+      "מצב העיצוב",
       "Estado de la decoración"
     ],
     "Não foi possível carregar esta fotografia.": [
-      "This photograph could not be loaded.",
+      "Unable to load this photograph.",
       "לא ניתן לטעון תמונה זו.",
       "No se pudo cargar esta fotografía."
     ],
     "Não encontramos a decoração vinculada a esta reserva.": [
-      "We could not find decoration linked to this booking.",
-      "לא נמצא קישוט המשויך להזמנה זו.",
+      "We could not find the decoration linked to this booking.",
+      "לא נמצא עיצוב המקושר להזמנה זו.",
       "No encontramos la decoración vinculada a esta reserva."
     ],
     "Envie as fotografias exigidas pelos itens personalizados selecionados para continuar.": [
@@ -5015,6 +5015,311 @@
       "Stays from",
       "שהייה החל מ־",
       "Estancias desde"
+    ],
+    "Crianças de até 5 anos não pagam, mas contam na lotação. Informe a idade na entrada.": [
+      "Children aged 5 and under stay free, but count towards room capacity. Enter their age at check-in.",
+      "ילדים עד גיל 5 אינם משלמים, אך נספרים בתפוסת החדר. ציינו את גילם במועד הכניסה.",
+      "Los niños de hasta 5 años no pagan, pero cuentan para la capacidad de la habitación. Indica su edad al llegar."
+    ],
+    "Ative o JavaScript para consultar disponibilidade e personalizar sua experiência.": [
+      "Enable JavaScript to check availability and personalize your experience.",
+      "הפעילו JavaScript כדי לבדוק זמינות ולהתאים את החוויה שלכם.",
+      "Activa JavaScript para consultar la disponibilidad y personalizar tu experiencia."
+    ],
+    "Para conservar bebidas e alimentos.": [
+      "Keep drinks and food chilled.",
+      "לשמירת משקאות ומזון בקירור.",
+      "Para conservar bebidas y alimentos."
+    ],
+    "Espaço para seus pertences.": [
+      "Space for your belongings.",
+      "מקום לחפצים שלכם.",
+      "Espacio para tus pertenencias."
+    ],
+    "Entretenimento para seu descanso.": [
+      "Entertainment while you relax.",
+      "בידור בזמן המנוחה.",
+      "Entretenimiento para tu descanso."
+    ],
+    "Minha conta | Pousada Flor de Lótus": [
+      "My account | Pousada Flor de Lótus",
+      "החשבון שלי | Pousada Flor de Lótus",
+      "Mi cuenta | Pousada Flor de Lótus"
+    ],
+    "Pular para minha conta": [
+      "Skip to my account",
+      "מעבר לחשבון שלי",
+      "Ir a mi cuenta"
+    ],
+    "SEUS DIAS NA FLOR DE LÓTUS": [
+      "YOUR DAYS AT FLOR DE LÓTUS",
+      "הימים שלכם בפלור דה לוטוס",
+      "TUS DÍAS EN FLOR DE LÓTUS"
+    ],
+    "Suas estadias, do planejamento às boas lembranças.": [
+      "Your stays, from planning to happy memories.",
+      "השהיות שלכם, מהתכנון ועד לזיכרונות הטובים.",
+      "Tus estancias, desde la planificación hasta los buenos recuerdos."
+    ],
+    "Consultando sua conta…": [
+      "Loading your account…",
+      "טוענים את החשבון שלכם…",
+      "Consultando tu cuenta…"
+    ],
+    "Seu próximo descanso começa aqui.": [
+      "Your next relaxing stay starts here.",
+      "החופשה הבאה שלכם מתחילה כאן.",
+      "Tu próximo descanso empieza aquí."
+    ],
+    "Entre com Google para acompanhar suas reservas, consultar seu histórico e receber os avisos da sua estadia.": [
+      "Sign in with Google to manage your bookings, view your history and receive updates about your stay.",
+      "היכנסו עם Google כדי לעקוב אחר ההזמנות, לצפות בהיסטוריה ולקבל הודעות על השהייה.",
+      "Inicia sesión con Google para seguir tus reservas, consultar tu historial y recibir avisos de tu estancia."
+    ],
+    "Continuar com Google": [
+      "Continue with Google",
+      "המשך עם Google",
+      "Continuar con Google"
+    ],
+    "Planejar outra estadia": [
+      "Plan another stay",
+      "לתכנן שהייה נוספת",
+      "Planear otra estancia"
+    ],
+    "Sair da conta": [
+      "Sign out",
+      "יציאה מהחשבון",
+      "Cerrar sesión"
+    ],
+    "Carregando suas reservas…": [
+      "Loading your bookings…",
+      "טוענים את ההזמנות שלכם…",
+      "Cargando tus reservas…"
+    ],
+    "Próximas estadias": [
+      "Upcoming stays",
+      "השהיות הבאות",
+      "Próximas estancias"
+    ],
+    "Histórico de reservas": [
+      "Booking history",
+      "היסטוריית הזמנות",
+      "Historial de reservas"
+    ],
+    "Estadia concluída": [
+      "Stay completed",
+      "השהייה הסתיימה",
+      "Estancia finalizada"
+    ],
+    "Hóspede": [
+      "Guest",
+      "אורח",
+      "Huésped"
+    ],
+    "Estadia": [
+      "Stay",
+      "שהייה",
+      "Estancia"
+    ],
+    "Total da reserva": [
+      "Booking total",
+      "סך ההזמנה",
+      "Total de la reserva"
+    ],
+    "Tarifa": [
+      "Rate",
+      "תעריף",
+      "Tarifa"
+    ],
+    "Ver decoração personalizada": [
+      "View personalized decoration",
+      "צפייה בעיצוב האישי",
+      "Ver decoración personalizada"
+    ],
+    "Falar com a pousada sobre esta reserva": [
+      "Contact the pousada about this booking",
+      "יצירת קשר עם הפוסאדה בנוגע להזמנה זו",
+      "Hablar con la posada sobre esta reserva"
+    ],
+    "Aguarde a confirmação da equipe da pousada. Sua solicitação já bloqueia essas datas.": [
+      "Please wait for confirmation from the pousada team. These dates are already held for your request.",
+      "המתינו לאישור מצוות הפוסאדה. התאריכים כבר שמורים לבקשה שלכם.",
+      "Espera la confirmación del equipo de la posada. Tu solicitud ya bloquea estas fechas."
+    ],
+    "Você ainda não tem uma reserva futura vinculada a esta conta.": [
+      "You do not have an upcoming booking linked to this account yet.",
+      "עדיין אין הזמנה עתידית המשויכת לחשבון זה.",
+      "Todavía no tienes una reserva futura vinculada a esta cuenta."
+    ],
+    "Nenhuma estadia anterior ou reserva cancelada nesta conta.": [
+      "No past stays or cancelled bookings on this account.",
+      "אין שהיות קודמות או הזמנות שבוטלו בחשבון זה.",
+      "No hay estancias anteriores ni reservas canceladas en esta cuenta."
+    ],
+    "As reservas feitas pelo site aparecem automaticamente na conta Google usada na solicitação.": [
+      "Bookings made on the website appear automatically in the Google account used for the request.",
+      "הזמנות שבוצעו באתר מופיעות אוטומטית בחשבון Google ששימש להגשת הבקשה.",
+      "Las reservas realizadas en el sitio aparecen automáticamente en la cuenta de Google utilizada para la solicitud."
+    ],
+    "Lembretes na conta: 10 dias e 24 horas antes do check-in, para reservas confirmadas.": [
+      "Account reminders: 10 days and 24 hours before check-in for confirmed bookings.",
+      "תזכורות בחשבון: 10 ימים ו־24 שעות לפני הכניסה, להזמנות מאושרות.",
+      "Recordatorios en la cuenta: 10 días y 24 horas antes de la entrada, para reservas confirmadas."
+    ],
+    "A partir das": [
+      "From",
+      "החל מ־",
+      "A partir de las"
+    ],
+    "Até as": [
+      "Until",
+      "עד",
+      "Hasta las"
+    ],
+    "horário da Bahia": [
+      "Bahia time",
+      "שעון באהיה",
+      "hora de Bahía"
+    ],
+    "Hospedagem:": [
+      "Accommodation:",
+      "לינה:",
+      "Alojamiento:"
+    ],
+    "Decoração personalizada:": [
+      "Personalized decoration:",
+      "עיצוב אישי:",
+      "Decoración personalizada:"
+    ],
+    "idades:": [
+      "ages:",
+      "גילים:",
+      "edades:"
+    ],
+    "da sua solicitação": [
+      "in your request",
+      "בבקשה שלכם",
+      "de tu solicitud"
+    ],
+    "Seu check-in está próximo": [
+      "Your check-in is approaching",
+      "מועד הכניסה שלכם מתקרב",
+      "Tu entrada se acerca"
+    ],
+    "Prepare-se para sua viagem": [
+      "Get ready for your trip",
+      "התכוננו לנסיעה שלכם",
+      "Prepárate para tu viaje"
+    ],
+    "Marcar como lido": [
+      "Mark as read",
+      "סימון כנקרא",
+      "Marcar como leído"
+    ],
+    "Lido": [
+      "Read",
+      "נקרא",
+      "Leído"
+    ],
+    "Lembretes da estadia": [
+      "Stay reminders",
+      "תזכורות לשהייה",
+      "Recordatorios de la estancia"
+    ],
+    "Suas reservas e avisos": [
+      "Your bookings and notifications",
+      "ההזמנות וההודעות שלכם",
+      "Tus reservas y avisos"
+    ],
+    "Seu perfil": [
+      "Your profile",
+      "הפרופיל שלכם",
+      "Tu perfil"
+    ],
+    "Check-in em": [
+      "Check-in on",
+      "כניסה בתאריך",
+      "Entrada el"
+    ],
+    "Reserva": [
+      "Booking",
+      "הזמנה",
+      "Reserva"
+    ],
+    "Avisos": [
+      "Notifications",
+      "הודעות",
+      "Avisos"
+    ],
+    "Aguardando confirmação": [
+      "Awaiting confirmation",
+      "ממתין לאישור",
+      "Pendiente de confirmación"
+    ],
+    "A definir pela pousada": [
+      "To be assigned by the pousada",
+      "ייקבע על ידי הפוסאדה",
+      "Por asignar por la posada"
+    ],
+    "Decoração personalizada": [
+      "Personalized decoration",
+      "עיצוב אישי",
+      "Decoración personalizada"
+    ],
+    "· Decoração personalizada:": [
+      "· Personalized decoration:",
+      "· עיצוב אישי:",
+      "· Decoración personalizada:"
+    ],
+    "Fotografia": [
+      "Photograph",
+      "תמונה",
+      "Fotografía"
+    ],
+    "Não foi possível consultar sua conta. Tente novamente.": [
+      "Unable to load your account. Please try again.",
+      "לא ניתן לטעון את החשבון. נסו שוב.",
+      "No se pudo consultar tu cuenta. Inténtalo de nuevo."
+    ],
+    "Não foi possível carregar suas reservas.": [
+      "Unable to load your bookings.",
+      "לא ניתן לטעון את ההזמנות שלכם.",
+      "No se pudieron cargar tus reservas."
+    ],
+    "Não foi possível carregar os detalhes da decoração.": [
+      "Unable to load the decoration details.",
+      "לא ניתן לטעון את פרטי העיצוב.",
+      "No se pudieron cargar los detalles de la decoración."
+    ],
+    "Não foi possível atualizar o aviso.": [
+      "Unable to update the notification.",
+      "לא ניתן לעדכן את ההודעה.",
+      "No se pudo actualizar el aviso."
+    ],
+    "Não foi possível sair. Tente novamente.": [
+      "Unable to sign out. Please try again.",
+      "לא ניתן לצאת מהחשבון. נסו שוב.",
+      "No se pudo cerrar la sesión. Inténtalo de nuevo."
+    ],
+    "O login com Google estará disponível em breve.": [
+      "Google sign-in will be available soon.",
+      "התחברות עם Google תהיה זמינה בקרוב.",
+      "El acceso con Google estará disponible pronto."
+    ],
+    "Não foi possível conectar ao serviço de login. Tente novamente em instantes.": [
+      "Unable to connect to the sign-in service. Please try again shortly.",
+      "לא ניתן להתחבר לשירות הכניסה. נסו שוב בעוד רגע.",
+      "No se pudo conectar con el servicio de acceso. Inténtalo de nuevo en unos instantes."
+    ],
+    "O login não foi concluído. Tente novamente.": [
+      "Sign-in was not completed. Please try again.",
+      "ההתחברות לא הושלמה. נסו שוב.",
+      "El inicio de sesión no se completó. Inténtalo de nuevo."
+    ],
+    "O login com Google ainda não está disponível.": [
+      "Google sign-in is not available yet.",
+      "ההתחברות עם Google עדיין אינה זמינה.",
+      "El acceso con Google todavía no está disponible."
     ]
   }
 }

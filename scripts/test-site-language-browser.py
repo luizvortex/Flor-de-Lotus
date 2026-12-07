@@ -21,7 +21,7 @@ def route(request):
  templates={'/':'index.html','/quartos':'reservas.html','/grupos':'grupos.html','/itacare':'itacare.html','/pacotes':'pacotes.html','/avaliacoes':'avaliacoes.html'}
  if path in templates or path=='/pescadores':
   body=fishing_html if path=='/pescadores' else (ROOT/templates[path]).read_text()
-  if 'src="/site-language.js"' not in body:body=body.replace('</head>','<link rel="stylesheet" href="/site-language.css"><script src="/site-language.js" defer></script></head>')
+  if 'src="/site-language.js' not in body:body=body.replace('</head>','<link rel="stylesheet" href="/site-language.css"><script src="/site-language.js" defer></script></head>')
   return request.fulfill(body=body,content_type='text/html')
  file=(ROOT/path.lstrip('/')).resolve()
  if ROOT in file.parents and file.is_file():
