@@ -5000,6 +5000,21 @@
       "Enter a check-in date, a later check-out date and at least one guest.",
       "הזינו תאריך כניסה, תאריך יציאה מאוחר יותר ולפחות אורח אחד.",
       "Indica una fecha de entrada, una salida posterior y al menos un huésped."
+    ],
+    "Total da estadia": [
+      "Total for the stay",
+      "סה״כ לשהייה",
+      "Total de la estancia"
+    ],
+    "Por quarto/noite": [
+      "Per room/night",
+      "לחדר ללילה",
+      "Por habitación/noche"
+    ],
+    "Estadias a partir de": [
+      "Stays from",
+      "שהייה החל מ־",
+      "Estancias desde"
     ]
   }
 }

@@ -91,7 +91,7 @@
   });
   const observe = () => observer.observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
   function loadDictionary() {
-    if (!dictionaryPromise) dictionaryPromise = fetch('/site-translations.json?v=14', {signal:AbortSignal.timeout(15000)})
+    if (!dictionaryPromise) dictionaryPromise = fetch('/site-translations.json?v=15', {signal:AbortSignal.timeout(15000)})
       .then(async response => {
         if (!response.ok) throw Error('Dictionary unavailable');
         const data = await response.json();
@@ -112,7 +112,7 @@
     'dia': ['day','days','יום אחד','ימים'], 'ano': ['year','years','שנה אחת','שנים'],
     'foto': ['photo','photos','תמונה אחת','תמונות'], 'avaliação': ['review','reviews','חוות דעת אחת','חוות דעת'],
   };
-  const templatePhrases = ['Quantidade:','Opções para','Disponível para','Buscar','Selecionar','Entrada','Saída','Hóspedes','Andar','Quarto','Total','no total','de','a','Nota','Período','Idade da criança','no quarto','Foto anterior de','Próxima foto de','Ver fotos de','Ampliar fotos de','Destacar','foto','ano','anos','avaliações publicadas','avaliação publicada', 'Quarto Standard','Quarto Superior','Quarto Triplo Standard','Quarto Família','Praia da Concha','Praia da Resende','Praia da Tiririca','Praia da Ribeira','Praia de Jeribucaçu','Praia de Itacarezinho','Cachoeira do Tijuípe','Cachoeira do Cleandro','Piso superior','Térreo', 'jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.','janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro','domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  const templatePhrases = ['Por quarto/noite','Estadias a partir de','Quantidade:','Opções para','Disponível para','Buscar','Selecionar','Entrada','Saída','Hóspedes','Andar','Quarto','Total','no total','de','a','Nota','Período','Idade da criança','no quarto','Foto anterior de','Próxima foto de','Ver fotos de','Ampliar fotos de','Destacar','foto','ano','anos','avaliações publicadas','avaliação publicada', 'Quarto Standard','Quarto Superior','Quarto Triplo Standard','Quarto Família','Praia da Concha','Praia da Resende','Praia da Tiririca','Praia da Ribeira','Praia de Jeribucaçu','Praia de Itacarezinho','Cachoeira do Tijuípe','Cachoeira do Cleandro','Piso superior','Térreo', 'jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.','janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro','domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
   const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const templates = new RegExp('(?<![\\p{L}\\p{N}])(?:'+templatePhrases.sort((a,b)=>b.length-a.length).map(escapeRegex).join('|')+')(?![\\p{L}\\p{N}])','giu');
   function translated(source) {
@@ -146,7 +146,7 @@
         return current==='en'?`${count} ${labels[Number(count)===1?0:1]}`:Number(count)===1?labels[2]:`${count} ${labels[3]}`;
       });
       // Compose only known interface templates; unpublished editorial prose stays unchanged.
-      if (/^(?:Quantidade:|Térreo|Piso superior|Opções para|Disponível para|Buscar|Selecionar|Entrada:|Saída:|Hóspedes:|Andar:|Quarto|Idade da criança|Foto|Próxima foto|Ver |Ampliar|Destacar|Nota|[0-9]|domingo|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira|sábado|janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/i.test(trimmed)) {
+      if (/^(?:Por quarto\/noite|Estadias a partir de|Quantidade:|Térreo|Piso superior|Opções para|Disponível para|Buscar|Selecionar|Entrada:|Saída:|Hóspedes:|Andar:|Quarto|Idade da criança|Foto|Próxima foto|Ver |Ampliar|Destacar|Nota|[0-9]|domingo|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira|sábado|janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/i.test(trimmed)) {
         output = output.replace(templates, value => phrases.get(normalize(value))?.[index] ?? value);
       }
       output = output.replace(/R\$\s*([0-9.]+,[0-9]{2})/g, (_, amount) => new Intl.NumberFormat(({en:'en-US',he:'he-IL',es:'es-ES'})[current],{style:'currency',currency:'BRL'}).format(Number(amount.replace(/\./g,'').replace(',','.'))));

@@ -59,7 +59,7 @@ with sync_playwright() as p:
  assert page.locator('select#package').count()==0
  assert page.locator('[data-slug="duplo"] .room-cost small').inner_text()=='A partir de'
  assert '100,00' in page.locator('[data-slug="duplo"] .room-price').inner_text()
- assert '100,00' in page.locator('[data-slug="familia"] .room-price').inner_text()
+ assert '400,00' in page.locator('[data-slug="familia"] .room-price').inner_text()
  assert page.locator('#floor').get_attribute('required') is not None
  assert page.locator('#floor').input_value()==''
  assert page.locator('#floor option[value=""]').is_disabled()
@@ -136,8 +136,8 @@ with sync_playwright() as p:
  page.locator('#search [type="submit"]').click()
  page.wait_for_selector('[data-options="familia-superior"]')
  page.locator('[data-options="familia-superior"]').click()
- assert page.locator('#details-options .starting-price small').inner_text()=='A partir de'
- assert '500,00' in page.locator('#details-options .starting-price p').inner_text()
+ assert page.locator('#details-options .starting-price').count()==0
+ assert page.locator('[data-slug="familia-superior"] .room-price').get_attribute('class').endswith('unquoted')
  assert 'Preço ainda não cadastrado' not in page.locator('#details-options').inner_text()
  page.locator('#room-details [data-close-details]').click()
  missing_price=False

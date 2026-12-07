@@ -143,12 +143,15 @@
    </div></article>`).join('');
  }
  function inventoryFor(row){return categoryRooms(row,inventory).sort((a,b)=>a.price-b.price);}
+ function startingOccupancy(row){const capacity=categoryRules[row.slug]?.capacity;return capacity>=5?4:capacity===3?3:1;}
  function startingPrice(row){
-  const offer=lastQuery?rowsFor(row)[0]:null;if(Number.isFinite(offer?.starting_price))return offer.starting_price;
-  const people=1,floor=(categoryRules[row.slug]?.floor||'');
-  const prices=startingRates.filter(r=>r.guests===people&&(!floor||r.floor===floor)).map(r=>r.amount).filter(n=>Number.isFinite(n)&&n>0);
-  if(prices.length)return Math.min(...prices);const fallback=inventoryFor(row).map(r=>r.price).filter(n=>Number.isFinite(n)&&n>0);return fallback.length?Math.min(...fallback):null;
+  if(lastQuery){const offer=rowsFor(row)[0];return Number.isFinite(offer?.total)&&offer.total>0?offer.total:null;}
+  const people=startingOccupancy(row),floor=categoryRules[row.slug]?.floor;
+  const prices=startingRates.filter(r=>r.guests===people&&r.floor===floor).map(r=>r.amount).filter(n=>Number.isFinite(n)&&n>0);
+  return prices.length?Math.min(...prices):null;
  }
+ function priceLabel(){return lastQuery?'Total da estadia':'A partir de';}
+ function priceContext(row){return lastQuery?`${plural(nights,'noite','noites')} · ${plural(JSON.parse(lastQuery.party).length,'quarto','quartos')}`:`Por quarto/noite · ${plural(startingOccupancy(row),'pessoa','pessoas')}`;}
  function unavailableReason(row){
   const rooms=inventoryFor(row),capacity=rooms.length?Math.max(...rooms.map(room=>room.capacity)):0;
   if(!rooms.length)return 'Esta categoria ainda não possui uma unidade ativa para reserva. Consulte a pousada.';
@@ -176,11 +179,11 @@
    const label=lastQuery?(best?`Disponível para ${JSON.parse(lastQuery.party).length} quarto(s) · ${floorLabel(best.floor)}`:unavailableReason(s)):(s.eyebrow||'Acomodações Flor de Lótus');
    const cost=price!==null?money(price):(lastQuery&&best?'Valor sob consulta.':lastQuery?'Experimente outras datas.':'Consulte os valores com a pousada.');
    const index=(photoIndices.get(s.slug)||0)%s.photos.length;
-   return `<article class="catalog-room" data-slug="${esc(s.slug)}"><div class="card-gallery"><button type="button" class="card-photo" data-details="${esc(s.slug)}" aria-label="Ver fotos de ${esc(s.title)}"><img src="${esc(s.photos[index].url)}" alt="${esc(s.photos[index].alt)}" width="700" height="460" loading="lazy"><span class="card-photo-label">Ver ${s.photos.length} fotos</span></button><button type="button" class="photo-arrow" data-photo-prev aria-label="Foto anterior de ${esc(s.title)}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button type="button" class="photo-arrow" data-photo-next aria-label="Próxima foto de ${esc(s.title)}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></div><div class="room-body"><h3>${esc(s.title)}</h3><p class="room-meta">${esc(label)}</p><ul class="room-features">${s.features.slice(0,4).map(f=>`<li>${window.roomAmenities.icon(f.icon)}<span>${esc(f.label)}</span></li>`).join('')}</ul><p class="room-description">${esc(s.description?.length>145?s.description.slice(0,142)+'…':s.description)}</p><button type="button" class="text-button room-details-link" data-details="${esc(s.slug)}">Mais detalhes<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><div class="room-cost"><small>${price!==null?'A partir de':'Planeje sua estadia'}</small><p class="room-price ${price===null?'unquoted':''}">${esc(cost)}</p><button type="button" class="gold-button" ${lastQuery&&best?`data-options="${esc(s.slug)}"`:'data-search-focus'}>${lastQuery&&best?'Ver opções e reservar':lastQuery?'Consultar outras datas':'Escolher datas'}</button>${whatsappButton(s.title)}</div></div></article>`;
+   return `<article class="catalog-room" data-slug="${esc(s.slug)}"><div class="card-gallery"><button type="button" class="card-photo" data-details="${esc(s.slug)}" aria-label="Ver fotos de ${esc(s.title)}"><img src="${esc(s.photos[index].url)}" alt="${esc(s.photos[index].alt)}" width="700" height="460" loading="lazy"><span class="card-photo-label">Ver ${s.photos.length} fotos</span></button><button type="button" class="photo-arrow" data-photo-prev aria-label="Foto anterior de ${esc(s.title)}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button type="button" class="photo-arrow" data-photo-next aria-label="Próxima foto de ${esc(s.title)}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></div><div class="room-body"><h3>${esc(s.title)}</h3><p class="room-meta">${esc(label)}</p><ul class="room-features">${s.features.slice(0,4).map(f=>`<li>${window.roomAmenities.icon(f.icon)}<span>${esc(f.label)}</span></li>`).join('')}</ul><p class="room-description">${esc(s.description?.length>145?s.description.slice(0,142)+'…':s.description)}</p><button type="button" class="text-button room-details-link" data-details="${esc(s.slug)}">Mais detalhes<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><div class="room-cost"><small>${price!==null?priceLabel():'Planeje sua estadia'}</small><p class="room-price ${price===null?'unquoted':''}">${esc(cost)}</p>${price!==null?`<p class="room-price-context">${esc(priceContext(s))}</p>`:''}<button type="button" class="gold-button" ${lastQuery&&best?`data-options="${esc(s.slug)}"`:'data-search-focus'}>${lastQuery&&best?'Ver opções e reservar':lastQuery?'Consultar outras datas':'Escolher datas'}</button>${whatsappButton(s.title)}</div></div></article>`;
   }).join(''):'<p class="empty">Não foi possível carregar as acomodações. Atualize a consulta ou converse com a pousada.</p>';
   setupCarousels();
   const priced=visibleShowcases.map(startingPrice).filter(n=>Number.isFinite(n)&&n>0);
-  $('#from-price').hidden=!priced.length;$('#from-price').textContent=priced.length?`A partir de ${money(Math.min(...priced))} / noite`:'';
+  $('#from-price').hidden=!priced.length;$('#from-price').textContent=priced.length?lastQuery?`Estadias a partir de ${money(Math.min(...priced))} no total`:`A partir de ${money(Math.min(...priced))} / noite`:'';
  }
  function invalidate(){sequence++;controller?.abort();$('#rooms').removeAttribute('aria-busy');lastQuery=null;available=[];selection=null;$('#result-count').textContent='';message('');render();$('#search [type="submit"]').disabled=false;}
  async function search(silent=false){
@@ -205,7 +208,7 @@
  function detailOptions(){
   if(!detail)return;const rows=rowsFor(detail);
   const best=rows[0],canBook=best&&Number.isFinite(best.total)&&!best.quote_example;
-  const fixed=startingPrice(detail),starting=fixed!==null?`<div class="starting-price"><small>A partir de</small><p>${money(fixed)}</p></div>`:'';
+  const fixed=startingPrice(detail),starting=fixed!==null?`<div class="starting-price"><small>${priceLabel()}</small><p>${money(fixed)}</p><p class="room-price-context">${esc(priceContext(detail))}</p></div>`:'';
   $('#details-options').innerHTML=starting+(lastQuery&&canBook?`<div class="room-option"><p><strong>${esc(detail.title)} · ${esc(floorLabel(best.floor))}</strong><br>${plural(lastQuery.guests,'hóspede','hóspedes')} · ${JSON.parse(lastQuery.party).length} quarto(s) · ${plural(nights,'noite','noites')}<br>${money(best.total)} no total</p><button type="button" class="gold-button" data-book-category="${esc(detail.slug)}">Solicitar reserva</button></div>`:lastQuery&&best?whatsappButton(detail.title):`<p class="room-meta">${lastQuery?esc(unavailableReason(detail)):''}</p><button type="button" class="gold-button" data-search-focus>Escolher datas</button>${whatsappButton(detail.title)}`);
 
 

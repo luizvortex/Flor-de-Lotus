@@ -320,3 +320,11 @@ A navegação reúne Quartos e Conteúdo dos quartos em **Quartos**, com o títu
 `admin-menu.js` oculta a chave legada showcases, assim como experiences, mas continua enviando ambas na ordem persistida para manter o contrato da API. Não apagar/resemear preferências remotas. O render mantém alias legado showcases→rooms. Testes de menu, categorias, foto grande e manutenção foram atualizados para a entrada única, incluindo edição do conteúdo refletida na unidade, atalhos e mobile. Sem migração de banco.
 
 Os cartões editoriais usam `.showcase-admin-card` em coluna flexível; o corpo ocupa o espaço restante e Editar conteúdo usa margin-top:auto. Preservar o recuo interno inferior de 22px e alinhar os botões por linha, mesmo com descrições/comodidades de comprimentos diferentes. Não aplicar essa regra a cartões de unidades/pacotes.
+
+## Preços corretos nos cartões públicos
+
+`reservas.js` não deve usar o preço de 1 pessoa em todas as categorias. Antes de consultar: Standard/Superior → base de 1 pessoa; Triplo → 3; Família → 4, com indicação explícita Por quarto/noite e ocupação. Usar `starting_rates` pelo andar/ocupação corretos, sem fallback para `rooms.price` (mínimo genérico/diária legada não representa a categoria).
+
+Após consultar datas/party, cartões e detalhes exibem **Total da estadia** usando `offer.total` autoritativo, com noites e número de quartos. Não exibir `offer.starting_price` nessa posição: ele é uma referência da base e pode divergir da temporada ativa, composição ou duração. Se o servidor não cotar um total válido, mostrar sob consulta; não substituir pelo preço padrão. Manter `expected_total` enviado igual ao valor exibido, sem recalcular preços no navegador. Dados/valores do proprietário e reservas existentes permanecem intactos.
+
+Teste `scripts/test-catalog-prices-browser.py` usa as tarifas da captura do usuário, compara seis cartões, temporada ativa versus retorno à base, Família 4/5, payload da reserva e mobile. Categorias/filtros atualizados; mensagens públicas traduzidas localmente com dicionário v15.

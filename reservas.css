@@ -205,3 +205,5 @@ dialog::backdrop { background: #14201d80; }
  #special-packages .package-period p { font-size: 12px; }
  #special-packages .package-card:only-child .gold-button { max-width: none; }
 }
+
+.room-price-context,.starting-price .room-price-context{font-family:inherit;font-weight:400;font-size:12px;line-height:1.5;color:var(--muted,#687a70);margin:-5px 0 16px}
