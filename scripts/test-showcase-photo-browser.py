@@ -20,7 +20,7 @@ assert len(buf.getvalue())>3*1024*1024
 with ns['sync_playwright']() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  page=browser.new_page();page.route('**/*',route);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto('http://qa.test/admin');page.locator('[data-tab="showcases"]').click()
+ page.goto('http://qa.test/admin');page.locator('[data-tab="rooms"]').click()
  page.locator('[data-edit-showcase="triplo-standard"]').click()
  assert page.locator('#detail-bathroom,#detail-views').count()==0
  photo=page.locator('.showcase-photo-edit').nth(2)

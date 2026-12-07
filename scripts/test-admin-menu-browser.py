@@ -20,7 +20,7 @@ with ns['sync_playwright']() as p:
  page.goto('http://qa.test/admin');opener=page.locator('[data-admin-menu-open]');opener.wait_for(state='visible')
  nav=page.locator('.sidebar nav[aria-label="Administração"]')
  expect(nav.locator('[data-tab]').first).to_have_attribute('data-tab','bookings')
- assert nav.locator('.admin-menu-rank').all_text_contents()==[str(n) for n in range(1,14)]
+ assert nav.locator('.admin-menu-rank').all_text_contents()==[str(n) for n in range(1,13)]
  assert nav.locator('[data-tab="experiences"]').count()==0
  opener.click();dialog=page.locator('.admin-menu-dialog');assert dialog.is_visible()
  assert dialog.locator('[data-menu-position="experiences"]').count()==0
@@ -32,7 +32,7 @@ with ns['sync_playwright']() as p:
  dialog.locator('[data-menu-save]').click();expect(dialog.locator('[data-menu-message]')).to_have_text('Ordem salva para o painel.')
  expect(nav.locator('[data-tab]').first).to_have_attribute('data-tab','rooms')
  assert writes[-1]['order'][:3]==['rooms','calendar','bookings']
- dialog.locator('[data-menu-close]').click();nav.locator('[data-tab="rooms"]').click();assert page.locator('#page-title').inner_text()=='Cada quarto, uma experiência.'
+ dialog.locator('[data-menu-close]').click();nav.locator('[data-tab="rooms"]').click();assert page.locator('#page-title').inner_text()=='Acomodações, do seu jeito.'
  # New browser context reads the saved order, without relying on browser storage.
  second=browser.new_context(viewport={'width':390,'height':900});second.route('**/*',route);mobile=second.new_page();mobile.on('pageerror',lambda e:errors.append(str(e)));mobile.goto('http://qa.test/admin')
  mobile_nav=mobile.locator('.sidebar nav[aria-label="Administração"]');expect(mobile_nav.locator('[data-tab]').first).to_have_attribute('data-tab','rooms')

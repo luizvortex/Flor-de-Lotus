@@ -218,7 +218,7 @@ with sync_playwright() as p:
  assert page.locator('#rate-dialog [data-rate-input="terreo:1"]').input_value()=='100'
  page.locator('#rate-dialog [data-close]').last.click()
  # The owner can add/remove each amenity and choose every reference icon.
- page.locator('[data-tab="showcases"]').click()
+ page.locator('[data-tab="rooms"]').click()
  page.locator('[data-edit-showcase="duplo"]').click()
  options=page.locator('#showcase-icon-0 option').evaluate_all('(els)=>els.map(x=>x.value)')
  assert set(['elevator','heating','kettle','bath','shower','safe','minibar','desk','wardrobe','paper','toiletries','no-smoking','hair-dryer','towels','tv','toilet','wifi','breakfast']).issubset(options)

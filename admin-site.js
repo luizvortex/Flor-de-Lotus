@@ -143,7 +143,7 @@
    return;
   }
   if(button.dataset.cmsSection){active=button.dataset.cmsSection;render();return;}
-  if(button.hasAttribute('data-open-room-content')){document.querySelector('[data-tab="showcases"]').click();return;}
+  if(button.hasAttribute('data-open-room-content')){document.querySelector('[data-tab="rooms"]').click();return;}
   if(pending||saving)return;
   if(button.dataset.cmsCrop){
    const path=button.dataset.cmsCrop,current=get(path),source=cropSources.get(current)||get(path+'Source')||current;

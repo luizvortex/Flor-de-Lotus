@@ -19,6 +19,15 @@ with ns['sync_playwright']() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  page=browser.new_page();page.route('**/*',route);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto('http://qa.test/admin');page.locator('[data-tab="rooms"]').click()
+ assert page.locator('.sidebar [data-tab="rooms"]').count()==1 and page.locator('.sidebar [data-tab="showcases"]').count()==0
+ expect(page.locator('#admin-room-content [data-edit-showcase]')).to_have_count(6)
+ assert page.locator('#admin-room-units .card').count()==1
+ assert page.locator('#admin-room-units .showcase-admin-preview').get_attribute('src')==ns['showcases'][0]['photos'][0]['url']
+ page.locator('[data-room-section="admin-room-units"]').click();expect(page.locator('#admin-room-units>h2')).to_be_focused()
+ page.locator('[data-room-section="admin-room-content"]').click();expect(page.locator('#admin-room-content>h2')).to_be_focused()
+ page.locator('[data-edit-showcase="duplo"]').click();page.locator('#showcase-title').fill('Standard atualizado')
+ page.locator('#showcase-save').click();expect(page.locator('#showcase-editor')).not_to_be_visible()
+ expect(page.locator('#admin-room-units')).to_contain_text('Standard atualizado')
  toggle=page.locator('[data-room-toggle="1"]');expect(toggle).to_have_text('Desativar quarto')
  toggle.click();expect(page.locator('#lotus-dialog-message')).to_contain_text('Há 1 reserva(s)')
  before=len(reads);page.evaluate("document.dispatchEvent(new Event('lotus:admin-refresh'))");page.wait_for_timeout(100);assert len(reads)==before
@@ -36,5 +45,6 @@ with ns['sync_playwright']() as p:
   page.set_viewport_size({'width':width,'height':1000});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),str(width)+str(page.evaluate('Array.from(document.querySelectorAll("body *")).filter(e=>!e.closest(".sidebar nav")&&e.getBoundingClientRect().right>innerWidth+1).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right]).slice(0,12)'))
   for button in page.locator('.room-actions button').all():
    box=button.bounding_box();assert box['x']>=0 and box['x']+box['width']<=width
+ page.screenshot(path=str(ns['ROOT']/'work/admin-unified-rooms.png'),full_page=True)
  assert not errors,errors
  browser.close();print('PASS: maintenance warning, cancel/confirm, exact room/fields preserved, inactive history in calendar, reactivation, error/polling and responsive actions.')
