@@ -14,6 +14,11 @@ def route(r):
  if path=='/api/admin':return r.fulfill(json=dict(ns['state'],role=role))
  if path=='/api/admin-menu':return r.fulfill(json={'order':[],'revision':1})
  if path=='/api/admin-alerts':return r.fulfill(json={'alerts':[],'unread_count':0})
+ if path=='/api/employee-credentials':
+  data=r.request.post_data_json;writes.append(data)
+  if data['action']=='create':employees.append(dict(id='bbbbbbbb-0000-4000-8000-000000000002',name=data['name'],username=data['username'],email='internal@example.invalid',active=True,revision=1))
+  else:employees[0]['revision']+=1
+  return r.fulfill(json={'ok':True,'username':data.get('username')},status=201 if data['action']=='create' else 200)
  if path=='/api/employees':
   if r.request.method=='POST':
    data=r.request.post_data_json;employees.append(dict(data,id='staff-1',active=True,revision=1));writes.append(data)
@@ -35,8 +40,9 @@ with ns['sync_playwright']() as p:
  # An owner still has the full editor menu and can manage employee accounts.
  role='admin';page.reload();expect(page.locator('[data-tab="site"]')).to_be_visible();expect(page.locator('[data-tab="reports"]')).to_be_visible()
  page.locator('[data-staff-manager]').click();dialog=page.locator('#admin-access-dialog');expect(dialog).to_be_visible()
- dialog.locator('[name="name"]').fill('Reception One');dialog.locator('[name="email"]').fill('staff@example.invalid');dialog.locator('[data-employee-form] [type="submit"]').click();expect(dialog).to_contain_text('staff@example.invalid')
- assert writes==[dict(name='Reception One',email='staff@example.invalid')]
+ dialog.locator('[name="name"]').fill('Reception One');dialog.locator('[name="username"]').fill('joao');dialog.locator('[name="password"]').fill('synthetic-password-only');dialog.locator('[name="confirmation"]').fill('synthetic-password-only');dialog.locator('[data-employee-form] [type="submit"]').click();expect(dialog).to_contain_text('Usuário: joao')
+ assert writes==[dict(name='Reception One',username='joao',password='synthetic-password-only',action='create')]
+ dialog.locator('[data-employee-reset]').click();reset=page.locator('#employee-password-dialog');reset.locator('[name="password"]').fill('synthetic-reset-password');reset.locator('[name="confirmation"]').fill('synthetic-reset-password');reset.locator('[type="submit"]').click();expect(reset).not_to_be_visible();assert writes[-1]['action']=='reset'
  dialog.locator('[data-employee-toggle]').click();page.locator('#lotus-dialog [data-dialog-confirm]').click();expect(dialog).to_contain_text('Acesso desativado')
  dialog.locator('[data-access-close]').click();page.locator('[data-activity-open]').first.click();expect(dialog).to_contain_text('Reception <One>');expect(dialog).to_contain_text('Quarto 5');expect(dialog).to_contain_text('200,00');expect(dialog).to_contain_text('250,00')
  assert dialog.locator('one').count()==0

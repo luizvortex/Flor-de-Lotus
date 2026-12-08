@@ -16,7 +16,7 @@ function showLogin(){window.lotusPanelRole=null;window.lotusDialog.close();docum
 const employeeTabs=new Set(['overview','bookings','calendar','rates','packages']);
 async function load(){state=await api('admin');window.lotusPanelRole=state.role||'admin';$('#app').dataset.panelRole=window.lotusPanelRole;
  document.querySelectorAll('[data-tab]').forEach(button=>button.hidden=window.lotusPanelRole==='employee'&&!employeeTabs.has(button.dataset.tab));
- $('#app').hidden=false;$('#login').hidden=true;render();document.dispatchEvent(new CustomEvent('lotus:admin-session',{detail:{authenticated:true,role:window.lotusPanelRole}}));}
+ $('#account').textContent=window.lotusPanelRole==='employee'?'Alterar minha senha':'E-mail e senha';$('#app').hidden=false;$('#login').hidden=true;render();document.dispatchEvent(new CustomEvent('lotus:admin-session',{detail:{authenticated:true,role:window.lotusPanelRole}}));}
 
 const badge = status => `<span class="badge ${esc(status)}">${esc(status)}</span>`;
 function empty(text){return `<div class="empty">${text}</div>`;}
@@ -178,7 +178,7 @@ setInterval(()=>{if(!roomBusy&&!packageBusy&&!window.rateEditor?.busy&&!window.l
 function initializeAdmin(){api('session').then(s=>s.authenticated?load():showLogin()).catch(e=>{$('#login-error').textContent='Não foi possível conectar ao painel. '+e.message;});}
 if(document.readyState==='complete')initializeAdmin();else window.addEventListener('DOMContentLoaded',initializeAdmin,{once:true});
 
-$('#account').onclick=async()=>{try{const account=await api('account');$('#account-form').reset();$('#account-email').placeholder=account.email;$('#account-message').textContent='';$('#account-dialog').showModal();}catch(e){notify(e.message,true);}};
+$('#account').onclick=async()=>{try{const account=await api('account');$('#account-form').reset();$('#account-email').placeholder=account.email;$('#account-email').hidden=window.lotusPanelRole==='employee';document.querySelector('label[for="account-email"]').hidden=window.lotusPanelRole==='employee';$('#account-message').textContent='';$('#account-dialog').showModal();}catch(e){notify(e.message,true);}};
 $('#close-account').onclick=()=>$('#account-dialog').close();
 $('#account-form').onsubmit=async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const result=await api('account',{current_password:$('#current-password').value,email:$('#account-email').value,password:$('#new-password').value},'PUT');$('#account-form').reset();$('#account-message').textContent=result.message;}catch(e){$('#account-message').textContent=e.message;}finally{button.disabled=false;}};
 

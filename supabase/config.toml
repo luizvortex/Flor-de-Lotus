@@ -1,0 +1,3 @@
+[functions.manage-employee-credentials]
+# The handler validates the user JWT through Auth, then checks the live owner role.
+verify_jwt = false

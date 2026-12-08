@@ -18,10 +18,12 @@ const mock = createServer(async (req, res) => {
   const token = req.headers.authorization?.replace('Bearer ', '');
   received.push({ path: req.url, method: req.method, data, token });
   const json = (status, value) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(value)); };
+  if(req.url==='/functions/v1/manage-employee-credentials'){if(token!=='access-admin'||revoked)return json(403,{error:'Owner only'});return json(data.action==='create'?201:200,{ok:true,username:data.username});}
   if(req.url.startsWith('/auth/v1/signup'))return json(200,{user:{id:'synthetic-staff'}});
   if (req.url.startsWith('/auth/v1/token')) {
     if (data.refresh_token === 'refresh-admin') return json(200, { access_token: 'access-admin', refresh_token: 'refresh-admin', expires_in: 3600 });
     if (data.password !== 'test-password-only') return json(400, { code: 'invalid_credentials' });
+    if(data.email==='joao@employees.flor-de-lotus.invalid')return json(200,{access_token:'access-staff',refresh_token:'refresh-staff',expires_in:3600});
     const access = ['admin@example.invalid','zilterpacheoni17@gmail.com'].includes(data.email) ? (++adminSignIns === 1 ? 'access-admin' : 'access-check') : 'access-other';
     return json(200, { access_token: access, refresh_token: 'refresh-admin', expires_in: 3600 });
   }
@@ -245,13 +247,15 @@ try {
   r=await request('session',undefined,{headers:staffHeaders});assert.equal((await r.json()).role,'employee');
   r=await request('admin',undefined,{headers:staffHeaders});assert.equal((await r.json()).role,'employee');
   r=await request('rates',undefined,{headers:staffHeaders});assert.equal(r.status,200);
-  for(const [path,method,data] of [['site-content','GET'],['site-content','PUT',{}],['rooms/1','PUT',{}],['employees','GET'],['activity','GET'],['reports','GET'],['admin-excursions','GET'],['bookings/bulk','POST',{action:'delete',ids:[1]}],['packages/1','DELETE',{}]]){
+  for(const [path,method,data] of [['site-content','GET'],['site-content','PUT',{}],['rooms/1','PUT',{}],['employees','GET'],['activity','GET'],['employee-credentials','POST',{action:'create',username:'joao',name:'Fake',password:'synthetic-password-only'}],['account','PUT',{email:'change@example.invalid'}],['reports','GET'],['admin-excursions','GET'],['bookings/bulk','POST',{action:'delete',ids:[1]}],['packages/1','DELETE',{}]]){
     const start=received.length;r=await request(path,data,{method,headers:staffHeaders});assert.equal(r.status,403,path);
     assert.equal(received.slice(start).filter(row=>row.data.p_operation!=='session').length,0,path+' reached a protected backend');
   }
   r=await request('employee-enroll',{email:'outsider@example.invalid',password:'synthetic-password-only'});assert.equal(r.status,403);
   r=await request('employee-enroll',{email:'staff@example.invalid',password:'short'});assert.equal(r.status,400);
   r=await request('employee-enroll',{email:'staff@example.invalid',password:'synthetic-password-only'});assert.equal(r.status,200);assert.equal(r.headers.getSetCookie().length,0);
+  r=await request('login',{email:'João',password:'test-password-only'});assert.equal(r.status,200);assert.equal(received.findLast(x=>x.path.startsWith('/auth/v1/token')).data.email,'joao@employees.flor-de-lotus.invalid');
+  r=await request('employee-credentials',{action:'create',name:'Joao',username:'joao',password:'synthetic-password-only'},{headers:{Cookie:cookies}});assert.equal(r.status,201);assert.equal((await r.json()).username,'joao');assert.equal(received.findLast(x=>x.path.startsWith('/functions/')).token,'access-admin');
   r=await request('employees',undefined,{headers:{Cookie:cookies}});assert.equal(r.status,200);
   r=await request('activity',undefined,{headers:{Cookie:cookies}});assert.equal(r.status,200);
   r = await request('logout', {}, { headers: { Cookie: cookies } }); assert.equal(r.status, 200);

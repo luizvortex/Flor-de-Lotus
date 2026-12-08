@@ -21,9 +21,9 @@ try:
  command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],(root/'database/seasonal-rate-matrix.sql').read_text())
  command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],(root/'database/seasonal-rate-activation.sql').read_text())
  command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],(root/'database/public-rate-dispatch-permissions.sql').read_text())
- for extra in ['database/site-content.sql','database/occupancy-aware-assignment.sql','database/admin-booking-alerts.sql','database/package-management.sql','database/employee-access-and-audit.sql']:
+ for extra in ['database/site-content.sql','database/occupancy-aware-assignment.sql','database/admin-booking-alerts.sql','database/package-management.sql','database/employee-access-and-audit.sql','database/employee-usernames-and-credentials.sql']:
   command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],(root/extra).read_text())
- for test in ['database/test-employee-access.sql','database/test-public-rate-permissions.sql','database/test-seasonal-rate-activation.sql','database/test-seasonal-rate-matrix.sql','database/test-category-bookings.sql','database/test-excursions.sql']:
+ for test in ['database/test-employee-usernames.sql','database/test-employee-access.sql','database/test-public-rate-permissions.sql','database/test-seasonal-rate-activation.sql','database/test-seasonal-rate-matrix.sql','database/test-category-bookings.sql','database/test-excursions.sql']:
   command(prefix[:3]+['-i',container,'psql','-U','postgres','-d',database,'-v','ON_ERROR_STOP=1'],'begin;\n'+(root/test).read_text()+'\nrollback;')
  print('PASS: individual roles, employee permissions, owner-only editors and reports, actor attribution, immutable audit and immediate revocation.')
 

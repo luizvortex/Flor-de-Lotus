@@ -396,7 +396,7 @@ A migração `supabase/migrations/20261029112902_romantic_experience.sql` foi au
 
 ### Acessos de funcionários e histórico
 
-No painel do administrador, **Funcionários e acessos** cadastra o nome e o e-mail individual de cada funcionário e permite desativá-lo. O funcionário entra em `/admin`, abre **Primeiro acesso de funcionário**, define sua senha e confirma o e-mail quando solicitado. Uma conta já existente usa a senha atual. Não é necessário compartilhar a senha do proprietário.
+No painel do administrador, **Funcionários e acessos** permite cadastrar o nome da pessoa, um usuário individual (como `joao.silva`) e a senha, que precisa ser repetida no formulário. O funcionário já pode entrar em `/admin` com esse usuário e senha, sem confirmação por e-mail. O gerente pode desativar o acesso ou usar **Redefinir senha**; a redefinição encerra as sessões anteriores e fica registrada no histórico. Contas antigas por e-mail continuam funcionando. Não é necessário compartilhar a senha do proprietário.
 
 O perfil de funcionário gerencia reservas, define quartos, consulta o calendário e altera diárias/temporadas e pacotes. Inventário de quartos, grupos/excursões, conteúdo do site, relatórios financeiros, gestão de acessos e exclusões definitivas ficam reservados ao administrador. As permissões são verificadas no servidor e no Postgres.
 

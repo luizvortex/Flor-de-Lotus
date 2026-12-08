@@ -24,6 +24,7 @@ async function call(path: string, method: string, data?: Json, token?: string): 
   const result = await response.json().catch(() => ({})) as Json;
   if (!response.ok) {
     const code = String(result.code || '');
+    if(path.startsWith('/functions/')&&[400,401,403,404,409,413].includes(response.status))throw new ApiError(response.status,String(result.error||'Não foi possível atualizar o usuário.'));
     if (/^PT(400|401|403|404|409)$/.test(code)) throw new ApiError(Number(code.slice(2)), String(result.message));
     if(code==='email_not_confirmed')throw new ApiError(403,'Confirme seu e-mail antes de entrar no painel.');
     if(path.startsWith('/auth/v1/signup')&&['user_already_exists','email_exists'].includes(code))throw new ApiError(409,'Este e-mail já tem uma conta. Entre com sua senha existente.');
@@ -136,7 +137,8 @@ export async function supabaseApi(request: NextRequest): Promise<Response> {
     }
     if (path === 'login' && method === 'POST') {
       const login = requiredText(data, 'email', 254).trim();
-      const email = login.toLowerCase() === 'admin' ? (process.env.ADMIN_LOGIN_EMAIL || 'zilterpacheoni17@gmail.com') : login;
+      const normalized=login.normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+      const email = normalized === 'admin' ? (process.env.ADMIN_LOGIN_EMAIL || 'zilterpacheoni17@gmail.com') : login.includes('@')?login:normalized+'@employees.flor-de-lotus.invalid';
       const password = requiredText(data, 'password', 256);
       const tokens = await call('/auth/v1/token?grant_type=password', 'POST', { email, password }) as unknown as Tokens;
       const session = await rpc('session', {}, tokens.access_token);
@@ -184,13 +186,18 @@ export async function supabaseApi(request: NextRequest): Promise<Response> {
     if (path === 'session' && method === 'GET') return finish({ authenticated: Boolean(session.authenticated), role: session.role || (session.authenticated ? 'admin' : null) });
     if (session.role === 'employee') {
       const readable=method==='GET'&&['admin','catalog','availability','rates','showcases','policies','account','admin-alerts'].includes(path);
-      const operational=(path==='logout'&&method==='POST')||(path==='account'&&method==='PUT')||
+      const operational=(path==='logout'&&method==='POST')||(path==='account'&&method==='PUT'&&!data.email)||
         (path==='bookings'&&method==='POST')||(/^bookings\/[1-9][0-9]*(?:\/assignment)?$/.test(path)&&method==='PUT')||
         (path==='bookings/bulk'&&method==='POST'&&['confirm','cancel'].includes(String(data.action)))||
         (path==='admin-alerts'&&method==='POST'&&['mark_read','read_all'].includes(String(data.operation)))||
         (path==='rates'&&['POST','DELETE'].includes(method))||(path==='packages'&&method==='POST')||
         (/^packages\/[1-9][0-9]*$/.test(path)&&method==='PUT')||(/^packages\/[1-9][0-9]*\/status$/.test(path)&&method==='POST');
       if(!readable&&!operational)throw new ApiError(403,'Seu perfil de funcionário não tem permissão para esta funcionalidade.');
+    }
+    if (path === 'employee-credentials' && method === 'POST') {
+      if(!token)throw new ApiError(401,'Entre no painel para continuar.');
+      if(session.role!=='admin')throw new ApiError(403,'Somente o administrador pode criar usuários e redefinir senhas.');
+      return finish(await call('/functions/v1/manage-employee-credentials','POST',data,token),data.action==='create'?201:200);
     }
     if (path === 'employees' && ['GET','POST','PUT'].includes(method)) {
       if(!token)throw new ApiError(401,'Entre no painel para continuar.');

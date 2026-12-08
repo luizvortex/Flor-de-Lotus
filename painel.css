@@ -175,3 +175,5 @@
 body:has(#app[data-panel-role="employee"]) [data-open-romance],body:has(#app[data-panel-role="employee"]) [data-excursion-open],body:has(#app[data-panel-role="employee"]) [data-excursion-action]{display:none!important}.sidebar nav button[hidden],.sidebar .bottom button[hidden]{display:none!important}
 
 .admin-header-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.admin-header-tools button{white-space:nowrap}@media(max-width:600px){.admin-header-tools{gap:6px}.admin-header-tools .btn{font-size:12px;padding:10px}}
+
+.employee-form{grid-template-columns:1fr 1fr}.employee-form>button{grid-column:1/-1;justify-self:start}.employee-row-actions{display:flex;flex-wrap:wrap;gap:8px}#employee-password-dialog{width:min(520px,calc(100vw - 28px))}#employee-password-dialog form{display:grid;gap:14px;margin-top:20px}#employee-password-dialog label{display:grid;gap:7px}@media(max-width:600px){.employee-form{grid-template-columns:1fr}}
