@@ -393,3 +393,11 @@ A vitrine de experiências tem cabeçalho centralizado, cards brancos equivalent
 A rota `/experiencias/decoracao-romantica`, aberta em nova aba pelo card de Quartos: hero com foto real cadastrada, disponibilidade e tarifas nativas, catálogo administrável de adicionais, variantes/estoque/quantidades, fotos pessoais privadas, resumo e uma única reserva pendente vinculada à conta Google. Administração em **Reservas → Decoração personalizada**; estados de preparação, hospedagem e recebimentos separados. Os preços iniciais de referência dos seis adicionais foram autorizados pelo proprietário em 29/10/2026 e são editáveis por variante. Não há gateway ou conector HQBeds fictício.
 
 A migração `supabase/migrations/20261029112902_romantic_experience.sql` foi autorizada explicitamente e aplicada com sucesso em 29/10/2026. Tabelas com RLS, bucket privado e catálogo vazio foram verificados; nenhum produto/preço fictício foi cadastrado. A documentação [Experiência romântica](docs/experiencia-romantica.md) descreve cadastro, segurança, testes locais, pendências externas e publicação. Não reaplicar a migração.
+
+### Acessos de funcionários e histórico
+
+No painel do administrador, **Funcionários e acessos** cadastra o nome e o e-mail individual de cada funcionário e permite desativá-lo. O funcionário entra em `/admin`, abre **Primeiro acesso de funcionário**, define sua senha e confirma o e-mail quando solicitado. Uma conta já existente usa a senha atual. Não é necessário compartilhar a senha do proprietário.
+
+O perfil de funcionário gerencia reservas, define quartos, consulta o calendário e altera diárias/temporadas e pacotes. Inventário de quartos, grupos/excursões, conteúdo do site, relatórios financeiros, gestão de acessos e exclusões definitivas ficam reservados ao administrador. As permissões são verificadas no servidor e no Postgres.
+
+**Alterações**, no topo do painel, e **Histórico de alterações**, no menu, mostram autor, data/hora, registro alterado e valores anteriores/novos nos campos operacionais. O histórico começa na ativação deste recurso; consultas não geram alterações. Os próprios perfis do painel não podem apagar o histórico.

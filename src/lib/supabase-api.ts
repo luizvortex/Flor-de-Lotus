@@ -25,6 +25,8 @@ async function call(path: string, method: string, data?: Json, token?: string): 
   if (!response.ok) {
     const code = String(result.code || '');
     if (/^PT(400|401|403|404|409)$/.test(code)) throw new ApiError(Number(code.slice(2)), String(result.message));
+    if(code==='email_not_confirmed')throw new ApiError(403,'Confirme seu e-mail antes de entrar no painel.');
+    if(path.startsWith('/auth/v1/signup')&&['user_already_exists','email_exists'].includes(code))throw new ApiError(409,'Este e-mail já tem uma conta. Entre com sua senha existente.');
     if (code === '23503') throw new ApiError(409,'Esta reserva possui registros vinculados, como recebimentos, e deve ser preservada.');
     if (response.status === 429) throw new ApiError(429, 'Muitas tentativas. Aguarde antes de tentar novamente.');
     if (response.status === 401 || response.status === 403 || code === 'invalid_credentials') {
@@ -122,6 +124,16 @@ export async function supabaseApi(request: NextRequest): Promise<Response> {
     }
     const isUpload = path === 'showcase-upload' && method === 'POST';
     const data = method === 'GET' || isUpload ? {} : await body(request, path.startsWith('excursions') || path === 'policies' || path.startsWith('showcases/') ? 65536 : ['site-content','site-preview'].includes(path) ? 200000 : 16384);
+    if (path === 'employee-enroll' && method === 'POST') {
+      const email = requiredText(data,'email',254).trim().toLowerCase();
+      const password = requiredText(data,'password',256);
+      if(password.length<12)throw new ApiError(400,'Use uma senha com pelo menos 12 caracteres.');
+      const eligible=await call('/rest/v1/rpc/lotus_employee_api','POST',{p_operation:'eligible',p_data:{email}});
+      if(!eligible.eligible)throw new ApiError(403,'Peça ao administrador para cadastrar seu e-mail de funcionário antes do primeiro acesso.');
+      const redirect=encodeURIComponent(`${process.env.APP_URL || 'https://flor-de-lotus-three.vercel.app'}/admin`);
+      await call(`/auth/v1/signup?redirect_to=${redirect}`,'POST',{email,password});
+      return finish({ok:true,message:'Solicitação enviada. Confirme seu e-mail, se solicitado, e entre com seu e-mail e senha. Se já tem conta, use sua senha existente.'});
+    }
     if (path === 'login' && method === 'POST') {
       const login = requiredText(data, 'email', 254).trim();
       const email = login.toLowerCase() === 'admin' ? (process.env.ADMIN_LOGIN_EMAIL || 'zilterpacheoni17@gmail.com') : login;
@@ -169,7 +181,25 @@ export async function supabaseApi(request: NextRequest): Promise<Response> {
       }
     }
     if (!session.authenticated) token = undefined;
-    if (path === 'session' && method === 'GET') return finish({ authenticated: Boolean(session.authenticated) });
+    if (path === 'session' && method === 'GET') return finish({ authenticated: Boolean(session.authenticated), role: session.role || (session.authenticated ? 'admin' : null) });
+    if (session.role === 'employee') {
+      const readable=method==='GET'&&['admin','catalog','availability','rates','showcases','policies','account','admin-alerts'].includes(path);
+      const operational=(path==='logout'&&method==='POST')||(path==='account'&&method==='PUT')||
+        (path==='bookings'&&method==='POST')||(/^bookings\/[1-9][0-9]*(?:\/assignment)?$/.test(path)&&method==='PUT')||
+        (path==='bookings/bulk'&&method==='POST'&&['confirm','cancel'].includes(String(data.action)))||
+        (path==='admin-alerts'&&method==='POST'&&['mark_read','read_all'].includes(String(data.operation)))||
+        (path==='rates'&&['POST','DELETE'].includes(method))||(path==='packages'&&method==='POST')||
+        (/^packages\/[1-9][0-9]*$/.test(path)&&method==='PUT')||(/^packages\/[1-9][0-9]*\/status$/.test(path)&&method==='POST');
+      if(!readable&&!operational)throw new ApiError(403,'Seu perfil de funcionário não tem permissão para esta funcionalidade.');
+    }
+    if (path === 'employees' && ['GET','POST','PUT'].includes(method)) {
+      if(!token)throw new ApiError(401,'Entre no painel para continuar.');
+      return finish(await call('/rest/v1/rpc/lotus_employee_api','POST',{p_operation:method==='GET'?'read':method==='PUT'?'active':'save',p_data:data},token));
+    }
+    if (path === 'activity' && ['GET','POST'].includes(method)) {
+      if(!token)throw new ApiError(401,'Entre no painel para continuar.');
+      return finish(await call('/rest/v1/rpc/lotus_employee_api','POST',{p_operation:method==='GET'?'audit':'mark_read',p_data:method==='GET'?{before:request.nextUrl.searchParams.get('before')}:data},token));
+    }
     if (path === 'logout' && method === 'POST') {
       if (token) await call('/auth/v1/logout?scope=local', 'POST', {}, token);
       clear = true;
@@ -329,7 +359,7 @@ export async function supabaseApi(request: NextRequest): Promise<Response> {
       try{const decor=await call('/rest/v1/rpc/lotus_romance_api','POST',{p_operation:'admin_orders',p_data:{}},token);const orders=decor.orders as Json[];result.bookings=(result.bookings as Json[]).map(b=>{const order=orders.find(o=>o.booking_id===b.id);return order?{...b,romance_id:order.id,romance_operational:order.operational,romance_stay_total:order.stay_total,romance_decoration_total:order.decoration_total}:b;});}
       catch{result.romance_available=false;}
     }
-    return finish(result, operation === 'book' ? 201 : 200);
+    return finish(operation==='admin'?{...result,role:session.role||'admin'}:result, operation === 'book' ? 201 : 200);
   } catch (error) {
     if (error instanceof ApiError) return finish({ error: error.message }, error.status);
     return finish({ error: 'Sistema de reservas indisponível. Tente novamente.' }, 503);

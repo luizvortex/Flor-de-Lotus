@@ -18,6 +18,7 @@ const mock = createServer(async (req, res) => {
   const token = req.headers.authorization?.replace('Bearer ', '');
   received.push({ path: req.url, method: req.method, data, token });
   const json = (status, value) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(value)); };
+  if(req.url.startsWith('/auth/v1/signup'))return json(200,{user:{id:'synthetic-staff'}});
   if (req.url.startsWith('/auth/v1/token')) {
     if (data.refresh_token === 'refresh-admin') return json(200, { access_token: 'access-admin', refresh_token: 'refresh-admin', expires_in: 3600 });
     if (data.password !== 'test-password-only') return json(400, { code: 'invalid_credentials' });
@@ -49,6 +50,11 @@ const mock = createServer(async (req, res) => {
     return json(200,{ok:true});
   }
   if(req.url === '/rest/v1/rpc/lotus_package_management_api'){if(token!=='access-admin'||revoked)return json(401,{code:'PT401'});return json(200,{ok:true});}
+  if(req.url==='/rest/v1/rpc/lotus_employee_api'){
+    if(data.p_operation==='eligible')return json(200,{eligible:data.p_data.email==='staff@example.invalid'});
+    if(token!=='access-admin'||revoked)return json(403,{code:'PT403',message:'Owner only'});
+    return json(200,['audit','mark_read'].includes(data.p_operation)?{events:[],latest:0,unread_count:0}:{employees:[]});
+  }
   if (req.url === '/rest/v1/rpc/lotus_rate_api') {
     if (data.p_operation === 'catalog') return json(200,{rooms:[],packages:[]});
     if (data.p_operation === 'availability') {
@@ -56,7 +62,7 @@ const mock = createServer(async (req, res) => {
       if (failUpperFloor && d.floor==='superior') return json(503,{message:'Synthetic unavailable floor'});
       return json(200,{rooms:[{category_slug:d.floor==='terreo'?'duplo':'triplo',floor:d.floor,total:d.floor==='terreo'?20000:24000}],nights:1,room_count:d.party?.length||1});
     }
-    if (token !== 'access-admin' || revoked) return json(401,{code:'PT401'});
+    if (!['access-admin','access-staff'].includes(token) || revoked) return json(401,{code:'PT401'});
     return json(200,{rates:[]});
   }
   if (req.url === '/rest/v1/rpc/lotus_guest_booking_api') {
@@ -76,7 +82,8 @@ const mock = createServer(async (req, res) => {
   if (!['/rest/v1/rpc/lotus_api', '/rest/v1/rpc/lotus_room_catalog_api'].includes(req.url)) return json(404, {});
   if (token === 'expired') return json(401, { code: 'PGRST303' });
   const admin = token === 'access-admin' && !revoked;
-  if (data.p_operation === 'session') return json(200, { authenticated: admin });
+  if (data.p_operation === 'session') return json(200, { authenticated: admin||token==='access-staff',role:admin?'admin':token==='access-staff'?'employee':null });
+  if(token==='access-staff'&&['admin','save_package','booking_status'].includes(data.p_operation))return json(200,{rooms:[],packages:[],bookings:[]});
   if (data.p_operation === 'catalog') return json(200, { rooms: [], packages: [] });
   if (data.p_operation === 'book') return json(200, { id: 1, status: 'pendente', total: 120000 });
   if (!admin) return json(401, { code: 'PT401', message: 'Entre no painel para continuar.' });
@@ -121,7 +128,7 @@ try {
   r = await request('rates'); assert.equal(r.status,401);
   r = await request('bookings/101/assignment',{room_id:5},{method:'PUT'});assert.equal(r.status,401);
   r = await request('bookings/bulk',{action:'delete',ids:[1]});assert.equal(r.status,401);
-  r = await request('session'); assert.deepEqual(await r.json(), { authenticated: false });
+  r = await request('session'); assert.deepEqual(await r.json(), { authenticated: false,role:null });
   r = await request('login', { email: 'admin@example.invalid', password: 'wrong' }); assert.equal(r.status, 401);
   const before = received.length;
   r = await request('login', { email: 'admin@example.invalid', password: 'test-password-only' }, { headers: { Origin: 'https://malicious.invalid' } });
@@ -234,6 +241,19 @@ try {
   assert.equal(received.findLast(x => x.path.startsWith('/storage/')).token, 'access-admin');
   r = await request('login', { email: 'admin', password:'wrong' }); assert.equal(r.status, 401);
   assert.equal(received.findLast(x => x.path.startsWith('/auth/v1/token') && x.data.email).data.email, 'zilterpacheoni17@gmail.com');
+  const staffHeaders={Cookie:'lotus_access=access-staff'};
+  r=await request('session',undefined,{headers:staffHeaders});assert.equal((await r.json()).role,'employee');
+  r=await request('admin',undefined,{headers:staffHeaders});assert.equal((await r.json()).role,'employee');
+  r=await request('rates',undefined,{headers:staffHeaders});assert.equal(r.status,200);
+  for(const [path,method,data] of [['site-content','GET'],['site-content','PUT',{}],['rooms/1','PUT',{}],['employees','GET'],['activity','GET'],['reports','GET'],['admin-excursions','GET'],['bookings/bulk','POST',{action:'delete',ids:[1]}],['packages/1','DELETE',{}]]){
+    const start=received.length;r=await request(path,data,{method,headers:staffHeaders});assert.equal(r.status,403,path);
+    assert.equal(received.slice(start).filter(row=>row.data.p_operation!=='session').length,0,path+' reached a protected backend');
+  }
+  r=await request('employee-enroll',{email:'outsider@example.invalid',password:'synthetic-password-only'});assert.equal(r.status,403);
+  r=await request('employee-enroll',{email:'staff@example.invalid',password:'short'});assert.equal(r.status,400);
+  r=await request('employee-enroll',{email:'staff@example.invalid',password:'synthetic-password-only'});assert.equal(r.status,200);assert.equal(r.headers.getSetCookie().length,0);
+  r=await request('employees',undefined,{headers:{Cookie:cookies}});assert.equal(r.status,200);
+  r=await request('activity',undefined,{headers:{Cookie:cookies}});assert.equal(r.status,200);
   r = await request('logout', {}, { headers: { Cookie: cookies } }); assert.equal(r.status, 200);
   assert(r.headers.getSetCookie().every(c => /max-age=0/i.test(c)));
   r = await request('session', undefined, { headers: { Cookie: 'lotus_access=access-admin' } }); assert.equal((await r.json()).authenticated, false);

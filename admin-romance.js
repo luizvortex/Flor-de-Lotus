@@ -47,6 +47,6 @@
   }catch(e){message(e.message);}finally{busy=false;}
  });
  document.addEventListener('click',event=>{const b=event.target.closest('[data-open-romance]');if(b&&active){view=b.dataset.romanceView||'orders';pendingOrder=b.dataset.romanceOrder||null;dialog.showModal();load();}});
- document.addEventListener('lotus:admin-session',event=>{active=Boolean(event.detail?.authenticated);if(!active){generation++;products=[];orders=[];selected=null;dialog.close();dialog.innerHTML='';}});
+ document.addEventListener('lotus:admin-session',event=>{active=Boolean(event.detail?.authenticated)&&event.detail?.role!=='employee';if(!active){generation++;products=[];orders=[];selected=null;dialog.close();dialog.innerHTML='';}});
  window.romanceAdmin={get busy(){return busy;}};
 })();
