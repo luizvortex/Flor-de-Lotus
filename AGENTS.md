@@ -356,3 +356,7 @@ Testes isolados: `node scripts/test-site-editor.mjs --language-regressions-only`
 ## Consulta pública de tarifas
 
 `public.lotus_rate_api` usa PL/pgSQL com `SECURITY INVOKER` e IF/ELSIF. Não trocar por SQL CASE: o PostgreSQL verifica EXECUTE das funções administrativas de todos os ramos, bloqueando anon no catálogo e na disponibilidade. A correção está em `database/public-rate-dispatch-permissions.sql` e na migração `20261207183922_public_rate_dispatch_permissions.sql`, aplicada em produção. Não ampliar grants nem usar SECURITY DEFINER no wrapper. `scripts/test-rate-activation-database.py` agora verifica os papéis reais anon/authenticated, além dos testes de administrador e temporadas.
+
+## Pedidos de grupos no painel
+
+A lista de reservas e a visão geral agrupam os registros com o mesmo `excursion_id` em um pedido, com total e hóspedes somados. O contador de pendências conta pedidos. `state.bookings` continua com todas as unidades físicas para calendário e disponibilidade. `admin-excursions.js` abre os detalhes e a relação de hóspedes no modal e confirma/cancela o grupo pelo endpoint transacional já existente `/api/admin-excursions/:id/confirm|cancel`. Não substituir essa ação por chamadas individuais. A seleção de uma linha agrupada abrange todos os IDs dos quartos. Teste sintético com 19 quartos: `scripts/test-admin-grouped-bookings-browser.py`.

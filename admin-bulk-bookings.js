@@ -6,14 +6,15 @@
  const chosen=()=>rows.filter(b=>selected.has(Number(b.id)));
  const unassigned=()=>chosen().filter(b=>b.status==='pendente'&&b.room_assigned===false);
  const eligible=action=>chosen().filter(b=>action==='confirm'?b.status==='pendente'&&b.room_assigned!==false:action==='cancel'?['pendente','confirmada'].includes(b.status):b.status==='cancelada');
+ const inputIds=input=>(input.dataset.bookingIds||input.value).split(',').map(Number);
  function scopeIds(input){
   const root=input.dataset.bookingSelectScope==='all'?document.querySelector('#content'):input.closest('table');
-  return [...(root?.querySelectorAll('[data-booking-select]')||[])].map(row=>Number(row.value));
+  return [...(root?.querySelectorAll('[data-booking-select]')||[])].flatMap(inputIds);
  }
  function sync(){
   const host=document.querySelector('.booking-bulk');if(!host)return;
   const locked=busy||Boolean(callbacks.isBusy?.());
-  document.querySelectorAll('[data-booking-select]').forEach(input=>{input.checked=selected.has(Number(input.value));input.disabled=locked;input.closest('tr').classList.toggle('booking-selected',input.checked);});
+  document.querySelectorAll('[data-booking-select]').forEach(input=>{const ids=inputIds(input),count=ids.filter(id=>selected.has(id)).length;input.checked=count===ids.length;input.indeterminate=count>0&&count<ids.length;input.disabled=locked;input.closest('tr').classList.toggle('booking-selected',input.checked);});
   document.querySelectorAll('[data-booking-select-all]').forEach(input=>{
    const ids=scopeIds(input),count=ids.filter(id=>selected.has(id)).length;
    input.checked=ids.length>0&&count===ids.length;input.indeterminate=count>0&&count<ids.length;input.disabled=locked||!ids.length;
@@ -34,7 +35,7 @@
   hints.push('Cancelar mantém o histórico. Excluir está disponível somente para reservas canceladas.');
   host.querySelector('[data-bulk-hint]').textContent=hints.join(' ');
   host.querySelector('[data-booking-clear]').disabled=locked||!selected.size;
-  document.querySelectorAll('#content [data-confirm],#content [data-cancel],#content [data-assign],#content [data-booking-details],#content #refresh').forEach(button=>{
+  document.querySelectorAll('#content [data-confirm],#content [data-cancel],#content [data-assign],#content [data-booking-details],#content [data-excursion-action],#content [data-excursion-open],#content #refresh').forEach(button=>{
    if(locked&&!button.hasAttribute('data-bulk-disabled')){button.dataset.bulkDisabled=String(button.disabled);button.disabled=true;}
    else if(!locked&&button.hasAttribute('data-bulk-disabled')){button.disabled=button.dataset.bulkDisabled==='true';delete button.dataset.bulkDisabled;}
   });
@@ -44,7 +45,7 @@
  document.addEventListener('change',event=>{
   if(busy||callbacks.isBusy?.())return;
   if(event.target.matches('[data-booking-select]')){
-   const id=Number(event.target.value);if(event.target.checked)selected.add(id);else selected.delete(id);sync();
+   inputIds(event.target).forEach(id=>{if(event.target.checked)selected.add(id);else selected.delete(id);});sync();
   }else if(event.target.matches('[data-booking-select-all]')){
    scopeIds(event.target).forEach(id=>{if(event.target.checked)selected.add(id);else selected.delete(id);});sync();
   }
