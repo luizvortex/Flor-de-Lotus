@@ -218,3 +218,7 @@ dialog::backdrop { background: #14201d80; }
  .room-cards>.catalog-room:only-child .room-body{padding:32px}
  .room-cards>.catalog-room:only-child .room-body h3{font-size:30px}
 }
+@media(min-width:1100px){
+ /* The photo must not contribute its natural portrait height to the grid row. */
+ .room-cards>.catalog-room:only-child .card-photo{position:absolute;inset:0}
+}
