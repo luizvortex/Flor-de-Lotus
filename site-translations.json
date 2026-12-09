@@ -5330,6 +5330,16 @@
       "Sign in with Google, then return to complete your request. Your room and guest details will be kept.",
       "התחברו באמצעות Google וחזרו להשלמת הבקשה. פרטי החדרים והאורחים שהזנתם יישמרו.",
       "Inicia sesión con Google y vuelve para completar la solicitud. Se conservarán los datos de las habitaciones y los huéspedes."
+    ],
+    "Quantidade máxima atingida: 5 pessoas por quarto.": [
+      "Maximum capacity reached: 5 guests per room.",
+      "הגעתם לתפוסה המרבית: 5 אורחים בחדר.",
+      "Capacidad máxima alcanzada: 5 personas por habitación."
+    ],
+    "Adicione um novo quarto para incluir mais pessoas.": [
+      "Add another room to include more guests.",
+      "הוסיפו חדר נוסף כדי לצרף אורחים נוספים.",
+      "Añade otra habitación para incluir a más personas."
     ]
   }
 }

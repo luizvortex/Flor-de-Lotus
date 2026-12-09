@@ -29,3 +29,5 @@
 
 /* Campos e botão formam uma única faixa no catálogo, inclusive ao empilhar. */
 .rooms-page #search{gap:0}
+
+.party-counter button[aria-disabled="true"]{color:#b3a99b;border-color:#e5dfd4;cursor:pointer}.party-error:not(:empty){padding:10px 12px;border:1px solid #dfc994;background:#fff7e2;border-radius:5px;color:#73541b;line-height:1.5}.party-error strong,.party-error span{display:block}.party-error span{margin-top:4px}
