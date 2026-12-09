@@ -1243,7 +1243,7 @@
     ],
     "Fechar login": [
       "Close sign-in",
-      "סגירת חלון הכניסה",
+      "סגירת ההתחברות",
       "Cerrar inicio de sesión"
     ],
     "Fechar menu": [
@@ -5320,6 +5320,16 @@
       "Google sign-in is not available yet.",
       "ההתחברות עם Google עדיין אינה זמינה.",
       "El acceso con Google todavía no está disponible."
+    ],
+    "Entre para enviar seu grupo": [
+      "Sign in to submit your group request",
+      "התחברו כדי לשלוח את בקשת הקבוצה",
+      "Inicia sesión para enviar la solicitud de tu grupo"
+    ],
+    "Entre com Google e volte para concluir o pedido. Os quartos e hóspedes preenchidos serão mantidos.": [
+      "Sign in with Google, then return to complete your request. Your room and guest details will be kept.",
+      "התחברו באמצעות Google וחזרו להשלמת הבקשה. פרטי החדרים והאורחים שהזנתם יישמרו.",
+      "Inicia sesión con Google y vuelve para completar la solicitud. Se conservarán los datos de las habitaciones y los huéspedes."
     ]
   }
 }

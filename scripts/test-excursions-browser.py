@@ -35,7 +35,8 @@ with ns['sync_playwright']() as p:
  page.goto('http://qa.test/grupos');page.locator('[data-room-select="18"]').wait_for();assert page.locator('[data-room-select]').count()==19
  assert page.locator('#group-refresh-session').is_hidden() and page.locator('#group-login-form').is_hidden()
  assert page.locator('[data-room-select="19"]').is_disabled();assert 'Indisponível' in page.locator('.group-room.is-unavailable').inner_text()
- assert page.locator('#group-account').is_visible()
+ assert page.locator('#group-login-dialog').is_hidden()
+ assert page.locator('main .group-login').count()==0
  assert page.locator('#group-organizer-name').inner_text()=='Synthetic organizer'
  page.locator('#dates-trigger').click();page.locator('#dates-picker').wait_for(state='visible')
  assert page.locator('.calendar-month').count()==2
@@ -47,7 +48,8 @@ with ns['sync_playwright']() as p:
  page.locator('[data-day="'+last+'"]').first.click();assert page.locator('#apply-dates').inner_text()=='Buscar 3 noites'
  page.locator('#apply-dates').click();assert page.locator('#dates-picker').is_hidden()
  assert page.locator('#group-start').input_value()==first and page.locator('#group-end').input_value()==last
- page.locator('#group-message').filter(has_text='Disponibilidade atualizada').wait_for()
+ page.locator('[data-room-select="18"]').wait_for()
+ assert page.locator('#group-message').is_hidden()
  for width in [360,390,430,768,1024,1440]:
   page.set_viewport_size({'width':width,'height':1000});page.locator('#dates-trigger').click()
   assert page.locator('#dates-picker').is_visible()
@@ -136,7 +138,9 @@ with ns['sync_playwright']() as p:
  page.goto('http://qa.test/grupos');page.locator('[data-group-print]').wait_for(state='attached');page.locator('.group-mine-card summary').click();page.locator('[data-group-print]').wait_for()
  for width in [320,390,1440]:
   page.set_viewport_size({'width':width,'height':1000});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),str(width)
- session['user']=None;page.dispatch_event('body','click');page.evaluate("window.dispatchEvent(new Event('focus'))");page.locator('#group-login-form').wait_for(state='visible')
+ session['user']=None;page.dispatch_event('body','click');page.evaluate("window.dispatchEvent(new Event('focus'))");page.wait_for_timeout(200)
+ assert page.locator('#group-login-dialog').is_hidden()
+ page.evaluate("document.querySelector('#group-login-dialog').showModal()");page.locator('#group-login-form').wait_for(state='visible')
  assert page.locator('#group-refresh-session').is_visible() and page.locator('#group-account').is_hidden()
  assert page.locator('#group-organizer-name').is_hidden() and page.locator('#group-organizer-name').inner_text()==''
  assert page.locator('#group-mine').is_hidden()

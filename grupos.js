@@ -69,7 +69,7 @@
   message('Consultando disponibilidade…');
   try{const data=await api('excursions/rooms?'+new URLSearchParams({start:start.value,end:end.value}));if(sequence!==availabilitySequence||key!==$('#group-start').value+'|'+$('#group-end').value)return;
    rooms=data.rooms||[];for(const room of rooms)if(!roomState.has(room.id))roomState.set(room.id,{selected:false,count:1,people:[]});
-   availabilityKey=key;invalidate();paintRooms();message('Disponibilidade atualizada. Selecione os quartos do grupo.');
+   availabilityKey=key;invalidate();paintRooms();message('');
   }catch(error){message(error.message,true);}finally{$('#group-availability').disabled=false;}
  }
  function payload(){return {start:$('#group-start').value,end:$('#group-end').value,name:$('#group-name').value.trim(),guest:$('#group-leader').value.trim(),phone:$('#group-phone').value.trim(),rooms:selectedRooms().map(room=>{const state=roomState.get(room.id);return {room_id:room.id,people:state.people.slice(0,state.count).map(person=>({name:person.name.trim(),age:person.age}))};})};}
@@ -101,11 +101,11 @@
  };
  $('#group-submit').onclick=async()=>{
   if(sending||!quote||quote.version!==draftVersion)return;
-  if(!user){message('Entre com Google e clique em Já entrei, atualizar acesso antes de enviar.',true);$('.group-login').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(!user){openLogin();return;}
   const controls=[...form.elements].map(element=>[element,element.disabled]);controls.forEach(([element])=>element.disabled=true);sending=true;message('Enviando solicitação do grupo…');
   try{const result=await api('excursions',{...quote.data,expected_total:quote.total,request_id:requestId});
    const receipt=document.createElement('section');receipt.className='group-box';receipt.innerHTML=`<h2>Solicitação do grupo recebida</h2><p><strong translate="no">${esc(result.name)}</strong> · ${result.guest_count} pessoas · ${result.room_count} quartos</p><p>Aguarde a confirmação da pousada. Consulte a distribuição e o andamento em Meus grupos e excursões.</p><a class="group-btn secondary" href="/grupos">Organizar outro grupo</a>`;form.before(receipt);form.hidden=true;await loadMine();receipt.scrollIntoView({behavior:'smooth',block:'center'});
-  }catch(error){message(error.message,true);if(error.status===401)refreshSession();}finally{sending=false;controls.forEach(([element,disabled])=>element.disabled=disabled);}
+  }catch(error){message(error.message,true);if(error.status===401){user=null;openLogin();}}finally{sending=false;controls.forEach(([element,disabled])=>element.disabled=disabled);}
  };
  async function loadMine(){
   const sequence=++mineSequence;
@@ -119,12 +119,18 @@
  async function refreshSession(){
   const sequence=++sessionSequence;
   try{const response=await fetch('/api/guest/session',{cache:'no-store'});if(!response.ok)throw Error('Não foi possível verificar sua conta.');const data=await response.json();if(sequence!==sessionSequence)return;user=data.user||null;
-   $('#group-login-form').hidden=Boolean(user);$('#group-refresh-session').hidden=Boolean(user);$('#group-account').hidden=!user;
+   $('#group-login').disabled=data.google_enabled===false;$('#group-login-form').hidden=Boolean(user);$('#group-refresh-session').hidden=Boolean(user);$('#group-account').hidden=!user;
    $('#group-organizer-name').hidden=!user;$('#group-organizer-name').textContent=user?.name||'';
    $('#group-session-status').textContent=user?'Conta conectada. Você pode enviar a solicitação.':'Entre com Google para enviar e acompanhar seu grupo. O acesso abre em outra aba.';
+   if(user&&$('#group-login-dialog').open){$('#group-login-dialog').close();$('#group-submit').focus();}
    if(user&&!$('#group-leader').value)$('#group-leader').value=user.name||'';await loadMine();
   }catch(error){if(sequence!==sessionSequence)return;user=null;$('#group-login-form').hidden=true;$('#group-refresh-session').hidden=false;$('#group-account').hidden=true;$('#group-organizer-name').hidden=true;$('#group-organizer-name').textContent='';$('#group-session-status').textContent=error.message;await loadMine();}
  }
+ function openLogin(){const dialog=$('#group-login-dialog');if(!dialog.open)dialog.showModal();refreshSession();}
+ $('[data-group-login-close]').onclick=()=>$('#group-login-dialog').close();
+ $('#group-login-form').addEventListener('submit',()=>{try{sessionStorage.setItem('lotus-booking-login',String(Date.now()));}catch{}});
+ try{const channel=new BroadcastChannel('lotus-booking-login');channel.onmessage=event=>{if(event.data==='complete')refreshSession();};}catch{}
+ window.addEventListener('storage',event=>{if(event.key==='lotus-booking-login-complete')refreshSession();});
  $('#group-refresh-session').onclick=refreshSession;window.addEventListener('focus',()=>{if(!sending)refreshSession();});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!sending)refreshSession();});
  refreshSession();availability();
