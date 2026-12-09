@@ -15,6 +15,7 @@ def group():
 def route(r):
  path=urlparse(r.request.url).path
  if path=='/api/admin-excursions':return r.fulfill(json={'groups':[group()]})
+ if path.startswith('/api/admin-excursions/') and path.endswith('/manifest'):return r.fulfill(json=group())
  if path.startswith('/api/admin-excursions/'):
   writes.append(path)
   if fail:return r.fulfill(status=409,json={'error':'Defina todos os quartos antes de confirmar.'})
@@ -34,6 +35,7 @@ with ns['sync_playwright']() as p:
  page.locator('.booking-bulk [data-booking-select-all]').check();expect(page.locator('[data-bulk-count]')).to_contain_text('19 reservas');page.locator('[data-booking-clear]').click()
  pending.locator('[data-excursion-open]').click();dialog=page.locator('#excursion-details-dialog');expect(dialog).to_be_visible();expect(dialog.locator('tbody tr')).to_have_count(19)
  expect(dialog).to_contain_text('Synthetic guest 219')
+ expect(dialog.locator('[data-excursion-action="manifest"]')).to_have_count(0)
  for width in [390,1440]:
   page.set_viewport_size({'width':width,'height':900});assert dialog.bounding_box()['width']<=width;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
  # Failed group confirmation preserves all rooms and keeps a useful error in details.
@@ -43,6 +45,16 @@ with ns['sync_playwright']() as p:
  confirmed=page.locator('[data-booking-status="confirmada"]');expect(confirmed.locator('[data-excursion-row]')).to_have_count(1)
  assert all(b['status']=='confirmada' for b in bookings);assert writes==[f'/api/admin-excursions/{eid}/confirm']*2
  confirmed.locator('[data-excursion-open]').click();expect(dialog.locator('tbody tr')).to_have_count(19);expect(dialog.locator('[data-excursion-action="confirm"]')).to_have_count(0)
+ with page.expect_popup() as popup_info:
+  dialog.locator('[data-excursion-action="manifest"]').click()
+ preview=popup_info.value;expect(preview.locator('tbody tr')).to_have_count(19)
+ expect(preview.locator('h2')).to_have_text('Synthetic excursion');expect(preview.locator('body')).to_contain_text('Synthetic guest 219')
+ assert preview.locator('[data-assign],[data-excursion-action]').count()==0
+ preview.evaluate('window.print=()=>window.printRequested=true');preview.locator('#print-list').click();assert preview.evaluate('window.printRequested')
+ preview.emulate_media(media='print');expect(preview.locator('#print-list')).not_to_be_visible()
+ assert preview.locator('thead').evaluate('(el)=>getComputedStyle(el).display')=='table-header-group'
+ assert preview.locator('tbody tr').first.evaluate('(el)=>getComputedStyle(el).breakInside')=='avoid'
+ preview.close()
  dialog.locator('[data-excursion-action="cancel"]').click();page.locator('#lotus-dialog [data-dialog-confirm]').click();expect(dialog).not_to_be_visible()
  expect(page.locator('[data-booking-status="cancelada"] [data-excursion-row]')).to_have_count(1);assert all(b['status']=='cancelada' for b in bookings)
  assert not errors,errors
