@@ -49,6 +49,13 @@ with ns['sync_playwright']() as p:
  page.wait_for_function("document.querySelector('#result-count').textContent.includes('2 quarto(s)')")
  assert len(requests)==before+1;assert len(json.loads(requests[-1]['party'][0]))==2
  assert search('superior',[{'adults':2,'children_ages':[]}])==['triplo']
+ card=page.locator('.catalog-room');bounds=card.bounding_box();container=page.locator('#rooms').bounding_box()
+ assert bounds['width']>=min(950,container['width'])
+ assert abs(bounds['x']+bounds['width']/2-container['x']-container['width']/2)<2
+ assert card.locator('.card-gallery').bounding_box()['height']>=480
+ for width in [390,768,1440]:
+  page.set_viewport_size({'width':width,'height':1000});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ page.set_viewport_size({'width':1440,'height':1000})
  page.locator('#rooms').screenshot(path=str(ns['ROOT']/'work/filtered-superior.png'))
  for floor in ['terreo','superior','sem_preferencia']:
   families=['familia','familia-superior'] if floor=='sem_preferencia' else ['familia' if floor=='terreo' else 'familia-superior']
