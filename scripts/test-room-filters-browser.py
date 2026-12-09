@@ -32,6 +32,22 @@ with ns['sync_playwright']() as p:
   page.wait_for_function("document.querySelector('#result-count').textContent.startsWith('Opções para')")
   return page.locator('.catalog-room').evaluate_all('(els)=>els.map(el=>el.dataset.slug)')
  assert search('terreo',[{'adults':2,'children_ages':[]}])==['duplo']
+ # Apply guests must fetch offers immediately, without another search click.
+ page.locator('#guests-trigger').click()
+ page.locator('[data-party-room="0"][data-party-field="adults"][data-party-step="1"]').click()
+ before=len(requests);page.locator('#apply-guests').click()
+ page.wait_for_function("document.querySelectorAll('.catalog-room').length===1 && document.querySelector('.catalog-room').dataset.slug==='triplo-standard'")
+ assert len(requests)==before+1
+ assert json.loads(requests[-1]['party'][0])==[{'adults':3,'children_ages':[]}]
+ page.locator('#guests-trigger').click();page.locator('[data-party-field="children"][data-party-step="1"]').click()
+ before=len(requests);page.locator('#apply-guests').click();assert page.locator('#guests-picker').is_visible();assert len(requests)==before
+ page.locator('[data-child-room="0"]').select_option('5');page.locator('#apply-guests').click()
+ page.wait_for_function("document.querySelector('.catalog-room')?.dataset.slug==='familia'")
+ assert json.loads(requests[-1]['party'][0])==[{'adults':3,'children_ages':[5]}]
+ assert search('terreo',[{'adults':2,'children_ages':[]}])==['duplo']
+ page.locator('#guests-trigger').click();page.locator('[data-party-field="rooms"][data-party-step="1"]').click();before=len(requests);page.locator('#apply-guests').click()
+ page.wait_for_function("document.querySelector('#result-count').textContent.includes('2 quarto(s)')")
+ assert len(requests)==before+1;assert len(json.loads(requests[-1]['party'][0]))==2
  assert search('superior',[{'adults':2,'children_ages':[]}])==['triplo']
  page.locator('#rooms').screenshot(path=str(ns['ROOT']/'work/filtered-superior.png'))
  for floor in ['terreo','superior','sem_preferencia']:

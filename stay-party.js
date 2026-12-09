@@ -29,7 +29,7 @@
   if(rooms.some(r=>r.adults+r.children_ages.length>maxPeople)){error.textContent='Cada quarto acomoda até 5 pessoas, incluindo crianças. Ajuste a composição ou adicione outro quarto.';panel.hidden=false;document.getElementById('guests-trigger').setAttribute('aria-expanded','true');return false;}
   const incomplete=panel.querySelector('select:invalid');if(incomplete){panel.hidden=false;document.getElementById('guests-trigger').setAttribute('aria-expanded','true');incomplete.reportValidity();return false;}return true;
  }
- document.getElementById('apply-guests').onclick=()=>{if(!validate())return;sync();panel.hidden=true;const trigger=document.getElementById('guests-trigger');trigger.setAttribute('aria-expanded','false');trigger.focus();};
+ document.getElementById('apply-guests').onclick=()=>{if(!validate())return;sync();panel.hidden=true;const trigger=document.getElementById('guests-trigger');trigger.setAttribute('aria-expanded','false');trigger.focus();form.dispatchEvent(new Event('lotus:guests-applied'));};
  form.addEventListener('invalid',event=>{if(panel.contains(event.target)){panel.hidden=false;document.getElementById('guests-trigger').setAttribute('aria-expanded','true');}},true);
  window.stayParty={setSingleAdults:n=>{rooms=[{adults:Math.min(maxPeople,Math.max(1,Number(n))),children_ages:[]}];paint();},get:()=>structuredClone(rooms),count,label,sync,validate};paint();
 })();
